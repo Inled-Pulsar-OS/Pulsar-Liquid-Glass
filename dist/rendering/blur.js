@@ -133,7 +133,7 @@ export class BlurRenderer {
     _gaussianFetchPairs = 0;
     _poolWidth = 0;
     _poolHeight = 0;
-    // glass-blur-downscale: 2 = half resolution (default), 4 = quarter.
+    // glass-blur-downscale: 1 = full resolution, 2 = half (default), 4 = quarter.
     _blurDownscale = 2;
     // Passes per direction. With 4: 1/2 → 1/4 → 1/8 → 1/16 → 1/8 → 1/4 → 1/2.
     PASS_COUNT = 4;
@@ -161,13 +161,13 @@ export class BlurRenderer {
         this._pendingGaussianKernel = null;
     }
     /**
-     * Allocates the pool for a (w, h) source. Level i is w >> (i + 1) wide
-     * (level 0 at half resolution); glass-blur-downscale = 4 shifts every level
-     * down one more step.
+     * Allocates the pool for a (w, h) source. Level i is w >> (i + shift) wide:
+     * level 0 at full resolution with glass-blur-downscale = 1, at half with 2,
+     * and one more step down with 4.
      */
     resize(ctx, w, h) {
         this._destroyTexturePool();
-        const shift = this._blurDownscale >= 4 ? 2 : 1;
+        const shift = this._blurDownscale >= 4 ? 2 : (this._blurDownscale <= 1 ? 0 : 1);
         let pw = Math.max(w >> shift, 1);
         let ph = Math.max(h >> shift, 1);
         for (let i = 0; i < this.PASS_COUNT; i++) {

@@ -401,3 +401,42 @@
     border-radius: 20px !important;
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45) !important;
 }
+
+/* Lockscreen clock match */
+.unlock-dialog-clock-time {
+  font-family: "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system, system-ui, sans-serif !important;
+  font-size: 104pt !important;
+  font-weight: 600 !important;
+  padding-top: 20px !important;
+  font-feature-settings: "tnum" !important;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55) !important;
+}
+
+.unlock-dialog-clock-date {
+  font-family: "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system, system-ui, sans-serif !important;
+  font-size: 20pt !important;
+  font-weight: 500 !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+
+/* Status and popup menus: clear background and gradient when glass is applied */
+.liquid-glass-transparent.pulsar-status-menu-content,
+.liquid-glass-menu-root.pulsar-status-menu-content,
+.liquid-glass-transparent .pulsar-status-menu-content,
+.pulsar-status-menu.liquid-glass-transparent .pulsar-status-menu-content,
+.pulsar-status-menu .pulsar-status-menu-content.liquid-glass-transparent,
+.liquid-glass-transparent.popup-menu-content,
+.liquid-glass-menu-root.popup-menu-content,
+.liquid-glass-transparent .popup-menu-content,
+.popup-menu.liquid-glass-transparent .popup-menu-content,
+.popup-menu-content.liquid-glass-transparent {
+    background-color: transparent !important;
+    background-gradient-direction: none !important;
+    background-gradient-start: transparent !important;
+    background-gradient-end: transparent !important;
+    background-image: none !important;
+    border-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}

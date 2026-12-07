@@ -67,6 +67,7 @@ export class GlassClock {
         this._glass.setPadding(0);
         this._glass.setIsDock(false);
         this._glass.setShadowMaxRadius(SHADOW_REACH);
+        this._glass.setCornerRadius(0.0);
         this._source = new DigitsSource(env.path, env.logger);
         this._date = new St.Label({ style_class: 'liquid-glass-clock-date' });
         this.actor.add_child(this._glass);
@@ -91,6 +92,7 @@ export class GlassClock {
     _applyMaterial() {
         const s = this._env.settings;
         const g = this._glass;
+        g.setCornerRadius(0.0);
         g.setTintColor(...hexToColorArray(s.get_string('glass-clock-tint-color')));
         g.setTintStrength(s.get_double('glass-clock-tint-strength'));
         g.setBlurRadius(s.get_int('glass-clock-blur-radius'));

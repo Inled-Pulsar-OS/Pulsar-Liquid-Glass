@@ -27,7 +27,7 @@ export class NotificationCenterGlassManager extends QuickSettingsManager {
         this._bindSettings();
         this._applyTo = 'toggles';
         this._toggleBaseStrength = this._settings.get_double('quick-settings-toggle-tint-strength');
-        this._toggleCornerRadius = 32.5;
+        this._toggleCornerRadius = 22.0;
         this._adaptiveConfig = {
             ...AdaptiveContrastConfig,
             enabled: this._settings.get_boolean('quick-settings-enable-adaptive-text-color'),
@@ -79,9 +79,9 @@ export class NotificationCenterGlassManager extends QuickSettingsManager {
             this._toggleBaseStrength = this._settings.get_double('quick-settings-toggle-tint-strength');
         });
         connectSetting('quick-settings-toggle-corner-radius', () => {
-            this._toggleCornerRadius = 32.5;
+            this._toggleCornerRadius = 22.0;
             if (this.glass && this._activeMode === 'toggles')
-                this.glass.setCornerRadius(32.5);
+                this.glass.setCornerRadius(22.0);
         });
         connectSetting('quick-settings-brightness', () => {
             if (this.glass)
@@ -125,7 +125,7 @@ export class NotificationCenterGlassManager extends QuickSettingsManager {
         this._isEffectActive = true;
         this._activeMode = 'toggles';
         this._applyTo = 'toggles';
-        this._toggleCornerRadius = 32.5;
+        this._toggleCornerRadius = 22.0;
         this._tintColorArray = hexToColorArray(this._settings.get_string('quick-settings-tint-color'));
         this._applyToggleEffect();
     }

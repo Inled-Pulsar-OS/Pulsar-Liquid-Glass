@@ -15,11 +15,13 @@ import {DialogManager} from './dist/dialogManager.js';
 import {WindowListService} from './dist/windowListService.js';
 import {TopBarManager} from './dist/topBarManager.js';
 import {DesktopLayer} from './dist/desktop/desktopLayer.js';
+import {MacosWidgetManager} from './macos/macosWidgetManager.js';
 import {Launcher} from './dist/launcher/launcher.js';
 import {IconStyler} from './dist/iconStyle/iconStyler.js';
 import {Logger} from './dist/logger.js';
 import {adaptiveColorTweener} from './dist/animation/colors.js';
 import {installGlassDiagnostics, removeGlassDiagnostics} from './dist/diagnostics/glass.js';
+import {startCursorLight, stopCursorLight} from './dist/rendering/cursorLight.js';
 import {DumpShortcut} from './dist/diagnostics/dumpShortcut.js';
 import {setUtilsLogger} from './dist/diagnostics/logging.js';
 
@@ -33,6 +35,7 @@ export default class LiquidGlassExtension extends Extension {
     // `output-logs`-gated logger.
     setUtilsLogger(this._logger);
     installGlassDiagnostics();
+    startCursorLight(this._settings);
 
     const path = this.dir.get_path();
 
@@ -47,6 +50,14 @@ export default class LiquidGlassExtension extends Extension {
 
     this._desktopLayer = new DesktopLayer(path, this._settings, this._logger, () => this.openPreferences());
     this._desktopLayer.setup();
+
+    try {
+      this._macosWidgetSettings = this.getSettings('org.gnome.shell.extensions.liquidglass-widgets');
+      this._macosWidgetManager = new MacosWidgetManager(this, this._macosWidgetSettings);
+      this._macosWidgetManager.enable();
+    } catch (e) {
+      this._logger?.warn(`Failed to initialize macOS widgets: ${e}`);
+    }
 
     this._iconStyler = new IconStyler(path, this._settings, this._logger);
     this._iconStyler.setup();
@@ -92,6 +103,7 @@ export default class LiquidGlassExtension extends Extension {
   }
 
   disable() {
+    stopCursorLight();
     this._dumpShortcut.cleanup();
     this._dumpShortcut = null;
 
@@ -111,6 +123,12 @@ export default class LiquidGlassExtension extends Extension {
 
     this._desktopLayer.cleanup();
     this._desktopLayer = null;
+
+    if (this._macosWidgetManager) {
+      this._macosWidgetManager.disable();
+      this._macosWidgetManager = null;
+    }
+    this._macosWidgetSettings = null;
 
     this._launcher.cleanup();
     this._launcher = null;

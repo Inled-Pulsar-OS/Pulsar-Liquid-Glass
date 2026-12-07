@@ -312,3 +312,11 @@ export function registerGlass(glass) {
 export function unregisterGlass(glass) {
     _liveGlasses.delete(glass);
 }
+export function forEachGlass(apply) {
+    let count = 0;
+    for (const glass of _liveGlasses) {
+        apply(glass);
+        count++;
+    }
+    return count;
+}

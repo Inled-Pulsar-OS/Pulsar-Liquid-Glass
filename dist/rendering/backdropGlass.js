@@ -268,6 +268,7 @@ export const GlassActor = GObject.registerClass(class GlassActor extends Clutter
      */
     setUniform(name, value) { this._renderer.uniforms.set(name, value); }
     reloadShaders() { this._renderer.reloadShaders(); }
+    setCursorLight(uvX, uvY, radiusPx) { this._renderer.setCursorLight(uvX, uvY, radiusPx); }
     setTintColor(r, g, b) { this._renderer.setTintColor(r, g, b); }
     setTintStrength(strength) { this._renderer.setTintStrength(strength); }
     setCornerRadius(radius) { this._renderer.setCornerRadius(radius); }

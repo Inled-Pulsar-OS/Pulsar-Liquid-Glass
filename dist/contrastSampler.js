@@ -459,8 +459,8 @@ export class StageContrastSampler {
             return null;
         }
         const trimmed = _trimmedMean(values, 0.08);
-        if (trimmed === null) return null;
-
+        if (trimmed === null)
+            return null;
         // If a significant fraction (>= 35%) of the background is bright (luma >= 0.35),
         // white text will wash out on those bright areas. Guarantee dark text readability.
         const brightCount = values.filter(v => v >= 0.35).length;
@@ -468,7 +468,6 @@ export class StageContrastSampler {
         if (brightFraction >= 0.35) {
             return Math.max(trimmed, 0.45);
         }
-
         return trimmed;
     }
     /**

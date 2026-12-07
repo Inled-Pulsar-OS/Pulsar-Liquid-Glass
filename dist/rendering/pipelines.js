@@ -16,7 +16,17 @@ export class ShaderPipelines {
             throw new Error('Missing extension path for shader loading');
         this._downsampleSource = await this._readFileAsync(extensionPath + '/shaders/downsample.frag', cancellable);
         this._upsampleSource = await this._readFileAsync(extensionPath + '/shaders/upsample.frag', cancellable);
-        this._glassSource = await this._readFileAsync(extensionPath + '/shaders/glass.frag', cancellable);
+        let fragFile = extensionPath + '/shaders/glass.frag';
+        try {
+            const settings = new Gio.Settings({ schema_id: 'org.gnome.shell.extensions.liquid-glass@thinkingcoding1231.gmail.com' });
+            const profile = settings.get_string('profile-style');
+            if (profile === 'classic' && Gio.File.new_for_path(extensionPath + '/shaders/glass.frag.classic').query_exists(null)) {
+                fragFile = extensionPath + '/shaders/glass.frag.classic';
+            } else if (profile === 'new' && Gio.File.new_for_path(extensionPath + '/shaders/glass.frag.new').query_exists(null)) {
+                fragFile = extensionPath + '/shaders/glass.frag.new';
+            }
+        } catch (e) {}
+        this._glassSource = await this._readFileAsync(fragFile, cancellable);
     }
     clear() {
         this.downsample = null;

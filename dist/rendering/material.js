@@ -51,6 +51,12 @@ export class MaterialSettings {
         this._uniforms.set('blur_tex_w', 0.0);
         this._uniforms.set('blur_tex_h', 0.0);
         this._uniforms.set('edge_taps_enabled', 1.0);
+        // Off until the tracker places the pointer: -10 puts it outside every
+        // surface, and 0 makes the shader's cursor gate exactly 1.0.
+        this._uniforms.set('cursor_x', -10.0);
+        this._uniforms.set('cursor_y', -10.0);
+        this._uniforms.set('cursor_radius', 170.0);
+        this._uniforms.set('cursor_light', 0.0);
         this._settingsIds = [];
         if (this._settings) {
             this._bindSettings();
@@ -134,10 +140,31 @@ export class MaterialSettings {
             this._repaintIfDirty();
         });
         this._settingsIds.push(highlightsId);
-        // 2 = half resolution, 4 = quarter. Read before blur-method, since the
-        // Gaussian kernel is expressed in texels of that level.
+        // The edge light follows the pointer. Off means the gate stays at 1.0,
+        // which is exactly the uniform edge light.
+        const applyCursorLight = () => {
+            // Guarded: a schema without the key must leave the glass alone
+            // rather than throw while the extension is enabling.
+            let on = false;
+            try {
+                on = settings.get_boolean('glass-cursor-light');
+            }
+            catch (e) {
+                on = false;
+            }
+            this._uniforms.set('cursor_light', on ? 1.0 : 0.0);
+        };
+        applyCursorLight();
+        const cursorLightId = settings.connect('changed::glass-cursor-light', () => {
+            applyCursorLight();
+            this._repaintIfDirty();
+        });
+        this._settingsIds.push(cursorLightId);
+        // 1 = full resolution, 2 = half, 4 = quarter. Read before blur-method,
+        // since the Gaussian kernel is expressed in texels of that level.
         const applyDownscale = () => {
-            const factor = settings.get_int('glass-blur-downscale') >= 4 ? 4 : 2;
+            const raw = settings.get_int('glass-blur-downscale');
+            const factor = raw >= 4 ? 4 : (raw <= 1 ? 1 : 2);
             this._blur.setDownscale(factor);
         };
         applyDownscale();

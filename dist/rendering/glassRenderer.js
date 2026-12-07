@@ -164,6 +164,12 @@ export class GlassRenderer {
         this.uniforms.set('tint_b', b);
         this._repaintIfDirty();
     }
+    setCursorLight(uvX, uvY, radiusPx) {
+        this.uniforms.set('cursor_x', uvX);
+        this.uniforms.set('cursor_y', uvY);
+        this.uniforms.set('cursor_radius', radiusPx);
+        this._repaintIfDirty();
+    }
     setTintStrength(strength) {
         this.uniforms.set('tint_strength', strength);
         this._repaintIfDirty();

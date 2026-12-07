@@ -922,6 +922,7 @@ export class QuickSettingsManager {
         actor.set_style(originalStyle || null);
         this._styledActors.delete(actor);
     }
+    _lastDecidedColor = null;
     _clearAdaptiveStyles() {
         this._lastDecidedColor = null;
         this._clearBackdropTracking();
