@@ -20,7 +20,71 @@ export class BlurRenderer {
     get height() { return this._poolHeight; }
     get ready() { return this.PASS_COUNT === 0 || this._blurFbos.length > 0; }
     get needsCompile() { return this._gaussianPipelineDirty && this._pendingGaussianKernel !== null; }
-    invalidate() { this._destroyTexturePool(); }
+    invalidate() {
+        this._parked.clear();
+        this._destroyTexturePool();
+    }
+    /**
+     * Draws with the pool kept for `slot` from here on. A glass painted on two
+     * stage views has a source of a different size on each, and sharing one
+     * pool would allocate it anew for every paint.
+     */
+    use(slot) {
+        if (slot === this._slot)
+            return;
+        this._parked.set(this._slot, {
+            textures: this._blurTextures, fbos: this._blurFbos,
+            tempTextures: this._gaussianTempTextures, tempFbos: this._gaussianTempFbos,
+            upTextures: this._upTextures, upFbos: this._upFbos,
+            result: this._blurResultTex, renderedKey: this._renderedKey,
+            width: this._poolWidth, height: this._poolHeight,
+        });
+        const pool = this._parked.get(slot);
+        this._parked.delete(slot);
+        this._slot = slot;
+        if (pool) {
+            this._blurTextures = pool.textures;
+            this._blurFbos = pool.fbos;
+            this._gaussianTempTextures = pool.tempTextures;
+            this._gaussianTempFbos = pool.tempFbos;
+            this._upTextures = pool.upTextures;
+            this._upFbos = pool.upFbos;
+            this._blurResultTex = pool.result;
+            this._renderedKey = pool.renderedKey;
+            this._poolWidth = pool.width;
+            this._poolHeight = pool.height;
+        } else {
+            this._blurTextures = [];
+            this._blurFbos = [];
+            this._gaussianTempTextures = [];
+            this._gaussianTempFbos = [];
+            this._upTextures = [];
+            this._upFbos = [];
+            this._blurResultTex = null;
+            this._renderedKey = null;
+            this._poolWidth = 0;
+            this._poolHeight = 0;
+        }
+    }
+    /** Drops the pools of views the glass is no longer painted on. */
+    prune(slots) {
+        for (const slot of [...this._parked.keys()]) {
+            if (slot !== null && !slots.includes(slot))
+                this._parked.delete(slot);
+        }
+        if (this._slot !== null && !slots.includes(this._slot)) {
+            this._blurTextures = [];
+            this._blurFbos = [];
+            this._gaussianTempTextures = [];
+            this._gaussianTempFbos = [];
+            this._upTextures = [];
+            this._upFbos = [];
+            this._blurResultTex = null;
+            this._renderedKey = null;
+            this._poolWidth = 0;
+            this._poolHeight = 0;
+        }
+    }
     compilePending(ctx) {
         if (!this.needsCompile)
             return;
@@ -71,7 +135,8 @@ export class BlurRenderer {
         if (factor === this._blurDownscale)
             return;
         this._blurDownscale = factor;
-        // Level 0 changes size; the next paint rebuilds the pool.
+        // Level 0 changes size; the next paint rebuilds every pool.
+        this._parked.clear();
         this._destroyTexturePool();
         this.setBlurRadius(this._targetRadius);
         this._repaint();
@@ -84,6 +149,8 @@ export class BlurRenderer {
         this.setBlurRadius(this._targetRadius);
     }
     clear() {
+        this._parked.clear();
+        this._slot = null;
         this._destroyTexturePool();
         this._gaussianHPipeline = null;
         this._gaussianVPipeline = null;
@@ -133,7 +200,9 @@ export class BlurRenderer {
     _gaussianFetchPairs = 0;
     _poolWidth = 0;
     _poolHeight = 0;
-    // glass-blur-downscale: 2 = half resolution (default), 4 = quarter.
+    _slot = null;
+    _parked = new Map();
+    // glass-blur-downscale: 1 = full resolution, 2 = half (default), 4 = quarter.
     _blurDownscale = 2;
     // Passes per direction. With 4: 1/2 → 1/4 → 1/8 → 1/16 → 1/8 → 1/4 → 1/2.
     PASS_COUNT = 4;
@@ -161,13 +230,13 @@ export class BlurRenderer {
         this._pendingGaussianKernel = null;
     }
     /**
-     * Allocates the pool for a (w, h) source. Level i is w >> (i + 1) wide
-     * (level 0 at half resolution); glass-blur-downscale = 4 shifts every level
-     * down one more step.
+     * Allocates the pool for a (w, h) source. Level i is w >> (i + shift) wide:
+     * level 0 at full resolution with glass-blur-downscale = 1, at half with 2,
+     * and one more step down with 4.
      */
     resize(ctx, w, h) {
         this._destroyTexturePool();
-        const shift = this._blurDownscale >= 4 ? 2 : 1;
+        const shift = this._blurDownscale >= 4 ? 2 : (this._blurDownscale <= 1 ? 0 : 1);
         let pw = Math.max(w >> shift, 1);
         let ph = Math.max(h >> shift, 1);
         for (let i = 0; i < this.PASS_COUNT; i++) {

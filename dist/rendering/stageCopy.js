@@ -85,16 +85,23 @@ export class StageCopier {
         const scale = view.get_scale();
         const ox = Math.round(-layout.x * scale);
         const oy = Math.round(-layout.y * scale);
-        const fx0 = Math.floor(x0 * scale) + ox;
-        const fy0 = Math.floor(y0 * scale) + oy;
-        const fx1 = Math.ceil(x1 * scale) + ox;
-        const fy1 = Math.ceil(y1 * scale) + oy;
+        // A fractional scale is stored a little above or below its value,
+        // so the view's far edge would round past the framebuffer or past
+        // the clip. Clamp both to the framebuffer and the view layout.
+        const fx0 = Math.max(Math.floor(x0 * scale) + ox, 0);
+        const fy0 = Math.max(Math.floor(y0 * scale) + oy, 0);
+        const fx1 = Math.min(Math.ceil(x1 * scale) + ox, fb.get_width());
+        const fy1 = Math.min(Math.ceil(y1 * scale) + oy, fb.get_height());
+        if (!(fx1 > fx0) || !(fy1 > fy0))
+            return { copy, missed: false };
         const rect = [(fx0 - ox) / scale, (fy0 - oy) / scale, (fx1 - ox) / scale, (fy1 - oy) / scale];
         const clip = paintContext.get_redraw_clip();
-        const clipX = Math.floor(rect[0]);
-        const clipY = Math.floor(rect[1]);
+        const clipX = Math.max(Math.floor(rect[0]), layout.x);
+        const clipY = Math.max(Math.floor(rect[1]), layout.y);
+        const clipX1 = Math.min(Math.ceil(rect[2]), layout.x + layout.width);
+        const clipY1 = Math.min(Math.ceil(rect[3]), layout.y + layout.height);
         const inClip = !clip || clip.contains_rectangle(new Mtk.Rectangle({
-            x: clipX, y: clipY, width: Math.ceil(rect[2]) - clipX, height: Math.ceil(rect[3]) - clipY,
+            x: clipX, y: clipY, width: clipX1 - clipX, height: clipY1 - clipY,
         })) === Mtk.RegionOverlap.IN;
         if (!inClip) {
             if (copy?.rect) {
@@ -121,7 +128,7 @@ export class StageCopier {
         const target = createTarget(width, height, format, this._logger);
         if (!target)
             return null;
-        const next = { ...target, width, height, format, rect: null, serial: 0 };
+        const next = { ...target, view, width, height, format, rect: null, serial: 0 };
         this._copies.set(view, next);
         return next;
     }

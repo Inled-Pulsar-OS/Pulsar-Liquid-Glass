@@ -107,7 +107,9 @@ export const ToggleBackdropGlass = GObject.registerClass(paintNodeWithContext(cl
         if (changed || (painted && !this._wasPainted))
             this._relays.redrawArea();
         this._wasPainted = painted;
-        this.reader.copier.prune(this.reader.peek_stage_views());
+        const views = this.reader.peek_stage_views();
+        this.reader.copier.prune(views);
+        this._renderer.blur.prune(views);
     }
     vfunc_paint_node(root, paintContext) {
         const ctx = this._beginPaint();
@@ -131,7 +133,7 @@ export const ToggleBackdropGlass = GObject.registerClass(paintNodeWithContext(cl
         const composed = this._compose(root, ctx, desktop.texture, desktop.rect, local);
         if (!composed)
             return;
-        this._runBlur(root, ctx, composed.texture, s, [composed.texture, this._composeSerial]);
+        this._runBlur(root, ctx, composed.texture, s, [composed.texture, this._composeSerial], desktop.view);
         const compositeRect = this._composite(root, composed.texture, s, kx, ky, resW, resH);
         this._snapshot(() => {
             const round = (v) => +v.toFixed(2);

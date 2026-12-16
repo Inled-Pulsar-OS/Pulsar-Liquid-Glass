@@ -47,17 +47,21 @@ A value of `0` means "inherit the shared profile". The implementation lives in
 `src/dockManager.ts` (`_applyDockGlassProfile`, `_bindDockGlassProfile`,
 `_applyMagnifyOverflow`) and compiles to `dist/dockManager.js`.
 
-> **Note on `src/` vs `dist/`:** `src/` is the TypeScript source and `dist/` is
-> the compiled JavaScript that GNOME Shell actually loads. They are in sync:
-> rebuilding with `npm run build` reproduces every Pulsar change, including the
-> dock glass profile.
+> **Note on `src/` vs `dist/`:** `src/` is the upstream TypeScript source and
+> `dist/` is the JavaScript that GNOME Shell actually loads. The Pulsar OS
+> build ships extra modules and runtime fixes that live in `dist/` only:
+> `dist/animation/jiggle.js`, `dist/rendering/cursorLight.js`, the jiggle
+> integration in the menu/quick-settings code, the current `applicationManager`
+> and `uiManager` changes, and the stage-copy/blur-pool fixes in
+> `dist/rendering/` and `dist/diagnostics/glass.js`.
 >
-> **Two modules are the exception.** `dist/dialogManager.js` and
-> `dist/notificationCenterGlass.js` are hand-written JavaScript with no
-> TypeScript source, and `extension.js` imports them directly. `npm run pack`
-> therefore does **not** clean `dist/` first: wiping it would delete those two
-> files and GNOME Shell would then fail to load the extension. If you remove
-> `dist/` by hand, restore those two files from git before rebuilding.
+> A plain `npm run build` recompiles `dist/` from `src/` and would drop those
+> Pulsar changes, so treat the committed `dist/` as the shipped source unless
+> you port them to TypeScript first. `npm run pack` does **not** clean `dist/`
+> first, which is why the extra files survive a pack. `dist/dialogManager.js`
+> and `dist/notificationCenterGlass.js` are also hand-written with no
+> TypeScript source. If you replace `dist/` by hand, restore those files from
+> git before rebuilding.
 
 ## Installation
 
@@ -98,25 +102,25 @@ npm run pack       # builds and produces the extension bundle
 
 ## Settings
 
-The schema ships the **Pulsar OS preset as its defaults**: the dock glass
-profile, the menu/panel/notification/OSD/quick-settings glass, the optics
-(ior, rims, sheen, ambient occlusion, shadows), the spring values of the
-menu animations, the desktop clock and the launcher all match a stock
-Pulsar OS install out of the box. A fresh clone therefore looks like the
-screenshots with no manual tuning.
+The schema ships the **exact Pulsar OS settings as its defaults**, copied from
+the live Pulsar OS machine: glass optics and levels (ior, displacement, max-z,
+rim, sheen, specular, shadows, ambient occlusion), blur downscale (1 = full
+resolution), blur/tint/saturation/corner radius for dock, menus, panel menu,
+quick settings, notifications, OSD, applications, desktop menu and desktop
+widgets, adaptive text settings, menu springs, jiggle and cursor light,
+launcher, and desktop clock. A fresh clone therefore looks exactly like the
+Pulsar OS screenshots with no manual tuning.
 
-Three keys are deliberately left at their neutral defaults because they are
-per-machine state rather than preferences: `detected-extra-menus`,
-`desktop-item-positions` and `preferences-advanced`.
-
-If you already had the extension installed before this preset landed, your
-dconf values win over the defaults. To adopt the new defaults, back up your
-settings first:
+`preset.dconf` is the same configuration as a `dconf dump` of
+`/org/gnome/shell/extensions/liquid-glass/`. `install.sh` loads it
+automatically on a machine that has no Liquid Glass settings yet, and keeps
+existing settings on a tuned machine. To force the Pulsar OS preset on an
+existing machine (after backing it up):
 
 ```sh
 dconf dump /org/gnome/shell/extensions/liquid-glass/ > liquid-glass-backup.ini
-dconf reset -f /org/gnome/shell/extensions/liquid-glass/
+./install.sh --reset-settings
 ```
 
-`dconf reset` discards personal tweaks, so keep the dump if you want them
-back (`dconf load /org/gnome/shell/extensions/liquid-glass/ < liquid-glass-backup.ini`).
+To restore your backup:
+`dconf load /org/gnome/shell/extensions/liquid-glass/ < liquid-glass-backup.ini`.

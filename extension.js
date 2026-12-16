@@ -20,6 +20,7 @@ import {IconStyler} from './dist/iconStyle/iconStyler.js';
 import {Logger} from './dist/logger.js';
 import {adaptiveColorTweener} from './dist/animation/colors.js';
 import {installGlassDiagnostics, removeGlassDiagnostics} from './dist/diagnostics/glass.js';
+import {startCursorLight, stopCursorLight} from './dist/rendering/cursorLight.js';
 import {DumpShortcut} from './dist/diagnostics/dumpShortcut.js';
 import {setUtilsLogger} from './dist/diagnostics/logging.js';
 
@@ -89,9 +90,13 @@ export default class LiquidGlassExtension extends Extension {
 
     this._dumpShortcut = new DumpShortcut(this._settings);
     this._dumpShortcut.setup();
+
+    startCursorLight(this._settings);
   }
 
   disable() {
+    stopCursorLight();
+
     this._dumpShortcut.cleanup();
     this._dumpShortcut = null;
 

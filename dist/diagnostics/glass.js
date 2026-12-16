@@ -6,6 +6,7 @@ import { setAdaptiveColorMode, getAdaptiveColorMode } from '../animation/colors.
 import { setWindowActorRescueMode, getWindowActorRescueMode } from '../actors/allocation.js';
 import { diagnosticLog } from './logging.js';
 import { startGlassMonitor, stopGlassMonitor, isGlassMonitorRunning, setGlassMonitorLabel } from './monitor.js';
+import { isActorValid } from '../actors/lifecycle.js';
 // Every live glass registers here so its last frame can be inspected from
 // Looking Glass through global._lgGlass (installed by enable(), removed by
 // disable()).
@@ -311,4 +312,17 @@ export function registerGlass(glass) {
 }
 export function unregisterGlass(glass) {
     _liveGlasses.delete(glass);
+}
+/** Applies `apply` to every live glass, and returns how many there are. */
+export function forEachGlass(apply) {
+    // A glass destroyed without cleanup() can stay registered; prune it here
+    // so the 30 Hz cursor-light loop never touches a disposed actor.
+    for (const glass of [..._liveGlasses]) {
+        if (!isActorValid(glass)) {
+            _liveGlasses.delete(glass);
+            continue;
+        }
+        apply(glass);
+    }
+    return _liveGlasses.size;
 }
