@@ -12,6 +12,7 @@ import {NotificationCenterGlassManager} from './dist/notificationCenterGlass.js'
 import {OsdManager} from './dist/osdManager.js';
 import {ApplicationManager} from './dist/applicationManager.js';
 import {DialogManager} from './dist/dialogManager.js';
+import {LockScreenGlass} from './dist/lockScreenGlass.js';
 import {WindowListService} from './dist/windowListService.js';
 import {TopBarManager} from './dist/topBarManager.js';
 import {DesktopLayer} from './dist/desktop/desktopLayer.js';
@@ -78,6 +79,14 @@ export default class LiquidGlassExtension extends Extension {
     this._applicationManager.setup();
     this._dialogManager = new DialogManager(path, this._settings, this._logger);
     this._dialogManager.setup();
+    try {
+      this._lockScreenGlass = new LockScreenGlass(path, this._settings, this._logger, this._macosWidgetSettings);
+      this._lockScreenGlass.setup();
+    } catch (e) {
+      // Never let the lock screen glass take the rest of the extension down.
+      this._logger?.error?.(`[LockScreenGlass] setup failed: ${e}`);
+      this._lockScreenGlass = null;
+    }
 
     // Lets the preferences window, which cannot use Meta or Shell, offer a
     // picker of the open windows.
@@ -159,6 +168,7 @@ export default class LiquidGlassExtension extends Extension {
 
     this._applicationManager.cleanup();
     this._applicationManager = null;
+    if (this._lockScreenGlass) { this._lockScreenGlass.destroy(); this._lockScreenGlass = null; }
     if (this._dialogManager) { this._dialogManager.destroy(); this._dialogManager = null; }
 
     this._windowListService.cleanup();
