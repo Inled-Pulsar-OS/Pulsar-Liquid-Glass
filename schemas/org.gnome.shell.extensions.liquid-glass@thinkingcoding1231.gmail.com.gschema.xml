@@ -8,6 +8,12 @@
       <description>Choose between shared controls and individual surface settings.</description>
     </key>
 
+    <key name="enable-lockscreen-glass" type="b">
+      <default>true</default>
+      <summary>Enable glass effect on the lock screen</summary>
+      <description>Whether the Pulsar OS lock screen draws its password field and buttons as Liquid Glass.</description>
+    </key>
+
     <key name="enable-dock-glass" type="b">
       <default>true</default>
       <summary>Enable glass effect for Dock</summary>
