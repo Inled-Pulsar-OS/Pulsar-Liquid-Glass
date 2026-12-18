@@ -136,6 +136,7 @@ uniform float region_x[MAX_GLASS_REGIONS]; // includes the padding
 uniform float region_y[MAX_GLASS_REGIONS];
 uniform float region_w[MAX_GLASS_REGIONS];
 uniform float region_h[MAX_GLASS_REGIONS];
+uniform float region_radius[MAX_GLASS_REGIONS]; // per-pod radius; <=0 falls back to corner_radius
 uniform float region_tint_r[MAX_GLASS_REGIONS]; // the element's own colour
 uniform float region_tint_g[MAX_GLASS_REGIONS];
 uniform float region_tint_b[MAX_GLASS_REGIONS];
@@ -206,12 +207,13 @@ float sdRoundRect(vec2 p, vec2 b, vec2 corner) {
 // The region this pixel is most inside of, with its local frame and colours.
 // Far outside every region the local position stays large, which main()
 // already treats as transparent.
-void findActiveRegion(vec2 pixel_coord, float pad, out vec2 outLocalPos, out vec2 outBoxSize, out vec3 outTint, out float outBaseStrength) {
+void findActiveRegion(vec2 pixel_coord, float pad, out vec2 outLocalPos, out vec2 outBoxSize, out vec3 outTint, out float outBaseStrength, out float outRadius) {
     float bestD = 1.0e6;
     outLocalPos = vec2(1.0e6);
     outBoxSize = vec2(1.0);
     outTint = vec3(1.0);
     outBaseStrength = 0.0;
+    outRadius = corner_radius;
 
     int count = int(min(region_count, float(MAX_GLASS_REGIONS)));
 
@@ -227,12 +229,16 @@ void findActiveRegion(vec2 pixel_coord, float pad, out vec2 outLocalPos, out vec
         vec2 rBox = max(actual_size * 0.5, vec2(1.0));
 
         // Picking the region needs no continuous corners; main() measures the
-        // chosen one with them.
-        float d = sdCircleRoundRect(rLocal, rBox, corner_radius);
+        // chosen one with them. Each pod may carry its own radius (a round
+        // button needs half its size, a pill a small corner) because macOS
+        // shapes them differently; 0 means "use the global setting".
+        float rr = region_radius[i] > 0.5 ? region_radius[i] : corner_radius;
+        float d = sdCircleRoundRect(rLocal, rBox, rr);
         if (d < bestD) {
             bestD = d;
             outLocalPos = rLocal;
             outBoxSize = rBox;
+            outRadius = rr;
             outTint = vec3(region_tint_r[i], region_tint_g[i], region_tint_b[i]);
             outBaseStrength = region_base_strength[i];
         }
@@ -679,9 +685,11 @@ void main() {
     vec3 activeTint;
     // The element's own colour strength; 0 outside multi-region mode.
     float activeBaseStrength = 0.0;
+    // Radius of the shape being drawn: the global one, or the pod's own.
+    float activeRadius = corner_radius;
 
     if (multi_region_mode > 0.5) {
-        findActiveRegion(pixel_coord, padding, local_pos, box_size, activeTint, activeBaseStrength);
+        findActiveRegion(pixel_coord, padding, local_pos, box_size, activeTint, activeBaseStrength, activeRadius);
     } else {
         // The actor can be much larger than the glass (a monitor-sized
         // capture), so the shape comes from dock_*, not from the resolution.
@@ -700,7 +708,7 @@ void main() {
         activeTint = vec3(tint_r, tint_g, tint_b);
     }
 
-    vec2 corner = cornerShape(box_size, corner_radius);
+    vec2 corner = cornerShape(box_size, activeRadius);
     float d = sdRoundRect(local_pos, box_size, corner);
 
     float lensBand = lensBandFor(min(box_size.x, box_size.y));

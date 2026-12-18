@@ -33,8 +33,10 @@ export function stepMenuSpring(scale, elapsedMs) {
         return { closing, stopped, scale: Math.max(0.001, s), opacity: clampOpacity((s - 0.3) / 0.7 * 255) };
     return { closing, stopped, scale: 0.2 + s * 0.8, opacity: clampOpacity((s / 0.3) * 255) };
 }
-export function applyMenuFrame(frame, animActor, glass, menuActor, sync) {
-    animActor.set_scale(frame.scale, frame.scale);
+export function applyMenuFrame(frame, animActor, glass, menuActor, sync, dx = 0, dy = 0) {
+    // `dx`/`dy` are the jiggle of the two axes (see jiggle.js): the spring scale
+    // stays in charge of the opening, the wobble only leans it a hair.
+    animActor.set_scale(frame.scale * (1 + dx), frame.scale * (1 - dy));
     glass.opacity = frame.opacity;
     animActor.opacity = frame.opacity;
     sync();
@@ -50,7 +52,7 @@ export function applyMenuFrame(frame, animActor, glass, menuActor, sync) {
         animActor.opacity = 0;
         return;
     }
-    animActor.set_scale(1.0, 1.0);
+    animActor.set_scale(1 + dx, 1 - dy);
     animActor.opacity = 255;
     glass.opacity = 255;
     sync();

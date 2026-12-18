@@ -278,8 +278,10 @@ export class ApplicationManager {
         }
     }
     _updateEffectParams() {
-        for (const state of this._states.values())
+        for (const state of this._states.values()) {
             this._applyAppearance(state.glass, state.profile);
+            this._applySayriRadius(state.glass, state.windowActor.get_meta_window());
+        }
     }
     _applyAppearance(glass, profile) {
         const k = (suffix) => this._profileKey(profile, suffix);
@@ -311,6 +313,19 @@ export class ApplicationManager {
                 this._setupWindow(actor);
         }
     }
+    /**
+     * Sayri's glass hosts carry their corner radius in the window title
+     * ("sayri-glass-r<px>"): the pill asks for a capsule, the response card
+     * for a radius concentric with its Cairo corner.
+     */
+    _applySayriRadius(glass, metaWin) {
+        if (!metaWin)
+            return;
+        const match = /^sayri-glass-r([0-9]+(?:\.[0-9]+)?)$/.exec(metaWin.get_title() || '');
+        if (match)
+            glass.setCornerRadius(parseFloat(match[1]));
+    }
+
     _setupWindow(windowActor) {
         if (this._states.has(windowActor))
             return;
@@ -334,6 +349,7 @@ export class ApplicationManager {
         glass.set_name('liquid-glass-window');
         glass.setPadding(this._glassMargin);
         this._applyAppearance(glass, profile);
+        this._applySayriRadius(glass, windowActor.get_meta_window());
         glass.setIsDock(false);
         // No rim, specular or sheen: around a window with translucent content
         // they read as a bright frame. Only this window's glass is affected.

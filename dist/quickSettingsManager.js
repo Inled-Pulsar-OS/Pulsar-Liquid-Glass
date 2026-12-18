@@ -2,6 +2,7 @@ import { ToggleStyles } from './quickSettings/toggleStyles.js';
 import { stepMenuSpring, applyMenuFrame, showMenuAtRest } from './animation/menuSpring.js';
 import { addFrameTicker, removeFrameTicker, normalizeAnimationIntervalMs } from './animation/frameTicker.js';
 import { Spring } from './animation/spring.js';
+import { Jiggle } from './animation/jiggle.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import Clutter from 'gi://Clutter';
 import St from 'gi://St';
@@ -185,6 +186,9 @@ export class QuickSettingsManager {
         this._menuXoffset = 0;
         this._menuYoffset = 0;
         this._springScale = new Spring(120, 8, 1.0);
+        // The GTK-style wobble layered on the open: the panel overshoots and
+        // settles with the two axes slightly out of step.
+        this._jiggle = new Jiggle();
         this._springStiffness = 120;
         this._springDamping = 8;
         this._springMass = 1.0;
@@ -705,10 +709,13 @@ export class QuickSettingsManager {
             // see-through (MacTahoe) a toggle's two states can differ only in
             // alpha. Where the panel is opaque the coverage is always 1.
             let baseStrength = hasBase ? this._toggleBaseStrength * entry.baseAlpha : 0.0;
+            // A pod may ask for its own corner radius (a round button needs
+            // half its height); 0 means "use the shared toggle radius".
+            const podRadius = Number(toggle._macPodRadius) || 0.0;
             layout.regions.push({
                 x: regionX, y: regionY, w: regionW, h: regionH,
                 tintR: base[0], tintG: base[1], tintB: base[2],
-                baseStrength,
+                baseStrength, radius: podRadius,
             });
             layout.minX = Math.min(layout.minX, regionX);
             layout.minY = Math.min(layout.minY, regionY);
@@ -1314,6 +1321,9 @@ export class QuickSettingsManager {
             this._tickId = 0;
         }
         if (!this._enableAnimation) {
+            // No wobble either: the menu goes straight to rest, and a jiggle
+            // left over from the previous open must not scale it afterwards.
+            this._jiggle.reset();
             showMenuAtRest(this.glass, this.animActor);
             return;
         }
@@ -1322,6 +1332,11 @@ export class QuickSettingsManager {
         if (this.glass)
             this.glass.remove_all_transitions();
         this._springScale.target = targetValue;
+        // A jiggle only on the way in: closing keeps its plain decay.
+        if (targetValue === 1)
+            this._jiggle.kick();
+        else
+            this._jiggle.reset();
         if (this._tickId === 0) {
             let lastTime = GLib.get_monotonic_time();
             this._tickId = addFrameTicker(() => {
@@ -1333,10 +1348,14 @@ export class QuickSettingsManager {
                 let elapsedMs = (currentTime - lastTime) / 1000;
                 lastTime = currentTime;
                 const frame = stepMenuSpring(this._springScale, elapsedMs);
-                if (frame.stopped)
+                // The wobble outlives the spring for a few frames, so the loop
+                // stops only when both are at rest.
+                const [dx, dy] = this._jiggle.update(elapsedMs);
+                const done = frame.stopped && this._jiggle.settled;
+                if (done)
                     this._tickId = 0;
-                applyMenuFrame(frame, this.animActor, this.glass, this.menu.actor, () => this._syncGeometry());
-                return frame.stopped ? GLib.SOURCE_REMOVE : GLib.SOURCE_CONTINUE;
+                applyMenuFrame(frame, this.animActor, this.glass, this.menu.actor, () => this._syncGeometry(), dx, dy);
+                return done ? GLib.SOURCE_REMOVE : GLib.SOURCE_CONTINUE;
             }, normalizeAnimationIntervalMs(this._animationInterval));
         }
     }

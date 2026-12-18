@@ -109,6 +109,8 @@ export default class LiquidGlassExtension extends Extension {
 
     this._dumpShortcut = new DumpShortcut(this._settings);
     this._dumpShortcut.setup();
+
+    startCursorLight(this._settings);
   }
 
   disable() {

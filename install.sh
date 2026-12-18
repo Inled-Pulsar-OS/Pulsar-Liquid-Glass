@@ -88,6 +88,25 @@ if [ -d "$SCHEMA_DIR" ] && ls "$SCHEMA_DIR"/*.gschema.xml >/dev/null 2>&1; then
   fi
 fi
 
+# ------------------------------------------------------------ preset data
+# preset.dconf holds the exact Pulsar OS settings (glass levels, shadows,
+# menus, notifications, quick settings, desktop widgets). On a fresh machine
+# the schema defaults are already these values; loading the preset also covers
+# a machine that still has older partial dconf values. On a tuned machine the
+# existing values are kept unless --reset-settings is passed.
+DCONF_PATH="/org/gnome/shell/extensions/liquid-glass/"
+if [ -f "$SRC_DIR/preset.dconf" ]; then
+  FORCE_PRESET=0
+  [ "${1:-}" = "--reset-settings" ] && FORCE_PRESET=1
+  if [ "$FORCE_PRESET" = 1 ]; then
+    dconf load "$DCONF_PATH" < "$SRC_DIR/preset.dconf" && ok "Pulsar OS preset loaded (--reset-settings)"
+  elif ! dconf dump "$DCONF_PATH" 2>/dev/null | grep -q '^glass-profile-shape-n='; then
+    dconf load "$DCONF_PATH" < "$SRC_DIR/preset.dconf" && ok "Pulsar OS preset loaded"
+  else
+    info "Existing settings kept; pass --reset-settings to load the Pulsar OS preset"
+  fi
+fi
+
 # ---------------------------------------------------------------- enabling
 echo
 if gnome-extensions enable "$UUID" 2>/dev/null; then

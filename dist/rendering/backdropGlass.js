@@ -138,8 +138,9 @@ export const GlassActor = GObject.registerClass(class GlassActor extends Clutter
      * shader-space pixels, so the blur radius means the same at every
      * monitor scale.
      */
-    _runBlur(root, ctx, texture, blurRect, key) {
+    _runBlur(root, ctx, texture, blurRect, key, slot = null) {
         const blur = this._renderer.blur;
+        blur.use(slot);
         if (blur.passCount <= 0)
             return;
         const w = Math.max(1, Math.round(blurRect[2]));
@@ -284,6 +285,7 @@ export const GlassActor = GObject.registerClass(class GlassActor extends Clutter
     setBrightness(brightness) { this._renderer.setBrightness(brightness); }
     setContrast(contrast) { this._renderer.setContrast(contrast); }
     setSaturation(saturation) { this._renderer.setSaturation(saturation); }
+    setCursorLight(uvX, uvY, radiusPx) { this._renderer.setCursorLight(uvX, uvY, radiusPx); }
 });
 /**
  * A glass drawn straight onto the stage (dock, menus, notifications, OSDs,
@@ -339,7 +341,9 @@ export const BackdropGlass = GObject.registerClass(paintNodeWithContext(class Ba
         if (changed || moved || (painted && !this._wasPainted))
             this._relays.redrawArea();
         this._wasPainted = painted;
-        this._copier.prune(this.peek_stage_views());
+        const views = this.peek_stage_views();
+        this._copier.prune(views);
+        this._renderer.blur.prune(views);
     }
     vfunc_paint_node(root, paintContext) {
         const ctx = this._beginPaint();
@@ -360,7 +364,7 @@ export const BackdropGlass = GObject.registerClass(paintNodeWithContext(class Ba
         const blurRect = this._stageToShader(copy.rect, kx, ky);
         if (!blurRect)
             return;
-        this._runBlur(root, ctx, copy.texture, blurRect, [copy.texture, copy.serial]);
+        this._runBlur(root, ctx, copy.texture, blurRect, [copy.texture, copy.serial], copy.view);
         const compositeRect = this._composite(root, copy.texture, blurRect, kx, ky, resW, resH);
         this._snapshot(() => {
             const round = (v) => +v.toFixed(2);

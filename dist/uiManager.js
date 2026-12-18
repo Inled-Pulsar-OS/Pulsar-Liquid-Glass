@@ -1460,8 +1460,12 @@ export class UIManager {
         }
     }
     // The shell stays dark for the default scheme too, but that scheme asks for light apps, so the cards follow it.
+    /* Pulsar OS: il tema shell e' scuro per costruzione, quindi lo schema
+     * 'default' deve restare scuro. Prima bastava NON essere prefer-dark per
+     * far comparire la variante chiara, che dipingeva testo e icone di nero
+     * sopra il vetro trasparente (pannelli illeggibili). */
     _syncStyleVariant() {
-        if (St.Settings.get().color_scheme !== St.SystemColorScheme.PREFER_DARK)
+        if (St.Settings.get().color_scheme === St.SystemColorScheme.PREFER_LIGHT)
             this.animActor.add_style_class_name('liquid-glass-light');
         else
             this.animActor.remove_style_class_name('liquid-glass-light');
