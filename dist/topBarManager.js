@@ -355,10 +355,11 @@ export class TopBarManager {
             for (const [actor, original] of [...this._savedStyles, ...this._childrenStyles])
                 actor.set_style(own(original));
             const themeHeight = panel.get_theme_node().get_height();
-            // pulsaros-ui-tweaks' panel-size (0 = leave it to the theme) wins over the
-            // theme's own height: our inline height would otherwise cancel it.
+            // pulsaros-ui-tweaks' panel-size (0 = leave it to the theme) is the height of the
+            // whole bar, margins included: our inline height would otherwise cancel it.
             const tweaksSize = readPanelSizeSetting();
-            const baseHeight = tweaksSize > 0 ? tweaksSize : (themeHeight > 0 ? themeHeight : panel.get_preferred_height(-1)[1]);
+            const themeBase = themeHeight > 0 ? themeHeight : panel.get_preferred_height(-1)[1];
+            const baseHeight = tweaksSize > 0 ? Math.max(14, tweaksSize - top - bottom) : themeBase;
             const totalHeight = baseHeight + top + bottom;
             for (const [actor, original] of this._savedStyles) {
                 if (actor === panel) {
