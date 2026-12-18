@@ -294,7 +294,16 @@ export class LockScreenGlass {
         const conns = ['notify::allocation', 'notify::visible', 'notify::opacity', 'notify::mapped']
             .map(sig => target.connect(sig, sync));
         const destroyId = target.connect('destroy', () => this._detach(target, true));
-        this._states.set(target, { glass, conns, destroyId, origStyle });
+        // Ancestors fading in or out (lock screen wake/blank) change this actor's paint opacity without any
+        // signal on it, so follow the stage's frames too: the glass can never stay hidden.
+        const slots = { signal: 0, first: 0 };
+        startSyncLoop({ get: () => slots.signal, set: v => { slots.signal = v; } }, { get: () => slots.first, set: v => { slots.first = v; } }, {
+            alive: () => !!glass.get_parent() && !!target.get_stage?.(),
+            honourFreeze: false,
+            errorTag: 'LockScreenGlass',
+            step: sync,
+        });
+        this._states.set(target, { glass, conns, destroyId, origStyle, slots });
         sync();
     }
     _detach(target, destroyed = false) {
@@ -327,6 +336,8 @@ export class LockScreenGlass {
             }
             catch (e) { }
         }
+        if (state.slots)
+            stopStageLoop({ get: () => state.slots.signal, set: v => { state.slots.signal = v; } }, { get: () => state.slots.first, set: v => { state.slots.first = v; } });
         try {
             state.glass.destroy();
         }
