@@ -174,6 +174,7 @@ class TextGlass extends Clutter.Actor {
         this._blurBox.add_child(this._wallpaper);
 
         this._field = new Clutter.Actor();
+        this._field.set_content_scaling_filters(Clutter.ScalingFilter.LINEAR, Clutter.ScalingFilter.LINEAR);
         this.add_child(this._field);
 
         this._bgManager = null;
@@ -266,7 +267,12 @@ class TextGlass extends Clutter.Actor {
         if (!this._paintGlyphs)
             return;
 
-        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        // Rasterise for the sharpest monitor, and never below 2x: on a 1x monitor next to a HiDPI one (or the
+        // reverse) a field made at 1x shows its texels as blocks in the refraction.
+        let scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        for (const m of Main.layoutManager.monitors)
+            scale = Math.max(scale, Math.ceil(m.geometry_scale ?? 1));
+        scale = Math.min(3, Math.max(2, scale));
         const w = this._width * scale;
         const h = this._height * scale;
 
