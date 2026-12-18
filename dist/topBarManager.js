@@ -2,6 +2,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import Clutter from 'gi://Clutter';
 import St from 'gi://St';
+import Gio from 'gi://Gio';
 import { BackdropGlass } from './rendering/backdropGlass.js';
 import { ensureGlassAllocated } from './actors/allocation.js';
 import { isActorValid } from './actors/lifecycle.js';
@@ -18,6 +19,22 @@ function sanitizeStyle(value) {
     return value === 'pill' || value === 'islands' ? value : 'off';
 }
 /** Glass behind the top bar: one pill or separate islands for its three button groups. */
+const TWEAKS_SCHEMA = 'org.gnome.shell.extensions.pulsaros-ui-tweaks';
+let _tweaksSettings = null;
+function readPanelSizeSetting() {
+    try {
+        if (!_tweaksSettings) {
+            const src = Gio.SettingsSchemaSource.get_default();
+            if (!src?.lookup(TWEAKS_SCHEMA, true))
+                return 0;
+            _tweaksSettings = new Gio.Settings({ schema_id: TWEAKS_SCHEMA });
+        }
+        return _tweaksSettings.get_int('panel-size');
+    }
+    catch (e) {
+        return 0;
+    }
+}
 export class TopBarManager {
     _path;
     _settings;
@@ -338,7 +355,10 @@ export class TopBarManager {
             for (const [actor, original] of [...this._savedStyles, ...this._childrenStyles])
                 actor.set_style(own(original));
             const themeHeight = panel.get_theme_node().get_height();
-            const baseHeight = themeHeight > 0 ? themeHeight : panel.get_preferred_height(-1)[1];
+            // pulsaros-ui-tweaks' panel-size (0 = leave it to the theme) wins over the
+            // theme's own height: our inline height would otherwise cancel it.
+            const tweaksSize = readPanelSizeSetting();
+            const baseHeight = tweaksSize > 0 ? tweaksSize : (themeHeight > 0 ? themeHeight : panel.get_preferred_height(-1)[1]);
             const totalHeight = baseHeight + top + bottom;
             for (const [actor, original] of this._savedStyles) {
                 if (actor === panel) {
