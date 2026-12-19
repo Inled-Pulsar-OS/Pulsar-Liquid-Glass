@@ -1,6 +1,7 @@
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {clearImageCache} from './lib/draw.js';
+import {constructDetached} from './lib/desktopWidget.js';
 import {TimerModel} from './lib/timerModel.js';
 import {AnalogClock} from './widgets/clockAnalog.js';
 import {DigitalClock} from './widgets/clockDigital.js';
@@ -65,6 +66,15 @@ export class MacosWidgetManager {
             this._extension.timerModel = null;
         }
         clearImageCache();
+    }
+
+    /* A widget that is not on the desktop, for a host that lays it out itself
+     * (see constructDetached). The caller owns it and destroys it. */
+    createDetached(key) {
+        const entry = WIDGETS.find(w => w.key === key);
+        if (!entry)
+            return null;
+        return constructDetached(() => entry.create(this._extension, this._settings));
     }
 
     _sync() {

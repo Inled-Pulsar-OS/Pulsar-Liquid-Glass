@@ -29,11 +29,26 @@ const STYLE_KEYS = [
 const EDGE_MARGIN = 48;
 const HOVER_FADE_MS = 180;
 
+/* A "detached" widget is the same widget without the desktop around it: it is
+ * not put on the background, has no glass of its own, cannot be dragged and has
+ * no menu. Whoever asked for it (the Notification Centre) puts it in a card and
+ * scales it; the card provides the glass. Set only while the constructor runs. */
+let _constructDetached = false;
+export function constructDetached(create) {
+    _constructDetached = true;
+    try {
+        return create();
+    } finally {
+        _constructDetached = false;
+    }
+}
+
 export const DesktopWidget = GObject.registerClass(
 class DesktopWidget extends St.Widget {
     _init(extension, settings, prefix) {
         super._init({reactive: true, track_hover: true});
 
+        this._detached = _constructDetached;
         this._extension = extension;
         this._settings = settings;
         this._prefix = prefix;
@@ -58,9 +73,13 @@ class DesktopWidget extends St.Widget {
         });
         this.connect('notify::hover', () => this._animateHover(this.hover ? 1 : 0));
 
+        // Subclasses fill the menu with items they later update, so a detached
+        // widget builds it too; nothing can open it.
         this._buildMenu();
-
-        Main.layoutManager._backgroundGroup.add_child(this);
+        if (this._detached)
+            this.glass.visible = false;
+        else
+            Main.layoutManager._backgroundGroup.add_child(this);
 
         const geometryKeys = ['x', 'y', ...this.sizeKeys()].map(k => `changed::${prefix}-${k}`);
         for (const signal of geometryKeys)
@@ -110,6 +129,14 @@ class DesktopWidget extends St.Widget {
             return;
 
         const [width, height] = this.readSize().map(v => Math.max(80, Math.round(v)));
+        if (this._detached) {
+            this._width = width;
+            this._height = height;
+            this.set_size(width, height);
+            this.body.set_size(width, height);
+            this.layoutContent(width, height);
+            return;
+        }
         let x = this._settings.get_int(`${this._prefix}-x`);
         let y = this._settings.get_int(`${this._prefix}-y`);
 
@@ -137,6 +164,8 @@ class DesktopWidget extends St.Widget {
     // --- Pointer: drag, menu, specular hover ---
 
     vfunc_button_press_event(event) {
+        if (this._detached)
+            return Clutter.EVENT_PROPAGATE;
         const button = event.get_button();
 
         if (button === Clutter.BUTTON_SECONDARY) {
@@ -240,7 +269,7 @@ class DesktopWidget extends St.Widget {
         this._settings.disconnectObject(this);
         this._interfaceSettings.disconnectObject(this);
         Main.layoutManager.disconnectObject(this);
-        this._menu.destroy();
+        this._menu?.destroy();
     }
 
     // --- Hooks for subclasses ---

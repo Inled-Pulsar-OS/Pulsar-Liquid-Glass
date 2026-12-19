@@ -1,12 +1,11 @@
-// A Notification Centre widget living on the desktop.
+// A Notification Centre card shown as a desktop widget.
 //
-// The card is built and owned by the Notification Centre extension (it keeps
-// it up to date either way); this widget only lends it a glass and a place on
-// the desktop. Moving a widget between the centre and the desktop therefore
-// re-parents the same card and never builds a second copy of it.
+// The centre builds a fresh, independent copy of the card for this widget and
+// keeps it up to date (see NotificationCentre.cardInstance), so the same
+// widget can be in the centre and on the desktop at the same time.
 //
 // The centre is reached through its extension object, so nothing here breaks
-// when it is not installed: the widget just stays empty and hidden.
+// when it is not installed: the widget just stays empty.
 
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
@@ -17,6 +16,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {DesktopWidget} from '../lib/desktopWidget.js';
 
 const NC_UUID = 'macos-notification-center@pulsar.local';
+const REFRESH_SECONDS = 4;
 
 function notificationCentre() {
     try {
@@ -32,45 +32,34 @@ class NcCardWidget extends DesktopWidget {
     _init(extension, settings, prefix, id) {
         super._init(extension, settings, prefix);
         this._id = id;
-        this._card = null;
+        this._instance = null;
         this._wrap = new St.Bin({style_class: 'nc2-drawer nc2-hosted', style: 'padding: 0;'});
         this.body.add_child(this._wrap);
         this._adopt();
         this.start();
-        // The card is built a moment after the extensions come up: try again.
+        // The centre builds its cards a moment after the extensions come up.
         this._retry = [300, 1500, 4000].map(ms => GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
-            if (!this._card)
+            if (!this._instance) {
                 this._adopt();
-            if (this._card)
-                this.start();
+                if (this._instance)
+                    this.start();
+            }
             return GLib.SOURCE_REMOVE;
         }));
+        this._tick = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, REFRESH_SECONDS, () => {
+            try {
+                this._instance?.refresh();
+            } catch (e) {}
+            return GLib.SOURCE_CONTINUE;
+        });
     }
 
     _adopt() {
-        const nc = notificationCentre();
-        const card = nc?.widgetActor?.(this._id);
-        if (!card)
+        const inst = notificationCentre()?.cardInstance?.(this._id);
+        if (!inst)
             return;
-        try {
-            card.get_parent()?.remove_child(card);
-        } catch (e) {}
-        this._wrap.set_child(card);
-        this._card = card;
-    }
-
-    _release() {
-        const card = this._card;
-        this._card = null;
-        if (!card)
-            return;
-        try {
-            this._wrap.remove_child(card);
-        } catch (e) {}
-        // Back to the centre, if that is where the layout wants it.
-        try {
-            notificationCentre()?.widgetReleased?.(this._id, card);
-        } catch (e) {}
+        this._instance = inst;
+        this._wrap.set_child(inst.card);
     }
 
     // --- DesktopWidget hooks ---
@@ -80,7 +69,7 @@ class NcCardWidget extends DesktopWidget {
     }
 
     readSize() {
-        const size = this._card?._macSize;
+        const size = this._instance?.card?._macSize;
         return size ? [size[0] + 8, size[1] + 8] : [160, 160];
     }
 
@@ -90,12 +79,16 @@ class NcCardWidget extends DesktopWidget {
     }
 
     _onDestroy() {
-        for (const id of this._retry ?? []) {
+        for (const id of [...(this._retry ?? []), this._tick]) {
             try {
                 GLib.source_remove(id);
             } catch (e) {}
         }
-        this._release();
+        this._tick = 0;
+        try {
+            this._instance?.dispose();
+        } catch (e) {}
+        this._instance = null;
         super._onDestroy();
     }
 });

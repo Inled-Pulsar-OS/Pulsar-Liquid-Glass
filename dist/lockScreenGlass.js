@@ -192,8 +192,18 @@ export class LockScreenGlass {
             const monitor = resolveMonitorGeometry([box, container]) || Main.layoutManager.primaryMonitor;
             // Where the desktop puts it by default: horizontally centered, a little above the middle; kept below
             // the Face ID icons at the top.
-            const lx = Math.round((monitor.width - clock._width) / 2);
-            const ly = Math.round(Math.max(monitor.height * 0.34 - clock._height / 2, 110));
+            let lx = Math.round((monitor.width - clock._width) / 2);
+            let ly = Math.round(Math.max(monitor.height * 0.34 - clock._height / 2, 110));
+            // A secondary monitor has no entry or Face ID row, and the lock screen's own clock is centered in it:
+            // the glass clock takes the place of that clock instead of the primary monitor's default.
+            if (monitor !== Main.layoutManager.primaryMonitor) {
+                const [bx, by] = box.get_transformed_position();
+                const [bw, bh] = box.get_transformed_size();
+                if (bw > 0 && bh > 0) {
+                    lx = Math.round(bx + bw / 2 - monitor.x - clock._width / 2);
+                    ly = Math.round(by + bh / 2 - monitor.y - clock._height / 2);
+                }
+            }
             clock.place(lx, ly, monitor.x + lx, monitor.y + ly);
             clock.opacity = container.get_paint_opacity();
         };
