@@ -68,6 +68,11 @@ export class UIManager {
         return { get: () => this._frameSignalId, set: (id) => { this._frameSignalId = id; } };
     }
     _glassExpand;
+    // A menu can ask for its own glass margin (a pinned Control Center control fits its glass to the control).
+    get _expand() {
+        const own = this.menu?._pulsarGlassExpand;
+        return own === undefined || own === null ? this._glassExpand : own;
+    }
     _menuXoffset;
     _menuYoffset;
     _menuScale = 1.0;
@@ -732,12 +737,26 @@ export class UIManager {
             return;
         if (!this._syncBgVisibility())
             return;
+        // A menu can ask for its own corner radius too (see _expand).
+        const ownRadius = this.menu?._pulsarGlassRadius;
+        if (ownRadius !== undefined && ownRadius !== null) {
+            if (this._cornerRadius !== ownRadius) {
+                this._ownRadius = true;
+                this._cornerRadius = ownRadius;
+                this.glass.setCornerRadius(ownRadius);
+            }
+        }
+        else if (this._ownRadius) {
+            this._ownRadius = false;
+            this._cornerRadius = this._settings.get_double(this._key('corner-radius'));
+            this.glass.setCornerRadius(this._cornerRadius);
+        }
         const { w, h, scaleX, scaleY } = this._measureMenu();
         const [animAbsX, animAbsY] = this._resolveMenuOrigin(w);
-        let bgW = w + (this._glassExpand * 2) + (SHADER_PADDING * 2);
-        let bgH = h + (this._glassExpand * 2) + (SHADER_PADDING * 2);
-        let bgX = animAbsX - this._glassExpand - SHADER_PADDING;
-        let bgY = animAbsY - this._glassExpand - SHADER_PADDING;
+        let bgW = w + (this._expand * 2) + (SHADER_PADDING * 2);
+        let bgH = h + (this._expand * 2) + (SHADER_PADDING * 2);
+        let bgX = animAbsX - this._expand - SHADER_PADDING;
+        let bgY = animAbsY - this._expand - SHADER_PADDING;
         let monitor = this._getMenuMonitorGeometry();
         let monitorX = monitor?.x ?? 0;
         let monitorY = monitor?.y ?? 0;
@@ -1252,7 +1271,7 @@ export class UIManager {
         const rest = this._menuRest();
         if (!rest)
             return null;
-        const e = this._glassExpand;
+        const e = this._expand;
         return [rest.x - e, rest.y - e, rest.w + e * 2, rest.h + e * 2];
     }
     /**
@@ -1384,7 +1403,7 @@ export class UIManager {
             return;
         }
         a.opacity = Math.round(255 * f.contentOpacity * f.glassOpacity);
-        const e = this._glassExpand;
+        const e = this._expand;
         const [bx, by, bw, bh] = f.body;
         // Never 0, which Cogl cannot invert.
         const s = Math.max(f.contentScale, 0.01);
