@@ -9,6 +9,7 @@ import {CalendarWidget} from './widgets/calendar.js';
 import {MusicWidget} from './widgets/music.js';
 import {TimerWidget} from './widgets/timer.js';
 import {WeatherWidget} from './widgets/weather.js';
+import {NcCardWidget} from './widgets/ncCard.js';
 import {CityAnalogClock, CityDigitalClock, CityMultiClock} from './widgets/worldClock.js';
 
 // Each entry: settings key that toggles the widget, and its class factory.
@@ -26,6 +27,10 @@ const WIDGETS = [
     {key: 'weather-enabled', create: (ext, settings) => new WeatherWidget(ext, settings)},
     {key: 'timer-enabled', create: (ext, settings) => new TimerWidget(ext, settings)},
     {key: 'music-enabled', create: (ext, settings) => new MusicWidget(ext, settings)},
+    // Notification Centre cards that have no desktop widget of their own.
+    {key: 'nc-reminders-enabled', create: (ext, settings) => new NcCardWidget(ext, settings, 'nc-reminders', 'reminders')},
+    {key: 'nc-system-enabled', create: (ext, settings) => new NcCardWidget(ext, settings, 'nc-system', 'system')},
+    {key: 'nc-battery-enabled', create: (ext, settings) => new NcCardWidget(ext, settings, 'nc-battery', 'battery')},
 ];
 
 export class MacosWidgetManager {

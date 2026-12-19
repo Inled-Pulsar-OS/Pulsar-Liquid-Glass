@@ -10,6 +10,35 @@
       <summary>Widgets in the Notification Centre</summary>
     </key>
 
+    <!-- Notification Centre cards placed on the desktop -->
+    <key name="nc-reminders-enabled" type="b">
+      <default>false</default>
+    </key>
+    <key name="nc-reminders-x" type="i">
+      <default>-1</default>
+    </key>
+    <key name="nc-reminders-y" type="i">
+      <default>-1</default>
+    </key>
+    <key name="nc-system-enabled" type="b">
+      <default>false</default>
+    </key>
+    <key name="nc-system-x" type="i">
+      <default>-1</default>
+    </key>
+    <key name="nc-system-y" type="i">
+      <default>-1</default>
+    </key>
+    <key name="nc-battery-enabled" type="b">
+      <default>false</default>
+    </key>
+    <key name="nc-battery-x" type="i">
+      <default>-1</default>
+    </key>
+    <key name="nc-battery-y" type="i">
+      <default>-1</default>
+    </key>
+
     <!-- Analog clock -->
     <key name="clock-analog-enabled" type="b">
       <default>false</default>
