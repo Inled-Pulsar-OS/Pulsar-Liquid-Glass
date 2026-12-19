@@ -1279,6 +1279,10 @@ export class UIManager {
      * False when there is no button to grow out of; the scale spring runs then.
      */
     _startMorph(open) {
+        // A menu that holds a control borrowed from elsewhere opts out: there is
+        // nothing of its own to fold back into the button.
+        if (this.menu?._pulsarNoMorph)
+            return false;
         const button = this._buttonRect();
         if (!this.glass || !button)
             return false;
