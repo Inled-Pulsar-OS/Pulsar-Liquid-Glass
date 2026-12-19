@@ -3,6 +3,13 @@
   <schema id="org.gnome.shell.extensions.liquidglass-widgets"
           path="/org/gnome/shell/extensions/liquidglass-widgets/">
 
+    <!-- Which widgets the Notification Centre shows, in order. The same widget
+         may live on the desktop (the <id>-enabled keys) or here, not both. -->
+    <key name="nc-layout" type="as">
+      <default>['calendar', 'reminders', 'system', 'weather', 'music', 'battery', 'worldclock']</default>
+      <summary>Widgets in the Notification Centre</summary>
+    </key>
+
     <!-- Analog clock -->
     <key name="clock-analog-enabled" type="b">
       <default>false</default>
