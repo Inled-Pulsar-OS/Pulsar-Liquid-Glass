@@ -1,0 +1,4 @@
+{
+  "domain": "liquid-glass",
+  "sources": [ {"kind": "js", "files": ["extension.js", "prefs.js", "preferences/*.js", "macos/**/*.js", "dist/**/*.js"]} ]
+}

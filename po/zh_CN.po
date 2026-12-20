@@ -1,0 +1,2082 @@
+# Machine translation: review welcome
+# Translations for liquid-glass (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the liquid-glass package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: liquid-glass\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: dist/desktop/desktopLayer.js:22
+msgid "Bottom Left"
+msgstr "左下角"
+
+#: dist/desktop/desktopLayer.js:22
+msgid "Bottom Right"
+msgstr "右下角"
+
+#: dist/desktop/desktopLayer.js:22
+msgid "Top Left"
+msgstr "左上角"
+
+#: dist/desktop/desktopLayer.js:22
+msgid "Top Right"
+msgstr "右上角"
+
+#: dist/desktop/desktopLayer.js:23 preferences/desktop.js:21
+msgid "Center"
+msgstr "居中"
+
+#: dist/desktop/desktopLayer.js:292
+msgid "Move"
+msgstr "移动"
+
+#: dist/desktop/desktopLayer.js:292
+msgid "Move and Resize"
+msgstr "移动并调整大小"
+
+#: dist/desktop/desktopLayer.js:294
+msgid "Reset Size"
+msgstr "重置大小"
+
+#: dist/desktop/desktopLayer.js:296 macos/prefs.js:77
+msgid "Position"
+msgstr "位置"
+
+#: dist/desktop/desktopLayer.js:304
+msgid "Desktop Settings"
+msgstr "桌面设置"
+
+#: dist/desktop/editFrame.js:64
+msgid "Done"
+msgstr "完成"
+
+#: dist/desktop/events.js:31
+msgid "Up Next"
+msgstr "接下来"
+
+#: dist/desktop/events.js:68
+msgid "No calendars"
+msgstr "无日历"
+
+#: dist/desktop/events.js:83 macos/widgets/worldClock.js:43
+msgid "Tomorrow"
+msgstr "明天"
+
+#: dist/desktop/events.js:89 macos/widgets/calendar.js:162
+msgid "All day"
+msgstr "全天"
+
+#: dist/desktop/events.js:92
+msgid "Nothing else today or tomorrow"
+msgstr "今明两天没有其他日程"
+
+#: dist/desktop/weather.js:29 dist/desktop/weather.js:65
+#: macos/lib/weatherData.js:43
+msgid "Clear"
+msgstr "晴"
+
+#: dist/desktop/weather.js:30
+msgid "Mostly Clear"
+msgstr "大部晴朗"
+
+#: dist/desktop/weather.js:31 dist/desktop/weather.js:65
+#: macos/lib/weatherData.js:45
+msgid "Partly Cloudy"
+msgstr "多云转晴"
+
+#: dist/desktop/weather.js:32 dist/desktop/weather.js:65
+msgid "Cloudy"
+msgstr "阴"
+
+#: dist/desktop/weather.js:33 dist/desktop/weather.js:66
+#: macos/lib/weatherData.js:47
+msgid "Fog"
+msgstr "雾"
+
+#: dist/desktop/weather.js:34 macos/lib/weatherData.js:48
+msgid "Rime Fog"
+msgstr "雾凇"
+
+#: dist/desktop/weather.js:35 macos/lib/weatherData.js:49
+msgid "Light Drizzle"
+msgstr "小毛毛雨"
+
+#: dist/desktop/weather.js:36 macos/lib/weatherData.js:50
+msgid "Drizzle"
+msgstr "毛毛雨"
+
+#: dist/desktop/weather.js:37
+msgid "Heavy Drizzle"
+msgstr "大毛毛雨"
+
+#: dist/desktop/weather.js:38 dist/desktop/weather.js:39
+#: macos/lib/weatherData.js:52
+msgid "Freezing Drizzle"
+msgstr "冻毛毛雨"
+
+#: dist/desktop/weather.js:40
+msgid "Light Rain"
+msgstr "小雨"
+
+#: dist/desktop/weather.js:41 dist/desktop/weather.js:66
+#: macos/lib/weatherData.js:55
+msgid "Rain"
+msgstr "雨"
+
+#: dist/desktop/weather.js:42 macos/lib/weatherData.js:56
+msgid "Heavy Rain"
+msgstr "大雨"
+
+#: dist/desktop/weather.js:43 dist/desktop/weather.js:44
+#: macos/lib/weatherData.js:57
+msgid "Freezing Rain"
+msgstr "冻雨"
+
+#: dist/desktop/weather.js:45
+msgid "Light Snow"
+msgstr "小雪"
+
+#: dist/desktop/weather.js:46 dist/desktop/weather.js:67
+#: macos/lib/weatherData.js:60
+msgid "Snow"
+msgstr "雪"
+
+#: dist/desktop/weather.js:47 macos/lib/weatherData.js:61
+msgid "Heavy Snow"
+msgstr "大雪"
+
+#: dist/desktop/weather.js:48 macos/lib/weatherData.js:62
+msgid "Snow Grains"
+msgstr "米雪"
+
+#: dist/desktop/weather.js:49 dist/desktop/weather.js:50
+msgid "Rain Showers"
+msgstr "阵雨"
+
+#: dist/desktop/weather.js:51
+msgid "Violent Showers"
+msgstr "强阵雨"
+
+#: dist/desktop/weather.js:52
+msgid "Snow Showers"
+msgstr "阵雪"
+
+#: dist/desktop/weather.js:53 macos/lib/weatherData.js:67
+msgid "Heavy Snow Showers"
+msgstr "强阵雪"
+
+#: dist/desktop/weather.js:54 dist/desktop/weather.js:67
+#: macos/lib/weatherData.js:68
+msgid "Thunderstorm"
+msgstr "雷暴"
+
+#: dist/desktop/weather.js:55 dist/desktop/weather.js:56
+msgid "Thunderstorm, Hail"
+msgstr "雷暴伴冰雹"
+
+#: dist/desktop/weather.js:59 macos/lib/weatherData.js:71
+msgid "Unknown"
+msgstr "未知"
+
+#: dist/desktop/weather.js:66 macos/lib/weatherData.js:64
+msgid "Showers"
+msgstr "阵雨"
+
+#: dist/desktop/weather.js:161
+msgid "Install GNOME Weather, or choose a place in the Liquid Glass preferences"
+msgstr "请安装 GNOME 天气，或在 Liquid Glass 偏好设置中选择一个地点"
+
+#: dist/desktop/weather.js:179 macos/prefs.js:410 preferences/desktop.js:25
+msgid "Weather"
+msgstr "天气"
+
+#: dist/desktop/weather.js:248 dist/desktop/weather.js:326
+#, javascript-format
+msgid "H %s  L %s"
+msgstr "最高 %s  最低 %s"
+
+#: dist/desktop/weather.js:257
+msgid "Choose a location in GNOME Weather, or a place in the Liquid Glass preferences"
+msgstr "请在 GNOME 天气中选择位置，或在 Liquid Glass 偏好设置中选择一个地点"
+
+#: dist/desktop/weather.js:261 dist/desktop/weather.js:281
+#: macos/widgets/weather.js:204 preferences/windows.js:350
+msgid "Loading…"
+msgstr "正在载入…"
+
+#: dist/desktop/weather.js:261 dist/desktop/weather.js:276
+#: dist/desktop/weather.js:334
+msgid "Weather is not available right now"
+msgstr "天气信息暂时不可用"
+
+#: dist/desktop/weather.js:279
+msgid "Weather data by MET Norway"
+msgstr "天气数据由 MET Norway 提供"
+
+#: dist/desktop/weather.js:327
+msgid "Weather data by Open-Meteo.com"
+msgstr "天气数据由 Open-Meteo.com 提供"
+
+#: dist/diagnostics/dumpShortcut.js:63
+msgid "Diagnostic dump stopped"
+msgstr "诊断转储已停止"
+
+#: dist/diagnostics/dumpShortcut.js:73
+#, javascript-format
+msgid "Diagnostic dump running %ds — ends at %s (%s to stop)"
+msgstr "诊断转储运行中 %ds，将于 %s 结束（%s 可停止）"
+
+#: dist/iconStyle/styleColors.js:17
+msgid "Rim width"
+msgstr "边缘宽度"
+
+#: dist/iconStyle/styleColors.js:18
+msgid "Rim light away from the light"
+msgstr "背光侧的边缘光"
+
+#: dist/iconStyle/styleColors.js:19
+msgid "Sheen (top lighter than bottom)"
+msgstr "光泽（顶部比底部更亮）"
+
+#: dist/iconStyle/styleColors.js:20 dist/iconStyle/styleColors.js:49
+msgid "Plates in different colors: how far apart"
+msgstr "不同颜色的底板：相差多远"
+
+#: dist/iconStyle/styleColors.js:23 dist/iconStyle/styleColors.js:41
+msgid "Glass lightness"
+msgstr "玻璃亮度"
+
+#: dist/iconStyle/styleColors.js:24 dist/iconStyle/styleColors.js:37
+msgid "Glass opacity"
+msgstr "玻璃不透明度"
+
+#: dist/iconStyle/styleColors.js:25
+msgid "Color in the glass at full tint strength"
+msgstr "着色强度最大时玻璃中的颜色"
+
+#: dist/iconStyle/styleColors.js:26
+msgid "Plates: white mixed into the color"
+msgstr "底板：颜色中混入的白色"
+
+#: dist/iconStyle/styleColors.js:27 dist/iconStyle/styleColors.js:43
+msgid "Plates: opacity"
+msgstr "底板：不透明度"
+
+#: dist/iconStyle/styleColors.js:28
+msgid "Symbol: white mixed into the color"
+msgstr "符号：颜色中混入的白色"
+
+#: dist/iconStyle/styleColors.js:29
+msgid "Colors lighter than this get a dark symbol on plates"
+msgstr "比此值更浅的颜色，其底板上使用深色符号"
+
+#: dist/iconStyle/styleColors.js:31
+msgid "Dark symbol on plates: color mixed into the glass"
+msgstr "底板上的深色符号：混入玻璃的颜色"
+
+#: dist/iconStyle/styleColors.js:33
+msgid "Light symbol on plates: white mixed into the color"
+msgstr "底板上的浅色符号：颜色中混入的白色"
+
+#: dist/iconStyle/styleColors.js:35 dist/iconStyle/styleColors.js:40
+#: dist/iconStyle/styleColors.js:45
+msgid "Rim brightness"
+msgstr "边缘亮度"
+
+#: dist/iconStyle/styleColors.js:36
+msgid "Glass: black mixed into the color"
+msgstr "玻璃：颜色中混入的黑色"
+
+#: dist/iconStyle/styleColors.js:38
+msgid "Plates: white over the glass"
+msgstr "底板：覆盖在玻璃上的白色"
+
+#: dist/iconStyle/styleColors.js:39
+msgid "Symbol: color mixed into white"
+msgstr "符号：混入白色的颜色"
+
+#: dist/iconStyle/styleColors.js:42
+msgid "Plates: lightness"
+msgstr "底板：亮度"
+
+#: dist/iconStyle/styleColors.js:44
+msgid "Symbol: lightness"
+msgstr "符号：亮度"
+
+#: dist/iconStyle/styleColors.js:46
+msgid "Glass: white frost"
+msgstr "玻璃：白色磨砂"
+
+#: dist/iconStyle/styleColors.js:47
+msgid "Plates: white frost"
+msgstr "底板：白色磨砂"
+
+#: dist/iconStyle/styleColors.js:48
+msgid "Rim: width against the glass's"
+msgstr "边缘：相对于玻璃的宽度"
+
+#: dist/iconStyle/styleColors.js:51
+msgid "Symbol: shadow under it"
+msgstr "符号：其下方的阴影"
+
+#: dist/launcher/launcher.js:201 preferences/icons.js:153
+msgid "Search"
+msgstr "搜索"
+
+#: dist/launcher/launcher.js:837
+msgid "Back to the search"
+msgstr "返回搜索"
+
+#: dist/launcher/launcher.js:842
+msgid "Pinned"
+msgstr "已固定"
+
+#: dist/launcher/launcher.js:915
+msgid "Nothing pinned yet. Point at a search result and click the pin on its left."
+msgstr "尚未固定任何内容。将指针移到搜索结果上，然后点按其左侧的图钉。"
+
+#: macos/lib/desktopWidget.js:246
+msgid "Glass Style"
+msgstr "玻璃样式"
+
+#: macos/lib/desktopWidget.js:251
+msgid "Lock Position"
+msgstr "锁定位置"
+
+#: macos/lib/desktopWidget.js:257
+msgid "Widget Settings…"
+msgstr "小组件设置…"
+
+#: macos/lib/timerModel.js:123 macos/lib/timerModel.js:129 macos/prefs.js:380
+msgid "Timer"
+msgstr "计时器"
+
+#: macos/lib/timerModel.js:130
+msgid "Time’s up!"
+msgstr "时间到！"
+
+#: macos/lib/weatherData.js:44
+msgid "Mainly Clear"
+msgstr "基本晴朗"
+
+#: macos/lib/weatherData.js:46
+msgid "Overcast"
+msgstr "阴天"
+
+#: macos/lib/weatherData.js:51
+msgid "Dense Drizzle"
+msgstr "浓毛毛雨"
+
+#: macos/lib/weatherData.js:53
+msgid "Heavy Freezing Drizzle"
+msgstr "强冻毛毛雨"
+
+#: macos/lib/weatherData.js:54
+msgid "Slight Rain"
+msgstr "微雨"
+
+#: macos/lib/weatherData.js:58
+msgid "Heavy Freezing Rain"
+msgstr "强冻雨"
+
+#: macos/lib/weatherData.js:59
+msgid "Slight Snow"
+msgstr "微雪"
+
+#: macos/lib/weatherData.js:63
+msgid "Light Showers"
+msgstr "小阵雨"
+
+#: macos/lib/weatherData.js:65
+msgid "Heavy Showers"
+msgstr "强阵雨"
+
+#: macos/lib/weatherData.js:66
+msgid "Light Snow Showers"
+msgstr "小阵雪"
+
+#: macos/lib/weatherData.js:69
+msgid "Thunderstorm with Hail"
+msgstr "雷暴伴冰雹"
+
+#: macos/lib/weatherData.js:70
+msgid "Heavy Thunderstorm"
+msgstr "强雷暴"
+
+#: macos/lib/weatherData.js:92
+msgid "E"
+msgstr "东"
+
+#: macos/lib/weatherData.js:92
+msgid "N"
+msgstr "北"
+
+#: macos/lib/weatherData.js:92
+msgid "NE"
+msgstr "东北"
+
+#: macos/lib/weatherData.js:92
+msgid "NW"
+msgstr "西北"
+
+#: macos/lib/weatherData.js:92
+msgid "S"
+msgstr "南"
+
+#: macos/lib/weatherData.js:92
+msgid "SE"
+msgstr "东南"
+
+#: macos/lib/weatherData.js:92
+msgid "SW"
+msgstr "西南"
+
+#: macos/lib/weatherData.js:92
+msgid "W"
+msgstr "西"
+
+#: macos/lib/weatherData.js:186
+msgid "Location not found"
+msgstr "未找到位置"
+
+#: macos/lib/weatherData.js:210
+msgid "Weather unavailable"
+msgstr "天气不可用"
+
+#: macos/lib/weatherData.js:319
+msgid "Sunrise"
+msgstr "日出"
+
+#: macos/lib/weatherData.js:319
+msgid "Sunset"
+msgstr "日落"
+
+#: macos/lib/weatherData.js:350
+msgid "Precipitation expected today"
+msgstr "预计今天有降水"
+
+#: macos/lib/weatherData.js:352
+msgid "Precipitation expected tomorrow"
+msgstr "预计明天有降水"
+
+#: macos/lib/weatherData.js:354
+#, javascript-format
+msgid "No precipitation for %d day"
+msgid_plural "No precipitation for %d days"
+msgstr[0] "未来 %d 天无降水"
+
+#: macos/lib/weatherData.js:365
+#, javascript-format
+msgid "%s km/h %s"
+msgstr "%s 公里/小时 %s"
+
+#: macos/prefs.js:78 macos/prefs.js:505 macos/widgets/timer.js:770
+msgid "Reset"
+msgstr "重置"
+
+#: macos/prefs.js:114 macos/prefs.js:149
+msgid "Add a city or time zone"
+msgstr "添加城市或时区"
+
+#: macos/prefs.js:114 macos/prefs.js:149
+msgid "Change city or time zone"
+msgstr "更改城市或时区"
+
+#: macos/prefs.js:130 preferences/icons.js:136 preferences/windows.js:211
+msgid "Remove"
+msgstr "移除"
+
+#: macos/prefs.js:148
+#, javascript-format
+msgid "Up to %d cities"
+msgstr "最多 %d 个城市"
+
+#: macos/prefs.js:170
+msgid "No matching time zone"
+msgstr "没有匹配的时区"
+
+#: macos/prefs.js:218
+msgid "%s%"
+msgstr "%s%"
+
+#: macos/prefs.js:219
+#, javascript-format
+msgid "%s px"
+msgstr "%s px"
+
+#: macos/prefs.js:230
+msgid "macOS Widgets"
+msgstr "macOS 小组件"
+
+#: macos/prefs.js:234
+msgid "All Widgets"
+msgstr "所有小组件"
+
+#: macos/prefs.js:235
+msgid "Lock position"
+msgstr "锁定位置"
+
+#: macos/prefs.js:236
+msgid "Stop widgets from moving when dragged."
+msgstr "防止小组件在拖移时移动。"
+
+#: macos/prefs.js:248
+msgid "macOS Clocks"
+msgstr "macOS 时钟"
+
+#: macos/prefs.js:251
+msgid "Clock I"
+msgstr "时钟 I"
+
+#: macos/prefs.js:252
+msgid "Numbered dial. Drag a clock with the left mouse button; right-click it for options."
+msgstr "带数字的表盘。用鼠标左键拖移时钟；右键点按可查看选项。"
+
+#: macos/prefs.js:255
+msgid "Clock II"
+msgstr "时钟 II"
+
+#: macos/prefs.js:256
+msgid "Dial with hour marks and no numbers."
+msgstr "带小时刻度、无数字的表盘。"
+
+#: macos/prefs.js:259
+msgid "Clock III"
+msgstr "时钟 III"
+
+#: macos/prefs.js:260
+msgid "Ticks around the edge, with 12, 3, 6 and 9."
+msgstr "边缘带刻度，并标有 12、3、6 和 9。"
+
+#: macos/prefs.js:262
+msgid "Digital Clock"
+msgstr "数字时钟"
+
+#: macos/prefs.js:263
+msgid "Hours and minutes inside a ring of ticks that counts the seconds. Uses the 12/24-hour format from GNOME Settings."
+msgstr "小时和分钟显示在计秒的刻度环内。使用 GNOME 设置中的 12/24 小时制。"
+
+#: macos/prefs.js:264
+msgid "Smooth seconds ring"
+msgstr "平滑秒环"
+
+#: macos/prefs.js:265
+msgid "Off moves the ring once a second, which uses less power."
+msgstr "关闭后秒环每秒移动一次，更省电。"
+
+#: macos/prefs.js:268
+msgid "World Clock I"
+msgstr "世界时钟 I"
+
+#: macos/prefs.js:269
+msgid "Up to four cities on numbered dials. Each dial is light in its city’s daytime and dark at night."
+msgstr "在带数字的表盘上最多显示四个城市。每个表盘在该城市的白天为浅色，夜晚为深色。"
+
+#: macos/prefs.js:272
+msgid "World Clock II"
+msgstr "世界时钟 II"
+
+#: macos/prefs.js:273
+msgid "Up to four cities on dials with hour marks."
+msgstr "在带小时刻度的表盘上最多显示四个城市。"
+
+#: macos/prefs.js:276
+msgid "World Clock III"
+msgstr "世界时钟 III"
+
+#: macos/prefs.js:277
+msgid "One city on the edge-tick dial, with its hour difference."
+msgstr "在边缘带刻度的表盘上显示一个城市及其时差。"
+
+#: macos/prefs.js:279
+msgid "World Clock Digital"
+msgstr "数字世界时钟"
+
+#: macos/prefs.js:280
+msgid "One city on the digital clock."
+msgstr "在数字时钟上显示一个城市。"
+
+#: macos/prefs.js:287
+msgid "Glass Text Clock"
+msgstr "玻璃文字时钟"
+
+#: macos/prefs.js:288
+msgid "The digits are the glass: the wallpaper refracts through every stroke. The glass sliders on the Appearance page shape it."
+msgstr "数字本身就是玻璃：壁纸会透过每一笔画产生折射。“外观”页面上的玻璃滑块可调节其效果。"
+
+#: macos/prefs.js:290 macos/prefs.js:349 macos/prefs.js:366 macos/prefs.js:383
+#: macos/prefs.js:396 macos/prefs.js:413
+msgid "Show on desktop"
+msgstr "在桌面上显示"
+
+#: macos/prefs.js:291 macos/prefs.js:350 macos/prefs.js:371 macos/prefs.js:386
+#: macos/prefs.js:399 macos/prefs.js:416 preferences/desktop.js:265
+#: preferences/icons.js:63
+msgid "Size"
+msgstr "大小"
+
+#: macos/prefs.js:292 preferences/desktop.js:91
+msgid "Font"
+msgstr "字体"
+
+#: macos/prefs.js:293
+msgid "New York"
+msgstr "New York"
+
+#: macos/prefs.js:293
+msgid "Rails"
+msgstr "轨道体"
+
+#: macos/prefs.js:293
+msgid "Rounded"
+msgstr "圆体"
+
+#: macos/prefs.js:293 preferences/pages.js:79
+msgid "Soft"
+msgstr "柔体"
+
+#: macos/prefs.js:293
+msgid "Stencil"
+msgstr "镂空体"
+
+#: macos/prefs.js:294
+msgid "Text tint"
+msgstr "文字着色"
+
+#: macos/prefs.js:295 macos/prefs.js:522 preferences/model.js:40
+#: preferences/model.js:51 preferences/model.js:65 preferences/pages.js:78
+msgid "Off"
+msgstr "关闭"
+
+#: macos/prefs.js:298
+msgid "Text color"
+msgstr "文字颜色"
+
+#: macos/prefs.js:299
+msgid "Color of the tinted text over the glass digits."
+msgstr "覆盖在玻璃数字上的着色文字的颜色。"
+
+#: macos/prefs.js:333 macos/prefs.js:367 macos/prefs.js:384 macos/prefs.js:397
+#: macos/prefs.js:414
+msgid "Layout"
+msgstr "布局"
+
+#: macos/prefs.js:334
+msgid "Grid"
+msgstr "网格"
+
+#: macos/prefs.js:334
+msgid "Row, with city names"
+msgstr "单行，带城市名称"
+
+#: macos/prefs.js:344
+msgid "Sweeping second hand"
+msgstr "连续扫动的秒针"
+
+#: macos/prefs.js:345
+msgid "Off moves the second hand once a second, which uses less power."
+msgstr "关闭后秒针每秒移动一次，更省电。"
+
+#: macos/prefs.js:353
+msgid "Fully opaque background"
+msgstr "完全不透明的背景"
+
+#: macos/prefs.js:354
+msgid "In Solid style, use a flat dark card instead of the glass material."
+msgstr "在“实色”样式下，使用扁平的深色卡片，而不是玻璃材质。"
+
+#: macos/prefs.js:363 preferences/advanced-model.js:5
+msgid "Calendar"
+msgstr "日历"
+
+#: macos/prefs.js:364
+msgid "The wide layout lists upcoming events from your calendars in GNOME Calendar (including online accounts). They are read on this computer only."
+msgstr "宽幅布局会列出 GNOME 日历中各日历（包括互联网账户）的即将到来的日程。这些日程仅在这台电脑上读取。"
+
+#: macos/prefs.js:368
+msgid "Month"
+msgstr "月"
+
+#: macos/prefs.js:368
+msgid "Wide, with upcoming events"
+msgstr "宽幅，显示即将到来的日程"
+
+#: macos/prefs.js:369
+msgid "Show events for the next"
+msgstr "显示未来多久的日程"
+
+#: macos/prefs.js:370
+msgid "14 days"
+msgstr "14 天"
+
+#: macos/prefs.js:370
+msgid "30 days"
+msgstr "30 天"
+
+#: macos/prefs.js:370
+msgid "60 days"
+msgstr "60 天"
+
+#: macos/prefs.js:370
+msgid "7 days"
+msgstr "7 天"
+
+#: macos/prefs.js:372
+msgid "First day of the week"
+msgstr "每周的第一天"
+
+#: macos/prefs.js:373 preferences/advanced.js:68 preferences/desktop.js:312
+msgid "Automatic"
+msgstr "自动"
+
+#: macos/prefs.js:373
+msgid "Monday"
+msgstr "星期一"
+
+#: macos/prefs.js:373
+msgid "Sunday"
+msgstr "星期日"
+
+#: macos/prefs.js:381
+msgid "Scroll or drag the numbers to set the time. A running timer keeps going while the screen is locked."
+msgstr "滚动或拖移数字来设置时间。正在运行的计时器在屏幕锁定时会继续计时。"
+
+#: macos/prefs.js:385 macos/prefs.js:415
+msgid "Small"
+msgstr "小"
+
+#: macos/prefs.js:385
+msgid "Wide, with presets"
+msgstr "宽幅，带预设"
+
+#: macos/prefs.js:393
+msgid "Music"
+msgstr "音乐"
+
+#: macos/prefs.js:394
+msgid "Shows what’s playing in any app that supports media controls (MPRIS). Lyrics come from LRCLIB.net and are only looked up while the lyrics view is open."
+msgstr "显示任何支持媒体控制 (MPRIS) 的 App 中正在播放的内容。歌词来自 LRCLIB.net，且仅在打开歌词视图时才会查询。"
+
+#: macos/prefs.js:398
+msgid "Bar"
+msgstr "条形"
+
+#: macos/prefs.js:398
+msgid "Square"
+msgstr "方形"
+
+#: macos/prefs.js:398
+msgid "Tall"
+msgstr "高"
+
+#: macos/prefs.js:398
+msgid "Wide"
+msgstr "宽"
+
+#: macos/prefs.js:400
+msgid "Blur upcoming lyrics"
+msgstr "模糊即将出现的歌词"
+
+#: macos/prefs.js:401
+msgid "Track title above lyrics"
+msgstr "在歌词上方显示曲目标题"
+
+#: macos/prefs.js:402
+msgid "Hide when nothing is playing"
+msgstr "未播放时隐藏"
+
+#: macos/prefs.js:403
+msgid "Fades the widget out 30 seconds after playback stops."
+msgstr "播放停止 30 秒后淡出小组件。"
+
+#: macos/prefs.js:411
+msgid "Forecasts from Open-Meteo.com (CC BY 4.0). No account or API key is needed."
+msgstr "预报来自 Open-Meteo.com (CC BY 4.0)。无需账户或 API 密钥。"
+
+#: macos/prefs.js:415
+msgid "Large"
+msgstr "大"
+
+#: macos/prefs.js:415
+msgid "Medium"
+msgstr "中"
+
+#: macos/prefs.js:417
+msgid "Temperature unit"
+msgstr "温度单位"
+
+#: macos/prefs.js:418 preferences/desktop.js:313
+msgid "Celsius"
+msgstr "摄氏度"
+
+#: macos/prefs.js:418 preferences/desktop.js:314
+msgid "Fahrenheit"
+msgstr "华氏度"
+
+#: macos/prefs.js:421
+msgid "Location"
+msgstr "位置"
+
+#: macos/prefs.js:431
+msgid "Search for a city"
+msgstr "搜索城市"
+
+#: macos/prefs.js:448
+msgid "Searching…"
+msgstr "正在搜索…"
+
+#: macos/prefs.js:453
+msgid "Search failed. Check your internet connection."
+msgstr "搜索失败。请检查您的互联网连接。"
+
+#: macos/prefs.js:457
+msgid "No places found"
+msgstr "未找到地点"
+
+#: macos/prefs.js:484
+msgid "macOS Glass"
+msgstr "macOS 玻璃"
+
+#: macos/prefs.js:488 macos/prefs.js:489 preferences/advanced.js:56
+msgid "Style"
+msgstr "样式"
+
+#: macos/prefs.js:489 macos/prefs.js:503 preferences/pages.js:50
+msgid "Glass"
+msgstr "玻璃"
+
+#: macos/prefs.js:489
+msgid "Solid"
+msgstr "实色"
+
+#: macos/prefs.js:490 preferences/pages.js:39
+msgid "Appearance"
+msgstr "外观"
+
+#: macos/prefs.js:491 preferences/advanced.js:70 preferences/icons.js:54
+msgid "Dark"
+msgstr "深色"
+
+#: macos/prefs.js:491
+msgid "Follow system"
+msgstr "跟随系统"
+
+#: macos/prefs.js:491 preferences/advanced.js:69 preferences/icons.js:55
+msgid "Light"
+msgstr "浅色"
+
+#: macos/prefs.js:492
+msgid "Glass tint"
+msgstr "玻璃着色"
+
+#: macos/prefs.js:496
+msgid "Shape"
+msgstr "形状"
+
+#: macos/prefs.js:497
+msgid "Corner radius"
+msgstr "圆角半径"
+
+#: macos/prefs.js:499
+msgid "Corner smoothness"
+msgstr "圆角平滑度"
+
+#: macos/prefs.js:511
+msgid "Edge thickness"
+msgstr "边缘厚度"
+
+#: macos/prefs.js:513
+msgid "Refraction strength"
+msgstr "折射强度"
+
+#: macos/prefs.js:515
+msgid "Refraction index"
+msgstr "折射率"
+
+#: macos/prefs.js:517
+msgid "Color fringing"
+msgstr "色散"
+
+#: macos/prefs.js:519
+msgid "Edge highlight"
+msgstr "边缘高光"
+
+#: macos/prefs.js:521
+msgid "Blur radius"
+msgstr "模糊半径"
+
+#: macos/widgets/calendar.js:128 macos/widgets/weather.js:98
+msgid "AM"
+msgstr "上午"
+
+#: macos/widgets/calendar.js:128 macos/widgets/weather.js:98
+msgid "PM"
+msgstr "下午"
+
+#: macos/widgets/calendar.js:158
+msgid "Untitled event"
+msgstr "未命名日程"
+
+#: macos/widgets/calendar.js:180
+msgid "Events today"
+msgstr "今天的日程"
+
+#: macos/widgets/calendar.js:181
+msgid "This week"
+msgstr "本周"
+
+#: macos/widgets/calendar.js:182
+msgid "Upcoming"
+msgstr "即将到来"
+
+#: macos/widgets/calendar.js:235
+msgid "Open Calendar"
+msgstr "打开日历"
+
+#: macos/widgets/calendar.js:239
+msgid "Refresh Events"
+msgstr "刷新日程"
+
+#: macos/widgets/calendar.js:345
+msgid "No upcoming events"
+msgstr "没有即将到来的日程"
+
+#: macos/widgets/calendar.js:346
+msgid "Couldn’t read your calendars"
+msgstr "无法读取您的日历"
+
+#: macos/widgets/calendar.js:346
+msgid "Loading events…"
+msgstr "正在载入日程…"
+
+#: macos/widgets/clockAnalog.js:186 macos/widgets/clockDigital.js:90
+#: macos/widgets/clockGlassText.js:188 macos/widgets/worldClock.js:525
+msgid "Adjust Date and Time…"
+msgstr "调整日期与时间…"
+
+#: macos/widgets/music.js:499 macos/widgets/music.js:500
+msgid "Loading lyrics…"
+msgstr "正在载入歌词…"
+
+#: macos/widgets/music.js:501
+msgid "Couldn’t load lyrics. Click to retry."
+msgstr "无法载入歌词。点按以重试。"
+
+#: macos/widgets/music.js:502 macos/widgets/music.js:503
+msgid "No lyrics available"
+msgstr "没有可用的歌词"
+
+#: macos/widgets/music.js:697 macos/widgets/timer.js:584
+msgid "Pause"
+msgstr "暂停"
+
+#: macos/widgets/music.js:697 macos/widgets/music.js:1115
+msgid "Play"
+msgstr "播放"
+
+#: macos/widgets/music.js:988 macos/widgets/music.js:1291
+#: macos/widgets/music.js:1295
+msgid "Lyrics"
+msgstr "歌词"
+
+#: macos/widgets/music.js:1116
+msgid "Next Track"
+msgstr "下一首曲目"
+
+#: macos/widgets/music.js:1117
+msgid "Previous Track"
+msgstr "上一首曲目"
+
+#: macos/widgets/music.js:1170
+msgid "Not Playing"
+msgstr "未在播放"
+
+#: macos/widgets/timer.js:506
+msgid "min"
+msgstr "分钟"
+
+#: macos/widgets/timer.js:507
+msgid "sec"
+msgstr "秒"
+
+#: macos/widgets/timer.js:585
+msgid "Resume"
+msgstr "继续"
+
+#: macos/widgets/timer.js:585 macos/widgets/timer.js:769
+msgid "Start"
+msgstr "开始"
+
+#: macos/widgets/timer.js:787
+msgid "Presets"
+msgstr "预设"
+
+#: macos/widgets/timer.js:811
+#, javascript-format
+msgid "%d min"
+msgid_plural "%d min"
+msgstr[0] "%d 分钟"
+
+#: macos/widgets/weather.js:153
+msgid "Refresh"
+msgstr "刷新"
+
+#: macos/widgets/weather.js:250
+msgid "Precipitation"
+msgstr "降水"
+
+#: macos/widgets/weather.js:253
+msgid "Wind"
+msgstr "风"
+
+#: macos/widgets/weather.js:285
+#, javascript-format
+msgid "H:%s  L:%s"
+msgstr "最高：%s  最低：%s"
+
+#: macos/widgets/worldClock.js:41
+msgid "Yesterday"
+msgstr "昨天"
+
+#: macos/widgets/worldClock.js:44
+msgid "Today"
+msgstr "今天"
+
+#: preferences/advanced-model.js:4 preferences/icons.js:44
+#: preferences/pages.js:68
+msgid "Dock"
+msgstr "程序坞"
+
+#: preferences/advanced-model.js:6
+msgid "Other top bar menus"
+msgstr "其他顶部栏菜单"
+
+#: preferences/advanced-model.js:7
+msgid "Menus of the other top bar indicators: keyboard layout, accessibility, extensions"
+msgstr "其他顶部栏指示器的菜单：键盘布局、辅助功能、扩展"
+
+#: preferences/advanced-model.js:8
+msgid "Notifications"
+msgstr "通知"
+
+#: preferences/advanced-model.js:9
+msgid "Quick settings"
+msgstr "快捷设置"
+
+#: preferences/advanced-model.js:10
+msgid "Volume and brightness"
+msgstr "音量与亮度"
+
+#: preferences/advanced-model.js:11 preferences/windows.js:153
+msgid "Application windows"
+msgstr "应用程序窗口"
+
+#: preferences/advanced-model.js:12
+msgid "Desktop menu"
+msgstr "桌面菜单"
+
+#: preferences/advanced-model.js:13 preferences/advanced.js:110
+#: preferences/pages.js:67
+msgid "Top bar"
+msgstr "顶部栏"
+
+#: preferences/advanced-model.js:14
+msgid "Desktop widgets"
+msgstr "桌面小组件"
+
+#: preferences/advanced-model.js:15 preferences/desktop.js:323
+#: preferences/icons.js:45
+msgid "Launcher"
+msgstr "启动器"
+
+#: preferences/advanced-model.js:19 preferences/advanced.js:81
+#: preferences/desktop.js:278 preferences/pages.js:51
+msgid "Blur"
+msgstr "模糊"
+
+#: preferences/advanced-model.js:20 preferences/pages.js:52
+msgid "Corners"
+msgstr "圆角"
+
+#: preferences/advanced-model.js:21 preferences/desktop.js:279
+#: preferences/icons.js:60 preferences/pages.js:54
+msgid "Tint strength"
+msgstr "着色强度"
+
+#: preferences/advanced-model.js:22
+msgid "Brightness"
+msgstr "亮度"
+
+#: preferences/advanced-model.js:23
+msgid "Contrast"
+msgstr "对比度"
+
+#: preferences/advanced-model.js:24
+msgid "Saturation"
+msgstr "饱和度"
+
+#: preferences/advanced-model.js:28
+msgid "Edge spacing"
+msgstr "边缘间距"
+
+#: preferences/advanced-model.js:28 preferences/advanced-model.js:29
+#: preferences/advanced-model.js:31 preferences/advanced-model.js:33
+#: preferences/advanced-model.js:34 preferences/advanced-model.js:37
+msgid "Glass expansion"
+msgstr "玻璃扩展"
+
+#: preferences/advanced-model.js:29 preferences/advanced-model.js:31
+#: preferences/advanced-model.js:34
+msgid "Horizontal offset"
+msgstr "水平偏移"
+
+#: preferences/advanced-model.js:30 preferences/advanced-model.js:32
+msgid "Menu scale"
+msgstr "菜单缩放"
+
+#: preferences/advanced-model.js:30 preferences/advanced-model.js:32
+#: preferences/advanced-model.js:33 preferences/advanced-model.js:35
+#: preferences/advanced-model.js:37
+msgid "Vertical offset"
+msgstr "垂直偏移"
+
+#: preferences/advanced-model.js:35
+msgid "Button base color"
+msgstr "按钮底色"
+
+#: preferences/advanced-model.js:36
+msgid "Button corners"
+msgstr "按钮圆角"
+
+#: preferences/advanced-model.js:39 preferences/windows.js:156
+msgid "Content opacity"
+msgstr "内容不透明度"
+
+#: preferences/advanced-model.js:40
+msgid "Margin bottom"
+msgstr "下边距"
+
+#: preferences/advanced-model.js:40
+msgid "Margin top"
+msgstr "上边距"
+
+#: preferences/advanced-model.js:41
+msgid "Margin left"
+msgstr "左边距"
+
+#: preferences/advanced-model.js:41
+msgid "Margin right"
+msgstr "右边距"
+
+#: preferences/advanced-model.js:42
+msgid "Padding bottom"
+msgstr "下内边距"
+
+#: preferences/advanced-model.js:42
+msgid "Padding top"
+msgstr "上内边距"
+
+#: preferences/advanced-model.js:43
+msgid "Padding left"
+msgstr "左内边距"
+
+#: preferences/advanced-model.js:43
+msgid "Padding right"
+msgstr "右内边距"
+
+#: preferences/advanced-model.js:49
+msgid "Spring stiffness"
+msgstr "弹簧刚度"
+
+#: preferences/advanced-model.js:50
+msgid "Spring damping"
+msgstr "弹簧阻尼"
+
+#: preferences/advanced-model.js:51
+msgid "Spring mass"
+msgstr "弹簧质量"
+
+#: preferences/advanced-model.js:52
+msgid "Animation interval (ms)"
+msgstr "动画间隔（毫秒）"
+
+#: preferences/advanced-model.js:56
+msgid "Thickness"
+msgstr "厚度"
+
+#: preferences/advanced-model.js:57 preferences/pages.js:75
+msgid "Refraction"
+msgstr "折射"
+
+#: preferences/advanced-model.js:58
+msgid "Edge smoothing"
+msgstr "边缘平滑"
+
+#: preferences/advanced-model.js:59
+msgid "Surface curvature"
+msgstr "表面曲率"
+
+#: preferences/advanced-model.js:60
+msgid "Index of refraction"
+msgstr "折射率"
+
+#: preferences/advanced-model.js:61
+msgid "Color separation"
+msgstr "色彩分离"
+
+#: preferences/advanced-model.js:62
+msgid "Corner smoothing"
+msgstr "圆角平滑"
+
+#: preferences/advanced-model.js:66
+msgid "Highlights"
+msgstr "高光"
+
+#: preferences/advanced-model.js:67
+msgid "Shininess"
+msgstr "光泽度"
+
+#: preferences/advanced-model.js:68
+msgid "Edge light width"
+msgstr "边缘光宽度"
+
+#: preferences/advanced-model.js:69 preferences/pages.js:76
+msgid "Edge light"
+msgstr "边缘光"
+
+#: preferences/advanced-model.js:70
+msgid "Edge directionality"
+msgstr "边缘方向性"
+
+#: preferences/advanced-model.js:71
+msgid "Edge falloff"
+msgstr "边缘衰减"
+
+#: preferences/advanced-model.js:72
+msgid "Edge color strength"
+msgstr "边缘颜色强度"
+
+#: preferences/advanced-model.js:73
+msgid "Sheen"
+msgstr "光泽"
+
+#: preferences/advanced-model.js:74
+msgid "Light angle"
+msgstr "光线角度"
+
+#: preferences/advanced-model.js:78
+msgid "Shadow radius"
+msgstr "阴影半径"
+
+#: preferences/advanced-model.js:79
+msgid "Shadow strength"
+msgstr "阴影强度"
+
+#: preferences/advanced-model.js:80
+msgid "Inner shading"
+msgstr "内部阴影"
+
+#: preferences/advanced-model.js:81
+msgid "Inner shading radius"
+msgstr "内部阴影半径"
+
+#: preferences/advanced.js:16 preferences/pages.js:57
+msgid "Animations"
+msgstr "动画"
+
+#: preferences/advanced.js:18
+msgid "Grow from the button"
+msgstr "从按钮展开"
+
+#: preferences/advanced.js:19
+msgid "The glass leaves the button as a drop and stretches into the menu"
+msgstr "玻璃如水滴般离开按钮，并延展成菜单"
+
+#: preferences/advanced.js:35
+msgid "Match quick settings height"
+msgstr "与快捷设置高度一致"
+
+#: preferences/advanced.js:56 preferences/advanced.js:110
+msgid "The bar itself; menus have their own entries"
+msgstr "仅限栏本身；菜单有各自的选项"
+
+#: preferences/advanced.js:57
+msgid "Apply glass to"
+msgstr "将玻璃效果应用于"
+
+#: preferences/advanced.js:59 preferences/pages.js:53
+msgid "Tint"
+msgstr "着色"
+
+#: preferences/advanced.js:64 preferences/pages.js:60
+msgid "Adaptive color"
+msgstr "自适应颜色"
+
+#: preferences/advanced.js:64 preferences/pages.js:61
+msgid "Text and icons turn light or dark to stay readable on the glass"
+msgstr "文字和图标会变浅或变深，以便在玻璃上保持清晰可读"
+
+#: preferences/advanced.js:65
+msgid "Adaptive color interval (ms)"
+msgstr "自适应颜色间隔（毫秒）"
+
+#: preferences/advanced.js:67
+msgid "Preferred text color"
+msgstr "首选文字颜色"
+
+#: preferences/advanced.js:71
+msgid "Decides only when both colors are equally readable"
+msgstr "仅在两种颜色同样清晰可读时才起作用"
+
+#: preferences/advanced.js:82
+msgid "Method"
+msgstr "方法"
+
+#: preferences/advanced.js:83
+msgid "Gaussian"
+msgstr "高斯"
+
+#: preferences/advanced.js:84
+msgid "Dual Kawase"
+msgstr "双重 Kawase"
+
+#: preferences/advanced.js:86
+msgid "Resolution"
+msgstr "分辨率"
+
+#: preferences/advanced.js:87
+msgid "Half"
+msgstr "一半"
+
+#: preferences/advanced.js:88
+msgid "Quarter"
+msgstr "四分之一"
+
+#: preferences/advanced.js:91
+msgid "Lighting"
+msgstr "光照"
+
+#: preferences/advanced.js:91
+msgid "Optics"
+msgstr "光学"
+
+#: preferences/advanced.js:91 preferences/pages.js:77
+msgid "Shadows"
+msgstr "阴影"
+
+#: preferences/advanced.js:95
+msgid "Color from backdrop"
+msgstr "取自背景的颜色"
+
+#: preferences/advanced.js:96
+msgid "Light takes the color of what is behind the glass instead of white"
+msgstr "光线采用玻璃后方内容的颜色，而不是白色"
+
+#: preferences/advanced.js:104 preferences/advanced.js:109
+msgid "Individual effects"
+msgstr "单项效果"
+
+#: preferences/advanced.js:105
+msgid "Surface"
+msgstr "表面"
+
+#: preferences/backup.js:42
+msgid "Backup"
+msgstr "备份"
+
+#: preferences/backup.js:42
+msgid "Keep your settings in a file, or move them to another computer."
+msgstr "将设置保存到文件，或迁移到另一台电脑。"
+
+#: preferences/backup.js:54
+msgid "Export settings"
+msgstr "导出设置"
+
+#: preferences/backup.js:54
+msgid "Export…"
+msgstr "导出…"
+
+#: preferences/backup.js:54
+msgid "Saves every setting to a file"
+msgstr "将所有设置存储到文件"
+
+#: preferences/backup.js:55
+msgid "Export Settings"
+msgstr "导出设置"
+
+#: preferences/backup.js:60 preferences/backup.js:68
+#, javascript-format
+msgid "Could not export: %s"
+msgstr "无法导出：%s"
+
+#: preferences/backup.js:66
+msgid "Settings exported"
+msgstr "设置已导出"
+
+#: preferences/backup.js:73
+msgid "Import settings"
+msgstr "导入设置"
+
+#: preferences/backup.js:73
+msgid "Import…"
+msgstr "导入…"
+
+#: preferences/backup.js:73
+msgid "Loads a file saved with Export; settings it does not hold stay as they are"
+msgstr "载入通过“导出”存储的文件；文件中未包含的设置保持不变"
+
+#: preferences/backup.js:74
+msgid "Import Settings"
+msgstr "导入设置"
+
+#: preferences/backup.js:80
+#, javascript-format
+msgid "Could not import: %s"
+msgstr "无法导入：%s"
+
+#: preferences/backup.js:85
+msgid "Nothing to import in that file"
+msgstr "该文件中没有可导入的内容"
+
+#: preferences/backup.js:90
+#, javascript-format
+msgid "Imported %d setting, skipped %d"
+msgid_plural "Imported %d settings, skipped %d"
+msgstr[0] "已导入 %d 项设置，跳过 %d 项"
+
+#: preferences/backup.js:92
+#, javascript-format
+msgid "Imported %d setting"
+msgid_plural "Imported %d settings"
+msgstr[0] "已导入 %d 项设置"
+
+#: preferences/blur-my-shell.js:35
+msgid "Blur my Shell is blurring popups"
+msgstr "Blur my Shell 正在模糊弹出内容"
+
+#: preferences/blur-my-shell.js:36
+msgid "Its blur shows through the glass on menus, notifications and OSDs. Turn off Popups in Blur my Shell."
+msgstr "其模糊效果会透过菜单、通知和 OSD 上的玻璃显示出来。请在 Blur my Shell 中关闭“弹出内容”。"
+
+#: preferences/blur-my-shell.js:41
+msgid "Turn Off"
+msgstr "关闭"
+
+#: preferences/controls.js:60
+msgid "Custom"
+msgstr "自定"
+
+#: preferences/controls.js:129 preferences/controls.js:164
+msgid "Custom · changing this applies everywhere"
+msgstr "自定 · 更改此项将应用于所有位置"
+
+#: preferences/desktop.js:17
+msgid "Top left"
+msgstr "左上角"
+
+#: preferences/desktop.js:18
+msgid "Top right"
+msgstr "右上角"
+
+#: preferences/desktop.js:19
+msgid "Bottom left"
+msgstr "左下角"
+
+#: preferences/desktop.js:20
+msgid "Bottom right"
+msgstr "右下角"
+
+#: preferences/desktop.js:25
+msgid "For the place below, or the location set in GNOME Weather"
+msgstr "适用于下方的地点，或 GNOME 天气中设置的位置"
+
+#: preferences/desktop.js:26
+msgid "The rest of today and tomorrow from your calendars"
+msgstr "日历中今天剩余及明天的日程"
+
+#: preferences/desktop.js:26
+msgid "Up next"
+msgstr "接下来"
+
+#: preferences/desktop.js:27
+msgid "Now playing"
+msgstr "正在播放"
+
+#: preferences/desktop.js:27
+msgid "Shown while a music or video player is running"
+msgstr "在音乐或视频播放器运行时显示"
+
+#: preferences/desktop.js:46
+msgid "Where each was put"
+msgstr "各自的放置位置"
+
+#: preferences/desktop.js:46
+msgid "Where it was moved"
+msgstr "移动到的位置"
+
+#: preferences/desktop.js:92
+msgid "Installed font"
+msgstr "已安装的字体"
+
+#: preferences/desktop.js:92
+msgid "Interface font"
+msgstr "界面字体"
+
+#: preferences/desktop.js:94
+msgid "Clock Font"
+msgstr "时钟字体"
+
+#: preferences/desktop.js:96
+msgid "Weight"
+msgstr "字重"
+
+#: preferences/desktop.js:199
+msgid "Weather place"
+msgstr "天气地点"
+
+#: preferences/desktop.js:201
+msgid "Forget the place"
+msgstr "忽略该地点"
+
+#: preferences/desktop.js:201
+msgid "Use the location set in GNOME Weather"
+msgstr "使用 GNOME 天气中设置的位置"
+
+#: preferences/desktop.js:204
+msgid "Search for a city or town"
+msgstr "搜索城市或城镇"
+
+#: preferences/desktop.js:209
+msgid "None"
+msgstr "无"
+
+#: preferences/desktop.js:209
+msgid "The location set in GNOME Weather"
+msgstr "GNOME 天气中设置的位置"
+
+#: preferences/desktop.js:233
+msgid "The search failed"
+msgstr "搜索失败"
+
+#: preferences/desktop.js:237
+#, javascript-format
+msgid "Nothing called “%s” was found"
+msgstr "未找到名为“%s”的地点"
+
+#: preferences/desktop.js:259
+msgid "Glass clock"
+msgstr "玻璃时钟"
+
+#: preferences/desktop.js:260
+msgid "A large clock whose digits are glass. Right-click it to move or resize it."
+msgstr "数字为玻璃质感的大型时钟。右键点按可移动它或调整其大小。"
+
+#: preferences/desktop.js:261
+msgid "Show the clock"
+msgstr "显示时钟"
+
+#: preferences/desktop.js:264 preferences/desktop.js:310
+msgid "Place"
+msgstr "位置"
+
+#: preferences/desktop.js:266 preferences/desktop.js:339
+msgid "Width"
+msgstr "宽度"
+
+#: preferences/desktop.js:267
+msgid "Height"
+msgstr "高度"
+
+#: preferences/desktop.js:268
+msgid "Taller digits"
+msgstr "加高数字"
+
+#: preferences/desktop.js:269
+msgid "Evenly"
+msgstr "均匀"
+
+#: preferences/desktop.js:270
+msgid "Along upright strokes"
+msgstr "沿竖直笔画"
+
+#: preferences/desktop.js:271
+msgid "How the digits grow when the height is above 1"
+msgstr "高度大于 1 时数字的拉伸方式"
+
+#: preferences/desktop.js:272
+msgid "Time format"
+msgstr "时间格式"
+
+#: preferences/desktop.js:273
+msgid "As in Settings"
+msgstr "与“设置”一致"
+
+#: preferences/desktop.js:274
+msgid "24-hour"
+msgstr "24 小时制"
+
+#: preferences/desktop.js:275
+msgid "12-hour"
+msgstr "12 小时制"
+
+#: preferences/desktop.js:277
+msgid "Show the date"
+msgstr "显示日期"
+
+#: preferences/desktop.js:286
+msgid "Widgets"
+msgstr "小组件"
+
+#: preferences/desktop.js:287
+msgid "Cards of glass on the desktop, below the windows. Right-click one to move it."
+msgstr "位于桌面上、窗口下方的玻璃卡片。右键点按可移动它。"
+
+#: preferences/desktop.js:288
+msgid "Show widgets"
+msgstr "显示小组件"
+
+#: preferences/desktop.js:308
+msgid "Sound bars"
+msgstr "声音条"
+
+#: preferences/desktop.js:309
+msgid "On Now playing. GNOME shows the microphone indicator while they listen"
+msgstr "用于“正在播放”。它们在监听时，GNOME 会显示麦克风指示器"
+
+#: preferences/desktop.js:311
+msgid "Temperature"
+msgstr "温度"
+
+#: preferences/desktop.js:324
+msgid "A search field on glass, with the same results as the overview's search."
+msgstr "玻璃质感的搜索栏，搜索结果与概览中的搜索相同。"
+
+#: preferences/desktop.js:325
+msgid "Search launcher"
+msgstr "搜索启动器"
+
+#: preferences/desktop.js:326
+msgid "Shortcut"
+msgstr "快捷键"
+
+#: preferences/desktop.js:334
+msgid "Change to pinned items"
+msgstr "切换到固定项目"
+
+#: preferences/desktop.js:335
+msgid "Morph"
+msgstr "形变"
+
+#: preferences/desktop.js:336
+msgid "Ease"
+msgstr "渐变"
+
+#: preferences/desktop.js:337
+msgid "Ctrl+P shows the pinned items. Morph flows the glass into its new shape with the content seen deep in it; Ease moves it smoothly and fades the content"
+msgstr "Ctrl+P 可显示固定项目。“形变”使玻璃流动变为新形状，内容在其深处可见；“渐变”使其平滑移动并淡出内容"
+
+#: preferences/desktop.js:339
+msgid "Of the search field and its results"
+msgstr "搜索栏及其结果的"
+
+#: preferences/desktop.js:340
+msgid "Pinned items height"
+msgstr "固定项目高度"
+
+#: preferences/desktop.js:341
+msgid "Pinned icon size"
+msgstr "固定图标大小"
+
+#: preferences/desktop.js:342
+msgid "Fewer, larger tiles in a narrow launcher; the tiles are spread evenly over the row"
+msgstr "窄启动器中显示更少、更大的图块；图块在整行中均匀分布"
+
+#: preferences/icon-tuning.js:10 preferences/icons.js:50
+msgctxt "icon look"
+msgid "Clear"
+msgstr "透明"
+
+#: preferences/icon-tuning.js:10 preferences/icons.js:49
+msgid "Mono"
+msgstr "单色"
+
+#: preferences/icon-tuning.js:10
+msgid "Tinted, dark"
+msgstr "着色，深色"
+
+#: preferences/icon-tuning.js:10
+msgid "Tinted, light"
+msgstr "着色，浅色"
+
+#: preferences/icon-tuning.js:22
+msgid "Glass Tuning"
+msgstr "玻璃调节"
+
+#: preferences/icon-tuning.js:25
+msgid "Every look back to its defaults"
+msgstr "将每种外观恢复为默认值"
+
+#: preferences/icon-tuning.js:25
+msgid "Reset All"
+msgstr "全部重置"
+
+#: preferences/icon-tuning.js:30
+msgid "Changes show on the icons as you make them."
+msgstr "更改会随着您的操作实时显示在图标上。"
+
+#: preferences/icon-tuning.js:58
+#, javascript-format
+msgid "Default %s"
+msgstr "默认 %s"
+
+#: preferences/icons.js:23
+msgid "Show Apps"
+msgstr "显示 App"
+
+#: preferences/icons.js:42
+msgid "Application icons"
+msgstr "应用程序图标"
+
+#: preferences/icons.js:43
+msgid "Redraws icons as glass plates under a one-color symbol. An icon that carries a picture is left as it is."
+msgstr "将图标重绘为玻璃底板，上面是单色符号。带有图片的图标保持原样。"
+
+#: preferences/icons.js:44
+msgid "Dash to Dock"
+msgstr "Dash to Dock"
+
+#: preferences/icons.js:46
+msgid "App grid"
+msgstr "App 网格"
+
+#: preferences/icons.js:46
+msgid "In the overview, folders included"
+msgstr "在概览中，包括文件夹"
+
+#: preferences/icons.js:47
+msgid "Look"
+msgstr "外观"
+
+#: preferences/icons.js:48
+msgid "Tinted"
+msgstr "着色"
+
+#: preferences/icons.js:53
+msgid "Variant"
+msgstr "变体"
+
+#: preferences/icons.js:56
+msgid "Dark glass under a colored symbol, or colored glass under a white one"
+msgstr "彩色符号配深色玻璃，或白色符号配彩色玻璃"
+
+#: preferences/icons.js:57
+msgid "Accent color"
+msgstr "强调色"
+
+#: preferences/icons.js:58
+msgid "The system accent color, from GNOME 47 on"
+msgstr "系统强调色（GNOME 47 起）"
+
+#: preferences/icons.js:59
+msgid "Color"
+msgstr "颜色"
+
+#: preferences/icons.js:61
+msgid "From dark glass to the full color"
+msgstr "从深色玻璃到完整颜色"
+
+#: preferences/icons.js:64
+msgid "As a share of the size each place gives them"
+msgstr "按各位置所提供大小的比例"
+
+#: preferences/icons.js:65
+msgid "Symbol opacity"
+msgstr "符号不透明度"
+
+#: preferences/icons.js:67 preferences/windows.js:155
+msgid "Include all applications"
+msgstr "包含所有应用程序"
+
+#: preferences/icons.js:78
+msgid "Icons to redraw"
+msgstr "要重绘的图标"
+
+#: preferences/icons.js:79
+msgid "Icons to leave as they are"
+msgstr "保持原样的图标"
+
+#: preferences/icons.js:85
+msgid "Hard to see?"
+msgstr "看不清楚？"
+
+#: preferences/icons.js:86
+msgid "Clear icons show what is behind them. On a light wallpaper, a black dock tint at 0.16 strength keeps them readable."
+msgstr "透明图标会显示其后方的内容。在浅色壁纸上，将程序坞着色设为强度 0.16 的黑色，可使其保持清晰可读。"
+
+#: preferences/icons.js:87 preferences/icons.js:95
+msgid "Apply"
+msgstr "应用"
+
+#: preferences/icons.js:95
+msgid "Applied"
+msgstr "已应用"
+
+#: preferences/icons.js:101
+msgid "Glass tuning"
+msgstr "玻璃调节"
+
+#: preferences/icons.js:101
+msgid "The finer numbers of the current look"
+msgstr "当前外观的细节数值"
+
+#: preferences/icons.js:118 preferences/icons.js:150 preferences/windows.js:165
+msgid "Choose an application"
+msgstr "选择应用程序"
+
+#: preferences/icons.js:133
+msgid "Not installed"
+msgstr "未安装"
+
+#: preferences/icons.js:142 preferences/windows.js:164
+msgid "No applications added"
+msgstr "未添加应用程序"
+
+#: preferences/icons.js:167 preferences/windows.js:109
+msgid "Already in the list"
+msgstr "已在列表中"
+
+#: preferences/icons.js:172 preferences/windows.js:120
+msgid "Add"
+msgstr "添加"
+
+#: preferences/model.js:41
+msgid "Smooth"
+msgstr "平滑"
+
+#: preferences/model.js:45
+msgid "Sharp"
+msgstr "锐利"
+
+#: preferences/model.js:46
+msgid "Balanced"
+msgstr "均衡"
+
+#: preferences/model.js:47
+msgid "Fast"
+msgstr "快速"
+
+#: preferences/model.js:52
+msgid "One pill"
+msgstr "一个胶囊"
+
+#: preferences/model.js:53
+msgid "Three pills"
+msgstr "三个胶囊"
+
+#: preferences/model.js:57
+msgid "Whole menu"
+msgstr "整个菜单"
+
+#: preferences/model.js:58
+msgid "Individual buttons"
+msgstr "单个按钮"
+
+#: preferences/model.js:61
+msgid "Whole menu: one pane of glass behind the entire menu. Individual buttons: only the toggle buttons become glass, on the theme's own menu background"
+msgstr "整个菜单：整个菜单后方为一整块玻璃。单个按钮：仅开关按钮变为玻璃，位于主题自带的菜单背景上"
+
+#: preferences/model.js:66
+msgid "On"
+msgstr "打开"
+
+#: preferences/pages.js:40
+msgid "Effects"
+msgstr "效果"
+
+#: preferences/pages.js:41
+msgid "Desktop"
+msgstr "桌面"
+
+#: preferences/pages.js:42 preferences/pages.js:73
+msgid "Rendering"
+msgstr "渲染"
+
+#: preferences/pages.js:44
+msgid "Settings"
+msgstr "设置"
+
+#: preferences/pages.js:45
+msgid "Settings view"
+msgstr "设置视图"
+
+#: preferences/pages.js:46
+msgid "Simple"
+msgstr "简易"
+
+#: preferences/pages.js:47
+msgid "Advanced"
+msgstr "高级"
+
+#: preferences/pages.js:50
+msgid "One look for all effects. Existing differences stay until you change a control."
+msgstr "所有效果统一外观。现有的差异将保留，直到您更改某个控件。"
+
+#: preferences/pages.js:56
+msgid "Behavior"
+msgstr "行为"
+
+#: preferences/pages.js:58
+msgid "Menus grow from their button"
+msgstr "菜单从其按钮展开"
+
+#: preferences/pages.js:59
+msgid "Calendar and other top bar menus, while animations are on"
+msgstr "日历和其他顶部栏菜单（动画开启时）"
+
+#: preferences/pages.js:62
+msgid "Match menu heights"
+msgstr "统一菜单高度"
+
+#: preferences/pages.js:66
+msgid "Show glass on"
+msgstr "显示玻璃效果于"
+
+#: preferences/pages.js:67
+msgid "The bar itself; menus are below"
+msgstr "仅限栏本身；菜单见下方"
+
+#: preferences/pages.js:69
+msgid "Calendar, quick settings, other top bar menus and desktop"
+msgstr "日历、快捷设置、其他顶部栏菜单和桌面"
+
+#: preferences/pages.js:69
+msgid "Menus"
+msgstr "菜单"
+
+#: preferences/pages.js:70
+msgid "Apply quick settings glass to"
+msgstr "将快捷设置的玻璃效果应用于"
+
+#: preferences/pages.js:71
+msgid "Notifications and volume / brightness indicators"
+msgstr "通知以及音量/亮度指示器"
+
+#: preferences/pages.js:71
+msgid "Popups"
+msgstr "弹出内容"
+
+#: preferences/pages.js:74
+msgid "Quality"
+msgstr "质量"
+
+#: preferences/pages.js:80
+msgid "Strong"
+msgstr "强"
+
+#: preferences/pages.js:82
+msgid "Edge shading"
+msgstr "边缘阴影"
+
+#: preferences/pages.js:92
+msgid "Troubleshooting"
+msgstr "疑难解答"
+
+#: preferences/pages.js:93
+msgid "Logging"
+msgstr "日志记录"
+
+#: preferences/pages.js:94
+msgid "Adds rendering overhead; leave off for normal use."
+msgstr "会增加渲染开销；正常使用时请保持关闭。"
+
+#: preferences/pages.js:94
+msgid "Render diagnostics"
+msgstr "渲染诊断"
+
+#: preferences/pages.js:95
+msgid "A global shortcut that records the glass state for bug reports (Ctrl+Alt+L unless rebound)."
+msgstr "用于记录玻璃状态以便提交错误报告的全局快捷键（除非重新绑定，否则为 Ctrl+Alt+L）。"
+
+#: preferences/pages.js:95
+msgid "Dump shortcut"
+msgstr "转储快捷键"
+
+#: preferences/panel-menus.js:6
+msgid "Keyboard layout"
+msgstr "键盘布局"
+
+#: preferences/panel-menus.js:7
+msgid "Vitals"
+msgstr "系统指标"
+
+#: preferences/panel-menus.js:11
+msgid "Detected top bar menus"
+msgstr "检测到的顶部栏菜单"
+
+#: preferences/panel-menus.js:12
+msgid "Menus of the other top bar indicators. The calendar and quick settings have their own settings."
+msgstr "其他顶部栏指示器的菜单。日历和快捷设置有各自的设置。"
+
+#: preferences/panel-menus.js:13
+msgid "No additional menus detected"
+msgstr "未检测到其他菜单"
+
+#: preferences/windows.js:59
+msgid "Could not connect to GNOME Shell."
+msgstr "无法连接到 GNOME Shell。"
+
+#: preferences/windows.js:70
+msgid "The window list is only available while the extension is enabled."
+msgstr "仅在扩展启用时才可使用窗口列表。"
+
+#: preferences/windows.js:82
+#, javascript-format
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d 个窗口"
+
+#: preferences/windows.js:84
+msgid "not a normal window — the effect cannot apply"
+msgstr "不是普通窗口，无法应用此效果"
+
+#: preferences/windows.js:154
+msgid "Window glass"
+msgstr "窗口玻璃"
+
+#: preferences/windows.js:160
+msgid "Included applications"
+msgstr "包含的应用程序"
+
+#: preferences/windows.js:161
+msgid "Excluded applications"
+msgstr "排除的应用程序"
+
+#: preferences/windows.js:230
+msgid "Add by application ID"
+msgstr "按应用程序 ID 添加"
+
+#: preferences/windows.js:234
+msgid "Application ID"
+msgstr "应用程序 ID"
+
+#: preferences/windows.js:307
+msgid "No open windows"
+msgstr "没有打开的窗口"
+
+#: preferences/windows.js:308
+msgid "Open an application window and it will appear here."
+msgstr "打开一个应用程序窗口后，它将显示在此处。"
+
+#: preferences/windows.js:333
+msgid "Window list unavailable"
+msgstr "窗口列表不可用"

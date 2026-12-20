@@ -4,6 +4,7 @@ import Shell from 'gi://Shell';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { dumpGlassState, flushGlassRing } from './glass.js';
 import { diagnosticLog } from './logging.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 const INTERVAL_MS = 100;
 const TICKS = 600;
 const KEYBINDING = 'dump-loop-keybinding';
@@ -59,7 +60,7 @@ export class DumpShortcut {
     }
     _toggle() {
         if (this._stop()) {
-            Main.notify('Liquid Glass', 'Diagnostic dump stopped');
+            Main.notify('Liquid Glass', _('Diagnostic dump stopped'));
             return;
         }
         // The ring buffer holds the frames before the key press, which the loop that starts now cannot capture.
@@ -69,7 +70,7 @@ export class DumpShortcut {
         const hhmmss = (d) => [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
         // Marks where the capture starts in the journal.
         diagnosticLog(`[Liquid Glass][dump-loop] STARTED ${TICKS} ticks @ ${INTERVAL_MS}ms, ends ${hhmmss(endsAt)}`);
-        Main.notify('Liquid Glass', `Diagnostic dump running ${seconds}s — ends at ${hhmmss(endsAt)} (${this._label()} to stop)`);
+        Main.notify('Liquid Glass', _('Diagnostic dump running %ds — ends at %s (%s to stop)').format(seconds, hhmmss(endsAt), this._label()));
         let count = 0;
         this._loopId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, INTERVAL_MS, () => {
             dumpGlassState();

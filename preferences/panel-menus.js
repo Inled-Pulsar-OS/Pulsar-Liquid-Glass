@@ -1,20 +1,22 @@
 import Adw from 'gi://Adw';
+import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {N_} from './i18n.js';
 
 const LEGACY = {
-  keyboard: ['enable-keyboard-menu-glass', 'Keyboard layout'],
-  vitalsMenu: ['enable-vitals-menu-glass', 'Vitals'],
+  keyboard: ['enable-keyboard-menu-glass', N_('Keyboard layout')],
+  vitalsMenu: ['enable-vitals-menu-glass', N_('Vitals')],
 };
 
 export function addPanelMenus(page, controls) {
-  const group = controls.group(page, 'Detected top bar menus',
-    'Menus of the other top bar indicators. The calendar and quick settings have their own settings.');
-  const empty = new Adw.ActionRow({title: 'No additional menus detected'});
+  const group = controls.group(page, _('Detected top bar menus'),
+    _('Menus of the other top bar indicators. The calendar and quick settings have their own settings.'));
+  const empty = new Adw.ActionRow({title: _('No additional menus detected')});
   group.add(empty);
   const rows = new Map();
   const settings = controls.settings;
   let syncing = false;
   const add = name => {
-    const title = LEGACY[name]?.[1] ?? name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]+/g, ' ');
+    const title = (LEGACY[name] ? _(LEGACY[name][1]) : null) ?? name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]+/g, ' ');
     const row = new Adw.SwitchRow({title, use_markup: false});
     row.connect('notify::active', () => {
       if (syncing) return;

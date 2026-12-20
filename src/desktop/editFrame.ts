@@ -9,6 +9,7 @@ import { type CursorShape, resetHoverCursor, setHoverCursor } from '../shellVers
 import type { DesktopItem } from './desktopItem.js';
 import { type Guide, snapMove } from './guides.js';
 import { type HandleSide, type Rect, placeBeside, resizeRect } from './placement.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 // Room between the item and its frame, px.
 const FRAME_GAP = 8;
@@ -82,7 +83,7 @@ export class EditFrame {
         this._handles.push(handle);
       }
     }
-    this._done = new St.Button({ style_class: 'liquid-glass-edit-done', label: 'Done', can_focus: true });
+    this._done = new St.Button({ style_class: 'liquid-glass-edit-done', label: _('Done'), can_focus: true });
     this._done.connect('clicked', () => this.end());
     this._layer.add_child(this._done);
 

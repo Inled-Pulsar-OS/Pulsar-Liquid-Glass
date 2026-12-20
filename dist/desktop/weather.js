@@ -8,6 +8,10 @@ import Soup from 'gi://Soup?version=3.0';
 import St from 'gi://St';
 import { GlassCard } from './desktopItem.js';
 import { verticalBoxParams } from '../shellVersion.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
+
+// Marks a string for translation where it is kept in a table; the code that shows it passes it to _().
+const N_ = (s) => s;
 const CARD_WIDTH = 300;
 const HOURS = 5;
 // Open-Meteo is asked again after this long.
@@ -22,48 +26,49 @@ function degrees(value) {
 }
 // WMO weather codes, as Open-Meteo reports them.
 const CODES = {
-    0: ['Clear', 'weather-clear-symbolic', 'weather-clear-night-symbolic'],
-    1: ['Mostly Clear', 'weather-few-clouds-symbolic', 'weather-few-clouds-night-symbolic'],
-    2: ['Partly Cloudy', 'weather-few-clouds-symbolic', 'weather-few-clouds-night-symbolic'],
-    3: ['Cloudy', 'weather-overcast-symbolic'],
-    45: ['Fog', 'weather-fog-symbolic'],
-    48: ['Rime Fog', 'weather-fog-symbolic'],
-    51: ['Light Drizzle', 'weather-showers-scattered-symbolic'],
-    53: ['Drizzle', 'weather-showers-scattered-symbolic'],
-    55: ['Heavy Drizzle', 'weather-showers-scattered-symbolic'],
-    56: ['Freezing Drizzle', 'weather-showers-scattered-symbolic'],
-    57: ['Freezing Drizzle', 'weather-showers-scattered-symbolic'],
-    61: ['Light Rain', 'weather-showers-scattered-symbolic'],
-    63: ['Rain', 'weather-showers-symbolic'],
-    65: ['Heavy Rain', 'weather-showers-symbolic'],
-    66: ['Freezing Rain', 'weather-showers-symbolic'],
-    67: ['Freezing Rain', 'weather-showers-symbolic'],
-    71: ['Light Snow', 'weather-snow-symbolic'],
-    73: ['Snow', 'weather-snow-symbolic'],
-    75: ['Heavy Snow', 'weather-snow-symbolic'],
-    77: ['Snow Grains', 'weather-snow-symbolic'],
-    80: ['Rain Showers', 'weather-showers-scattered-symbolic'],
-    81: ['Rain Showers', 'weather-showers-symbolic'],
-    82: ['Violent Showers', 'weather-showers-symbolic'],
-    85: ['Snow Showers', 'weather-snow-symbolic'],
-    86: ['Heavy Snow Showers', 'weather-snow-symbolic'],
-    95: ['Thunderstorm', 'weather-storm-symbolic'],
-    96: ['Thunderstorm, Hail', 'weather-storm-symbolic'],
-    99: ['Thunderstorm, Hail', 'weather-storm-symbolic'],
+    0: [N_('Clear'), 'weather-clear-symbolic', 'weather-clear-night-symbolic'],
+    1: [N_('Mostly Clear'), 'weather-few-clouds-symbolic', 'weather-few-clouds-night-symbolic'],
+    2: [N_('Partly Cloudy'), 'weather-few-clouds-symbolic', 'weather-few-clouds-night-symbolic'],
+    3: [N_('Cloudy'), 'weather-overcast-symbolic'],
+    45: [N_('Fog'), 'weather-fog-symbolic'],
+    48: [N_('Rime Fog'), 'weather-fog-symbolic'],
+    51: [N_('Light Drizzle'), 'weather-showers-scattered-symbolic'],
+    53: [N_('Drizzle'), 'weather-showers-scattered-symbolic'],
+    55: [N_('Heavy Drizzle'), 'weather-showers-scattered-symbolic'],
+    56: [N_('Freezing Drizzle'), 'weather-showers-scattered-symbolic'],
+    57: [N_('Freezing Drizzle'), 'weather-showers-scattered-symbolic'],
+    61: [N_('Light Rain'), 'weather-showers-scattered-symbolic'],
+    63: [N_('Rain'), 'weather-showers-symbolic'],
+    65: [N_('Heavy Rain'), 'weather-showers-symbolic'],
+    66: [N_('Freezing Rain'), 'weather-showers-symbolic'],
+    67: [N_('Freezing Rain'), 'weather-showers-symbolic'],
+    71: [N_('Light Snow'), 'weather-snow-symbolic'],
+    73: [N_('Snow'), 'weather-snow-symbolic'],
+    75: [N_('Heavy Snow'), 'weather-snow-symbolic'],
+    77: [N_('Snow Grains'), 'weather-snow-symbolic'],
+    80: [N_('Rain Showers'), 'weather-showers-scattered-symbolic'],
+    81: [N_('Rain Showers'), 'weather-showers-symbolic'],
+    82: [N_('Violent Showers'), 'weather-showers-symbolic'],
+    85: [N_('Snow Showers'), 'weather-snow-symbolic'],
+    86: [N_('Heavy Snow Showers'), 'weather-snow-symbolic'],
+    95: [N_('Thunderstorm'), 'weather-storm-symbolic'],
+    96: [N_('Thunderstorm, Hail'), 'weather-storm-symbolic'],
+    99: [N_('Thunderstorm, Hail'), 'weather-storm-symbolic'],
 };
 function wmo(code, isDay) {
-    const [text, icon, night] = CODES[code] ?? ['Unknown', 'weather-severe-alert-symbolic'];
-    return [text, !isDay && night ? night : icon];
+    const [text, icon, night] = CODES[code] ?? [N_('Unknown'), 'weather-severe-alert-symbolic'];
+    return [_(text), !isDay && night ? night : icon];
 }
 // A summary for the weather an icon stands for, where libgweather gives no
 // conditions or sky (MET Norway's forecasts have neither).
 const ICON_SUMMARIES = [
-    ['weather-clear', 'Clear'], ['weather-few-clouds', 'Partly Cloudy'], ['weather-overcast', 'Cloudy'],
-    ['weather-fog', 'Fog'], ['weather-showers-scattered', 'Showers'], ['weather-showers', 'Rain'],
-    ['weather-snow', 'Snow'], ['weather-storm', 'Thunderstorm'],
+    ['weather-clear', N_('Clear')], ['weather-few-clouds', N_('Partly Cloudy')], ['weather-overcast', N_('Cloudy')],
+    ['weather-fog', N_('Fog')], ['weather-showers-scattered', N_('Showers')], ['weather-showers', N_('Rain')],
+    ['weather-snow', N_('Snow')], ['weather-storm', N_('Thunderstorm')],
 ];
 function iconSummary(icon) {
-    return ICON_SUMMARIES.find(([prefix]) => icon.startsWith(prefix))?.[1] ?? '';
+    const summary = ICON_SUMMARIES.find(([prefix]) => icon.startsWith(prefix))?.[1];
+    return summary ? _(summary) : '';
 }
 function placeOf(settings) {
     const [name, lat, lon] = settings.get_value('weather-place').deepUnpack();
@@ -153,7 +158,7 @@ export class WeatherWidget extends GlassCard {
             this._showShellWeather();
         }
         else {
-            this._show('Install GNOME Weather, or choose a place in the Liquid Glass preferences');
+            this._show(_('Install GNOME Weather, or choose a place in the Liquid Glass preferences'));
         }
     }
     activate() {
@@ -171,7 +176,7 @@ export class WeatherWidget extends GlassCard {
     }
     _show(report) {
         if (typeof report === 'string') {
-            this._place.text = 'Weather';
+            this._place.text = _('Weather');
             this._icon.icon_name = 'weather-severe-alert-symbolic';
             this._temp.text = '';
             this._summary.text = report;
@@ -240,7 +245,7 @@ export class WeatherWidget extends GlassCard {
         const temp = this._gweatherTemp(info);
         return {
             place: place ?? info.get_location_name(), temp: temp === null ? '' : degrees(temp), summary, icon, hours,
-            range: Number.isFinite(high) ? `H ${degrees(high)}  L ${degrees(low)}` : '', credit,
+            range: Number.isFinite(high) ? _('H %s  L %s').format(degrees(high), degrees(low)) : '', credit,
         };
     }
     _showShellWeather() {
@@ -249,11 +254,11 @@ export class WeatherWidget extends GlassCard {
             return;
         const info = client.info;
         if (!client.hasLocation) {
-            this._show('Choose a location in GNOME Weather, or a place in the Liquid Glass preferences');
+            this._show(_('Choose a location in GNOME Weather, or a place in the Liquid Glass preferences'));
             return;
         }
         if (!info.is_valid()) {
-            this._show(client.loading ? 'Loading…' : 'Weather is not available right now');
+            this._show(client.loading ? _('Loading…') : _('Weather is not available right now'));
             return;
         }
         this._show(this._gweatherReport(info, null, ''));
@@ -268,12 +273,12 @@ export class WeatherWidget extends GlassCard {
         this._info = info;
         this._infoId = info.connect('updated', () => {
             if (!info.is_valid()) {
-                this._show('Weather is not available right now');
+                this._show(_('Weather is not available right now'));
                 return;
             }
-            this._show(this._gweatherReport(info, place.name, 'Weather data by MET Norway'));
+            this._show(this._gweatherReport(info, place.name, _('Weather data by MET Norway')));
         });
-        this._show('Loading…');
+        this._show(_('Loading…'));
         this._every(() => info.update());
     }
     _startOpenMeteo(place) {
@@ -318,15 +323,15 @@ export class WeatherWidget extends GlassCard {
             }
             this._show({
                 place: place.name, temp: degrees(current.temperature_2m), summary, icon, hours,
-                range: `H ${degrees(json.daily.temperature_2m_max[0])}  L ${degrees(json.daily.temperature_2m_min[0])}`,
-                credit: 'Weather data by Open-Meteo.com',
+                range: _('H %s  L %s').format(degrees(json.daily.temperature_2m_max[0]), degrees(json.daily.temperature_2m_min[0])),
+                credit: _('Weather data by Open-Meteo.com'),
             });
         }
         catch (e) {
             if (e instanceof GLib.Error && e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
                 return;
             this.env.logger.log(`[Liquid Glass] Open-Meteo request failed: ${e}`);
-            this._show('Weather is not available right now');
+            this._show(_('Weather is not available right now'));
         }
     }
     destroy() {

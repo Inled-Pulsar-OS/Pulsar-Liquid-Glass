@@ -1,3 +1,5 @@
+import {N_} from './i18n.js';
+
 export const SURFACES = ['dock', 'menu', 'panel-menu', 'notification', 'quick-settings', 'osd', 'application', 'desktop-menu',
   'top-bar', 'desktop-widget', 'launcher'];
 
@@ -35,31 +37,31 @@ const smoothMotion = Object.fromEntries(['menu', 'panel-menu', 'quick-settings']
 ]));
 
 export const MOTION = [
-  {title: 'Off', patch: uniformPatch(MOTION_KEYS, false)},
-  {title: 'Smooth', patch: smoothMotion},
+  {title: N_('Off'), patch: uniformPatch(MOTION_KEYS, false)},
+  {title: N_('Smooth'), patch: smoothMotion},
 ];
 
 export const QUALITY = [
-  {title: 'Sharp', patch: {'blur-method': 0, 'glass-blur-downscale': 2}},
-  {title: 'Balanced', patch: {'blur-method': 1, 'glass-blur-downscale': 2}},
-  {title: 'Fast', patch: {'blur-method': 1, 'glass-blur-downscale': 4}},
+  {title: N_('Sharp'), patch: {'blur-method': 0, 'glass-blur-downscale': 2}},
+  {title: N_('Balanced'), patch: {'blur-method': 1, 'glass-blur-downscale': 2}},
+  {title: N_('Fast'), patch: {'blur-method': 1, 'glass-blur-downscale': 4}},
 ];
 
 export const TOP_BAR = [
-  {title: 'Off', patch: {'top-bar-style': 'off'}},
-  {title: 'One pill', patch: {'top-bar-style': 'pill'}},
-  {title: 'Three pills', patch: {'top-bar-style': 'islands'}},
+  {title: N_('Off'), patch: {'top-bar-style': 'off'}},
+  {title: N_('One pill'), patch: {'top-bar-style': 'pill'}},
+  {title: N_('Three pills'), patch: {'top-bar-style': 'islands'}},
 ];
 
 export const QUICK_SETTINGS_GLASS = [
-  {title: 'Whole menu', patch: {'quick-settings-apply-to': 0}},
-  {title: 'Individual buttons', patch: {'quick-settings-apply-to': 1}},
+  {title: N_('Whole menu'), patch: {'quick-settings-apply-to': 0}},
+  {title: N_('Individual buttons'), patch: {'quick-settings-apply-to': 1}},
 ];
 
-export const QUICK_SETTINGS_GLASS_HINT = 'Whole menu: one pane of glass behind the entire menu. ' +
-  'Individual buttons: only the toggle buttons become glass, on the theme\'s own menu background';
+export const QUICK_SETTINGS_GLASS_HINT = N_('Whole menu: one pane of glass behind the entire menu. ' +
+  'Individual buttons: only the toggle buttons become glass, on the theme\'s own menu background');
 
 export const booleanChoices = keys => [
-  {title: 'Off', patch: uniformPatch(keys, false)},
-  {title: 'On', patch: uniformPatch(keys, true)},
+  {title: N_('Off'), patch: uniformPatch(keys, false)},
+  {title: N_('On'), patch: uniformPatch(keys, true)},
 ];

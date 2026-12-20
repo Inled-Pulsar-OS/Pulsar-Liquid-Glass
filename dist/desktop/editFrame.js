@@ -6,6 +6,7 @@ import { isActorValid } from '../actors/lifecycle.js';
 import { resetHoverCursor, setHoverCursor } from '../shellVersion.js';
 import { snapMove } from './guides.js';
 import { placeBeside, resizeRect } from './placement.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 // Room between the item and its frame, px.
 const FRAME_GAP = 8;
 const HANDLE_SIZE = 14;
@@ -60,7 +61,7 @@ export class EditFrame {
                 this._handles.push(handle);
             }
         }
-        this._done = new St.Button({ style_class: 'liquid-glass-edit-done', label: 'Done', can_focus: true });
+        this._done = new St.Button({ style_class: 'liquid-glass-edit-done', label: _('Done'), can_focus: true });
         this._done.connect('clicked', () => this.end());
         this._layer.add_child(this._done);
         // Presses are told apart by where they are, not by the actor they reach:

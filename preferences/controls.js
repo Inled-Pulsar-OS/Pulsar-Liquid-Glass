@@ -4,6 +4,7 @@ import Gio from 'gi://Gio';
 import Gdk from 'gi://Gdk';
 import GLib from 'gi://GLib';
 import {commonValue, matches, uniformPatch} from './model.js';
+import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 export class PreferenceControls {
   constructor(settings, window) {
@@ -56,7 +57,7 @@ export class PreferenceControls {
 
   choice(group, title, choices, subtitle = '', custom = true) {
     const row = new Adw.ComboRow({title, subtitle,
-      model: Gtk.StringList.new([...choices.map(choice => choice.title), ...(custom ? ['Custom'] : [])])});
+      model: Gtk.StringList.new([...choices.map(choice => _(choice.title)), ...(custom ? [_('Custom')] : [])])});
     if (custom) row.list_factory = this.readoutListFactory(row, choices.length);
     group.add(row);
     let syncing = false;
@@ -125,7 +126,7 @@ export class PreferenceControls {
       syncing = true;
       const current = commonValue(this.settings, keys);
       row.value = current.value;
-      row.subtitle = current.mixed ? 'Custom · changing this applies everywhere' : subtitle;
+      row.subtitle = current.mixed ? _('Custom · changing this applies everywhere') : subtitle;
       syncing = false;
     };
     row.connect('notify::value', () => {
@@ -160,7 +161,7 @@ export class PreferenceControls {
       const rgba = new Gdk.RGBA();
       rgba.parse(current.value);
       button.rgba = rgba;
-      row.subtitle = current.mixed ? 'Custom · changing this applies everywhere' : '';
+      row.subtitle = current.mixed ? _('Custom · changing this applies everywhere') : '';
       syncing = false;
     });
     button.connect('notify::rgba', () => {

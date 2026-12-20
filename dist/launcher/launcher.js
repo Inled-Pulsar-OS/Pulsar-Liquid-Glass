@@ -22,6 +22,7 @@ import { evaluate, formatNumber } from './calculator.js';
 import { PinStore } from './pins.js';
 import { pinnedGrid } from './pinnedGrid.js';
 import { SOFTWARE_PROVIDER, softwareDesktopId } from './software.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 // The pinned items' page is this much wider than the search.
 const PINNED_EXTRA_WIDTH = 80;
 // The least room left at either side of the panel.
@@ -197,7 +198,7 @@ export class Launcher {
             ticker.start();
         });
         const entry = new St.Entry({
-            style_class: 'lg-launcher-entry', hint_text: 'Search', can_focus: true, x_expand: true,
+            style_class: 'lg-launcher-entry', hint_text: _('Search'), can_focus: true, x_expand: true,
             primary_icon: new St.Icon({ icon_name: 'edit-find-symbolic', style_class: 'lg-launcher-entry-icon' })
         });
         // The hint takes the panel's color too, dimmed the way the theme dims it.
@@ -833,12 +834,12 @@ export class Launcher {
         const page = new St.BoxLayout({ style_class: 'lg-launcher-page', x_expand: true, ...verticalBoxParams() });
         const header = new St.BoxLayout({ style_class: 'lg-launcher-header' });
         const back = new St.Button({
-            style_class: 'lg-launcher-back', can_focus: false, accessible_name: 'Back to the search',
+            style_class: 'lg-launcher-back', can_focus: false, accessible_name: _('Back to the search'),
             child: new St.Icon({ icon_name: 'go-previous-symbolic', icon_size: PIN_ICON_SIZE })
         });
         back.connect('clicked', () => this.showView('search'));
         header.add_child(back);
-        header.add_child(new St.Label({ text: 'Pinned', style_class: 'lg-launcher-title', y_align: Clutter.ActorAlign.CENTER }));
+        header.add_child(new St.Label({ text: _('Pinned'), style_class: 'lg-launcher-title', y_align: Clutter.ActorAlign.CENTER }));
         page.add_child(header);
         const pins = this._pins.all();
         const apps = pins.filter(p => p.provider === 'applications');
@@ -911,7 +912,7 @@ export class Launcher {
         }
         if (!pins.length) {
             page.add_child(new St.Label({
-                text: 'Nothing pinned yet. Point at a search result and click the pin on its left.',
+                text: _('Nothing pinned yet. Point at a search result and click the pin on its left.'),
                 style_class: 'lg-launcher-empty', x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER, y_expand: true
             }));
         }

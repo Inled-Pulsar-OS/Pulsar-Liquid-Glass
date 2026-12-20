@@ -13,10 +13,14 @@ import { WeatherWidget } from './weather.js';
 import { EventsWidget } from './events.js';
 import { MediaWidget } from './media.js';
 import { GlassClock } from './clock.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
+
+// Marks a string for translation where it is kept in a table; the code that shows it passes it to _().
+const N_ = (s) => s;
 export const WIDGET_IDS = ['weather', 'events', 'media'];
 const ANCHOR_NAMES = [
-    ['top-left', 'Top Left'], ['top-right', 'Top Right'], ['bottom-left', 'Bottom Left'], ['bottom-right', 'Bottom Right'],
-    ['center', 'Center'],
+    ['top-left', N_('Top Left')], ['top-right', N_('Top Right')], ['bottom-left', N_('Bottom Left')], ['bottom-right', N_('Bottom Right')],
+    ['center', N_('Center')],
 ];
 /**
  * The glass clock and the desktop widgets, above the wallpaper and below
@@ -285,19 +289,19 @@ export class DesktopLayer {
             return;
         menu.removeAll();
         const clock = item instanceof GlassClock ? item : null;
-        menu.addAction(clock ? 'Move and Resize' : 'Move', () => this._startEdit(item));
+        menu.addAction(clock ? _('Move and Resize') : _('Move'), () => this._startEdit(item));
         if (clock?.resized)
-            menu.addAction('Reset Size', () => clock.resetSize());
+            menu.addAction(_('Reset Size'), () => clock.resetSize());
         const moved = item.id in parsePositions(this._settings.get_string('desktop-item-positions'));
-        const position = new PopupMenu.PopupSubMenuMenuItem('Position', false);
+        const position = new PopupMenu.PopupSubMenuMenuItem(_('Position'), false);
         const current = this._anchorOf(item.id);
         for (const [anchor, name] of ANCHOR_NAMES) {
-            const entry = position.menu.addAction(name, () => this._placeAt(item.id, anchor));
+            const entry = position.menu.addAction(_(name), () => this._placeAt(item.id, anchor));
             entry.setOrnament(!moved && anchor === current ? PopupMenu.Ornament.DOT : PopupMenu.Ornament.NONE);
         }
         menu.addMenuItem(position);
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-        menu.addAction('Desktop Settings', () => this._openPreferences());
+        menu.addAction(_('Desktop Settings'), () => this._openPreferences());
         Main.layoutManager.setDummyCursorGeometry(x, y, 0, 0);
         this._menuGlass?.setAnimationOrigin(x, y);
         menu.open(MENU_ANIMATION);

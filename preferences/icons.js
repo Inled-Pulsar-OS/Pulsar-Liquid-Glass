@@ -3,6 +3,8 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 
 import {presentIconTuning} from './icon-tuning.js';
+import {gettext as _, pgettext} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {N_} from './i18n.js';
 
 // The id the Show Apps button goes by in the lists (see src/iconStyle/iconStyler.ts).
 const SHOW_APPS_ID = 'show-apps';
@@ -18,7 +20,7 @@ function applications() {
     .filter(app => app.should_show() && app.get_id())
     .map(app => ({id: app.get_id(), name: app.get_display_name(), icon: app.get_icon()}))
     .sort((a, b) => a.name.localeCompare(b.name));
-  return [{id: SHOW_APPS_ID, name: 'Show Apps', icon: new Gio.ThemedIcon({name: 'view-app-grid-symbolic'})}, ...apps];
+  return [{id: SHOW_APPS_ID, name: _('Show Apps'), icon: new Gio.ThemedIcon({name: 'view-app-grid-symbolic'})}, ...apps];
 }
 
 function appIcon(app) {
@@ -37,32 +39,32 @@ export class IconStyleRules {
   }
 
   add(page) {
-    const group = this.controls.group(page, 'Application icons',
-      'Redraws icons as glass plates under a one-color symbol. An icon that carries a picture is left as it is.');
-    this.controls.toggle(group, 'Dock', 'icon-style-dock', 'Dash to Dock');
-    this.controls.toggle(group, 'Launcher', 'icon-style-launcher');
-    this.controls.toggle(group, 'App grid', 'icon-style-app-grid', 'In the overview, folders included');
-    const look = this.controls.choice(group, 'Look', [
-      {title: 'Tinted', patch: {'icon-style-mode': 'tinted'}},
-      {title: 'Mono', patch: {'icon-style-mode': 'mono'}},
-      {title: 'Clear', patch: {'icon-style-mode': 'clear'}},
+    const group = this.controls.group(page, _('Application icons'),
+      _('Redraws icons as glass plates under a one-color symbol. An icon that carries a picture is left as it is.'));
+    this.controls.toggle(group, _('Dock'), 'icon-style-dock', _('Dash to Dock'));
+    this.controls.toggle(group, _('Launcher'), 'icon-style-launcher');
+    this.controls.toggle(group, _('App grid'), 'icon-style-app-grid', _('In the overview, folders included'));
+    const look = this.controls.choice(group, _('Look'), [
+      {title: N_('Tinted'), patch: {'icon-style-mode': 'tinted'}},
+      {title: N_('Mono'), patch: {'icon-style-mode': 'mono'}},
+      {title: pgettext('icon look', 'Clear'), patch: {'icon-style-mode': 'clear'}},
     ], '', false);
     const clearHint = this._addClearHint(group);
-    const variantRow = this.controls.choice(group, 'Variant', [
-      {title: 'Dark', patch: {'icon-style-tint-variant': 'dark'}},
-      {title: 'Light', patch: {'icon-style-tint-variant': 'light'}},
-    ], 'Dark glass under a colored symbol, or colored glass under a white one', false);
-    const accentRow = this.controls.toggle(group, 'Accent color', 'icon-style-use-accent',
-      'The system accent color, from GNOME 47 on');
-    const colorRow = this.controls.color(group, 'Color', ['icon-style-color']);
-    const strengthRow = this.controls.number(group, 'Tint strength', ['icon-style-tint-strength'], 0, 1, 0.05,
-      'From dark glass to the full color', {slider: true});
+    const variantRow = this.controls.choice(group, _('Variant'), [
+      {title: N_('Dark'), patch: {'icon-style-tint-variant': 'dark'}},
+      {title: N_('Light'), patch: {'icon-style-tint-variant': 'light'}},
+    ], _('Dark glass under a colored symbol, or colored glass under a white one'), false);
+    const accentRow = this.controls.toggle(group, _('Accent color'), 'icon-style-use-accent',
+      _('The system accent color, from GNOME 47 on'));
+    const colorRow = this.controls.color(group, _('Color'), ['icon-style-color']);
+    const strengthRow = this.controls.number(group, _('Tint strength'), ['icon-style-tint-strength'], 0, 1, 0.05,
+      _('From dark glass to the full color'), {slider: true});
     const rows = [look,
-      this.controls.number(group, 'Size', ['icon-style-size'], 0.8, 1.3, 0.05,
-        'As a share of the size each place gives them', {slider: true}),
-      this.controls.number(group, 'Symbol opacity', ['icon-style-symbol-opacity'], 0, 1, 0.05, '', {slider: true}),
+      this.controls.number(group, _('Size'), ['icon-style-size'], 0.8, 1.3, 0.05,
+        _('As a share of the size each place gives them'), {slider: true}),
+      this.controls.number(group, _('Symbol opacity'), ['icon-style-symbol-opacity'], 0, 1, 0.05, '', {slider: true}),
       this._addTuningRow(group),
-      this.controls.toggle(group, 'Include all applications', 'icon-style-all-apps')];
+      this.controls.toggle(group, _('Include all applications'), 'icon-style-all-apps')];
     this.controls.watch([...ANY_ICON_STYLE, 'icon-style-mode', 'icon-style-tint-variant', 'icon-style-use-accent'], () => {
       const on = ANY_ICON_STYLE.some(key => this.settings.get_boolean(key));
       const tinted = on && this.settings.get_string('icon-style-mode') === 'tinted';
@@ -73,16 +75,16 @@ export class IconStyleRules {
       colorRow.visible = tinted && !this.settings.get_boolean('icon-style-use-accent');
     });
     for (const [all, key, title] of [
-      [false, 'icon-style-whitelist', 'Icons to redraw'],
-      [true, 'icon-style-blacklist', 'Icons to leave as they are'],
+      [false, 'icon-style-whitelist', N_('Icons to redraw')],
+      [true, 'icon-style-blacklist', N_('Icons to leave as they are')],
     ])
       this._addList(page, key, title, all);
   }
 
   _addClearHint(group) {
-    const row = new Adw.ActionRow({title: 'Hard to see?',
-      subtitle: 'Clear icons show what is behind them. On a light wallpaper, a black dock tint at 0.16 strength keeps them readable.'});
-    const button = new Gtk.Button({label: 'Apply', valign: Gtk.Align.CENTER});
+    const row = new Adw.ActionRow({title: _('Hard to see?'),
+      subtitle: _('Clear icons show what is behind them. On a light wallpaper, a black dock tint at 0.16 strength keeps them readable.')});
+    const button = new Gtk.Button({label: _('Apply'), valign: Gtk.Align.CENTER});
     button.connect('clicked', () => this.controls.write(CLEAR_DOCK));
     row.add_suffix(button);
     group.add(row);
@@ -90,13 +92,13 @@ export class IconStyleRules {
       const applied = this.settings.get_string('dock-tint-color').toLowerCase() === CLEAR_DOCK['dock-tint-color'] &&
         Math.abs(this.settings.get_value('dock-tint-strength').deep_unpack() - CLEAR_DOCK['dock-tint-strength']) < 0.005;
       button.sensitive = !applied;
-      button.label = applied ? 'Applied' : 'Apply';
+      button.label = applied ? _('Applied') : _('Apply');
     });
     return row;
   }
 
   _addTuningRow(group) {
-    const row = new Adw.ActionRow({title: 'Glass tuning', subtitle: 'The finer numbers of the current look',
+    const row = new Adw.ActionRow({title: _('Glass tuning'), subtitle: _('The finer numbers of the current look'),
       activatable: true});
     row.add_suffix(new Gtk.Image({icon_name: 'go-next-symbolic'}));
     row.connect('activated', () => presentIconTuning(row, this.settings, this.controls));
@@ -105,7 +107,7 @@ export class IconStyleRules {
   }
 
   _addList(page, key, title, activeWhen) {
-    const group = new Adw.PreferencesGroup({title});
+    const group = new Adw.PreferencesGroup({title: _(title)});
     page.add(group);
     this.controls.watch([...ANY_ICON_STYLE, 'icon-style-all-apps'], () => {
       group.visible = ANY_ICON_STYLE.some(k => this.settings.get_boolean(k)) &&
@@ -113,7 +115,7 @@ export class IconStyleRules {
     });
 
     const addButton = new Gtk.Button({valign: Gtk.Align.CENTER, css_classes: ['flat'], icon_name: 'list-add-symbolic',
-      tooltip_text: 'Choose an application'});
+      tooltip_text: _('Choose an application')});
     addButton.connect('clicked', () => this._presentPicker(addButton, key));
     group.set_header_suffix(addButton);
 
@@ -128,16 +130,16 @@ export class IconStyleRules {
       const ids = this.settings.get_strv(key);
       for (const id of ids) {
         const app = known.get(id);
-        const row = new Adw.ActionRow({title: app?.name ?? id, subtitle: app ? id : 'Not installed', use_markup: false});
+        const row = new Adw.ActionRow({title: app?.name ?? id, subtitle: app ? id : _('Not installed'), use_markup: false});
         row.add_prefix(appIcon(app));
         const remove = new Gtk.Button({icon_name: 'user-trash-symbolic', valign: Gtk.Align.CENTER,
-          css_classes: ['flat', 'error'], tooltip_text: 'Remove'});
+          css_classes: ['flat', 'error'], tooltip_text: _('Remove')});
         remove.connect('clicked', () => this.settings.set_strv(key, this.settings.get_strv(key).filter(v => v !== id)));
         row.add_suffix(remove);
         listBox.append(row);
       }
       if (ids.length === 0) {
-        const empty = new Adw.ActionRow({title: 'No applications added'});
+        const empty = new Adw.ActionRow({title: _('No applications added')});
         empty.add_css_class('dim-label');
         listBox.append(empty);
       }
@@ -145,10 +147,10 @@ export class IconStyleRules {
   }
 
   _presentPicker(parent, key) {
-    const dialog = new Adw.Dialog({title: 'Choose an application', content_width: 460, content_height: 560});
+    const dialog = new Adw.Dialog({title: _('Choose an application'), content_width: 460, content_height: 560});
     const toolbar = new Adw.ToolbarView();
     toolbar.add_top_bar(new Adw.HeaderBar());
-    const search = new Gtk.SearchEntry({placeholder_text: 'Search', margin_start: 12, margin_end: 12, margin_top: 6});
+    const search = new Gtk.SearchEntry({placeholder_text: _('Search'), margin_start: 12, margin_end: 12, margin_top: 6});
     toolbar.add_top_bar(search);
     const listBox = new Gtk.ListBox({selection_mode: Gtk.SelectionMode.NONE, margin_start: 12, margin_end: 12,
       margin_top: 12, margin_bottom: 12, valign: Gtk.Align.START});
@@ -162,12 +164,12 @@ export class IconStyleRules {
       row.add_prefix(appIcon(app));
       if (current.has(app.id)) {
         const added = new Gtk.Image({icon_name: 'object-select-symbolic', valign: Gtk.Align.CENTER,
-          tooltip_text: 'Already in the list'});
+          tooltip_text: _('Already in the list')});
         row.add_suffix(added);
         row.sensitive = false;
       } else {
         const add = new Gtk.Button({icon_name: 'list-add-symbolic', valign: Gtk.Align.CENTER, css_classes: ['flat'],
-          tooltip_text: 'Add'});
+          tooltip_text: _('Add')});
         add.connect('clicked', () => {
           if (!this.settings.get_strv(key).includes(app.id))
             this.settings.set_strv(key, [...this.settings.get_strv(key), app.id]);

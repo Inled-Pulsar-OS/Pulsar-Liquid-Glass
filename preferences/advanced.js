@@ -3,18 +3,20 @@ import Gtk from 'gi://Gtk';
 import {SURFACE_OPTIONS, APPEARANCE, LAYOUT, SPRING, OPTICS, LIGHTING, SHADOWS} from './advanced-model.js';
 import {ADAPTIVE_SURFACES, TOP_BAR, QUICK_SETTINGS_GLASS, QUICK_SETTINGS_GLASS_HINT} from './model.js';
 import {addPanelMenus} from './panel-menus.js';
+import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {N_} from './i18n.js';
 
 function addNumbers(group, controls, specs, prefix = '', slider = true) {
   return new Map(specs.map(([key, title, min, max, step]) => [key,
-    controls.number(group, title, [`${prefix}${key}`], min, max, step, '', {slider})]));
+    controls.number(group, _(title), [`${prefix}${key}`], min, max, step, '', {slider})]));
 }
 
 function addMotion(group, controls, surface) {
   const key = `enable-${surface}-animation`;
-  const toggle = controls.toggle(group, 'Animations', key);
+  const toggle = controls.toggle(group, _('Animations'), key);
   const grow = surface === 'quick-settings' ? null
-    : controls.toggle(group, 'Grow from the button', `${surface}-grow-from-button`,
-      'The glass leaves the button as a drop and stretches into the menu');
+    : controls.toggle(group, _('Grow from the button'), `${surface}-grow-from-button`,
+      _('The glass leaves the button as a drop and stretches into the menu'));
   // Spring constants and intervals mean their number; no slider.
   const rows = addNumbers(group, controls, SPRING, `${surface}-`, false);
   const keys = surface === 'quick-settings' ? [key, 'quick-settings-apply-to'] : [key];
@@ -30,7 +32,7 @@ function addLayout(group, controls, surface, appearance) {
   const rows = addNumbers(group, controls, LAYOUT[surface], `${surface}-`);
   if (surface === 'menu' || surface === 'panel-menu') {
     const key = `${surface}-match-quick-settings-height`;
-    controls.toggle(group, 'Match quick settings height', key);
+    controls.toggle(group, _('Match quick settings height'), key);
     controls.watch([key], () => { rows.get('scale').sensitive = !controls.settings.get_boolean(key); });
   }
   if (surface === 'top-bar') {
@@ -50,23 +52,23 @@ function addLayout(group, controls, surface, appearance) {
 }
 
 function addSurface(page, controls, surface, title) {
-  const group = controls.group(page, title);
-  if (surface === 'top-bar') controls.choice(group, 'Style', TOP_BAR, 'The bar itself; menus have their own entries', false);
-  if (surface === 'quick-settings') controls.choice(group, 'Apply glass to', QUICK_SETTINGS_GLASS, QUICK_SETTINGS_GLASS_HINT, false);
+  const group = controls.group(page, _(title));
+  if (surface === 'top-bar') controls.choice(group, _('Style'), TOP_BAR, _('The bar itself; menus have their own entries'), false);
+  if (surface === 'quick-settings') controls.choice(group, _('Apply glass to'), QUICK_SETTINGS_GLASS, _(QUICK_SETTINGS_GLASS_HINT), false);
   const appearance = addNumbers(group, controls, APPEARANCE, `${surface}-`);
-  controls.color(group, 'Tint', [`${surface}-tint-color`]);
+  controls.color(group, _('Tint'), [`${surface}-tint-color`]);
   addLayout(group, controls, surface, appearance);
   if (['menu', 'panel-menu', 'quick-settings'].includes(surface)) addMotion(group, controls, surface);
   if (ADAPTIVE_SURFACES.includes(surface)) {
     const key = `${surface}-enable-adaptive-text-color`;
-    controls.toggle(group, 'Adaptive color', key, 'Text and icons turn light or dark to stay readable on the glass');
-    const row = controls.number(group, 'Adaptive color interval (ms)', [`${surface}-sample-interval-ms`], 100, 2000, 50);
+    controls.toggle(group, _('Adaptive color'), key, _('Text and icons turn light or dark to stay readable on the glass'));
+    const row = controls.number(group, _('Adaptive color interval (ms)'), [`${surface}-sample-interval-ms`], 100, 2000, 50);
     const preferenceKey = `${surface}-adaptive-text-preference`;
-    const preference = controls.choice(group, 'Preferred text color', [
-      {title: 'Automatic', patch: {[preferenceKey]: 'auto'}},
-      {title: 'Light', patch: {[preferenceKey]: 'light'}},
-      {title: 'Dark', patch: {[preferenceKey]: 'dark'}},
-    ], 'Decides only when both colors are equally readable', false);
+    const preference = controls.choice(group, _('Preferred text color'), [
+      {title: N_('Automatic'), patch: {[preferenceKey]: 'auto'}},
+      {title: N_('Light'), patch: {[preferenceKey]: 'light'}},
+      {title: N_('Dark'), patch: {[preferenceKey]: 'dark'}},
+    ], _('Decides only when both colors are equally readable'), false);
     controls.watch([key], () => {
       row.visible = controls.settings.get_boolean(key);
       preference.visible = row.visible;
@@ -76,22 +78,22 @@ function addSurface(page, controls, surface, title) {
 }
 
 function addRendering(page, controls) {
-  const blur = controls.group(page, 'Blur');
-  controls.choice(blur, 'Method', [
-    {title: 'Gaussian', patch: {'blur-method': 0}},
-    {title: 'Dual Kawase', patch: {'blur-method': 1}},
+  const blur = controls.group(page, _('Blur'));
+  controls.choice(blur, _('Method'), [
+    {title: N_('Gaussian'), patch: {'blur-method': 0}},
+    {title: N_('Dual Kawase'), patch: {'blur-method': 1}},
   ]);
-  controls.choice(blur, 'Resolution', [
-    {title: 'Half', patch: {'glass-blur-downscale': 2}},
-    {title: 'Quarter', patch: {'glass-blur-downscale': 4}},
+  controls.choice(blur, _('Resolution'), [
+    {title: N_('Half'), patch: {'glass-blur-downscale': 2}},
+    {title: N_('Quarter'), patch: {'glass-blur-downscale': 4}},
   ]);
   const groups = [blur];
-  for (const [title, specs] of [['Optics', OPTICS], ['Lighting', LIGHTING], ['Shadows', SHADOWS]]) {
-    const group = controls.group(page, title);
+  for (const [title, specs] of [[N_('Optics'), OPTICS], [N_('Lighting'), LIGHTING], [N_('Shadows'), SHADOWS]]) {
+    const group = controls.group(page, _(title));
     addNumbers(group, controls, specs);
     if (specs === LIGHTING) {
-      controls.toggle(group, 'Color from backdrop', 'glass-backdrop-highlights',
-        'Light takes the color of what is behind the glass instead of white');
+      controls.toggle(group, _('Color from backdrop'), 'glass-backdrop-highlights',
+        _('Light takes the color of what is behind the glass instead of white'));
     }
     groups.push(group);
   }
@@ -99,15 +101,15 @@ function addRendering(page, controls) {
 }
 
 export function buildAdvancedPreferences(pages, controls) {
-  const selectorGroup = controls.group(pages.appearance, 'Individual effects');
-  const selector = new Adw.ComboRow({title: 'Surface', selected: 0,
-    model: Gtk.StringList.new(SURFACE_OPTIONS.map(([, title]) => title))});
+  const selectorGroup = controls.group(pages.appearance, _('Individual effects'));
+  const selector = new Adw.ComboRow({title: _('Surface'), selected: 0,
+    model: Gtk.StringList.new(SURFACE_OPTIONS.map(([, title]) => _(title)))});
   selectorGroup.add(selector);
   const surfaces = new Map();
-  const effects = controls.group(pages.effects, 'Individual effects');
-  controls.choice(effects, 'Top bar', TOP_BAR, 'The bar itself; menus have their own entries', false);
+  const effects = controls.group(pages.effects, _('Individual effects'));
+  controls.choice(effects, _('Top bar'), TOP_BAR, _('The bar itself; menus have their own entries'), false);
   for (const [surface, title, key, hint] of SURFACE_OPTIONS)
-    if (key && surface !== 'application') controls.toggle(effects, title, key, hint ?? '');
+    if (key && surface !== 'application') controls.toggle(effects, _(title), key, hint ? _(hint) : '');
   const groups = [selectorGroup, effects, addPanelMenus(pages.effects, controls),
     ...addRendering(pages.rendering, controls)];
   let visible = false;

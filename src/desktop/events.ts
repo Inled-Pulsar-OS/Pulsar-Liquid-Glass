@@ -8,6 +8,7 @@ import St from 'gi://St';
 
 import { GlassCard, type ItemEnv } from './desktopItem.js';
 import { verticalBoxParams } from '../shellVersion.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const CARD_WIDTH = 300;
 const MAX_EVENTS = 4;
@@ -32,7 +33,7 @@ export class EventsWidget extends GlassCard {
 
   constructor(env: ItemEnv) {
     super('events', env, CARD_WIDTH);
-    this._title = new St.Label({ style_class: 'lg-title', text: 'Up Next' });
+    this._title = new St.Label({ style_class: 'lg-title', text: _('Up Next') });
     this._list = new St.BoxLayout({ style_class: 'lg-list', ...verticalBoxParams() } as any);
     this.box.add_child(this._title);
     this.box.add_child(this._list);
@@ -72,7 +73,7 @@ export class EventsWidget extends GlassCard {
     const source = this._eventSource();
     this._list.destroy_all_children();
     if (!source?.hasCalendars) {
-      this._list.add_child(new St.Label({ text: 'No calendars', style_class: 'lg-dim' }));
+      this._list.add_child(new St.Label({ text: _('No calendars'), style_class: 'lg-dim' }));
       this.contentChanged();
       return;
     }
@@ -87,16 +88,16 @@ export class EventsWidget extends GlassCard {
       const ends: Date = event.end;
       const heading = starts < tomorrow ? today : tomorrow;
       if (heading !== day && heading === tomorrow) {
-        this._list.add_child(new St.Label({ text: 'Tomorrow', style_class: 'lg-small lg-heading' }));
+        this._list.add_child(new St.Label({ text: _('Tomorrow'), style_class: 'lg-small lg-heading' }));
       }
       day = heading;
       const dayStart = heading;
       const dayEnd = startOfDay(heading, 1);
       const allDay = starts <= dayStart && ends >= dayEnd;
-      this._list.add_child(this._row(allDay ? 'All day' : formatTime(starts, { timeOnly: true }), event.summary));
+      this._list.add_child(this._row(allDay ? _('All day') : formatTime(starts, { timeOnly: true }), event.summary));
     }
     if (events.length === 0)
-      this._list.add_child(new St.Label({ text: 'Nothing else today or tomorrow', style_class: 'lg-dim' }));
+      this._list.add_child(new St.Label({ text: _('Nothing else today or tomorrow'), style_class: 'lg-dim' }));
     this.contentChanged();
   }
 

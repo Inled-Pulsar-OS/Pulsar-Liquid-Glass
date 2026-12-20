@@ -2,6 +2,7 @@ import Adw from 'gi://Adw';
 import Gtk from 'gi://Gtk';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 const UUID = 'blur-my-shell@aunetx';
 const POPUP_SCHEMA = 'org.gnome.shell.extensions.blur-my-shell.popup';
@@ -31,13 +32,13 @@ function popupSettings() {
 export function addBlurMyShellWarning(page, controls) {
   const group = new Adw.PreferencesGroup();
   const row = new Adw.ActionRow({
-    title: 'Blur my Shell is blurring popups',
-    subtitle: 'Its blur shows through the glass on menus, notifications and OSDs. Turn off Popups in Blur my Shell.',
+    title: _('Blur my Shell is blurring popups'),
+    subtitle: _('Its blur shows through the glass on menus, notifications and OSDs. Turn off Popups in Blur my Shell.'),
   });
   row.add_prefix(new Gtk.Image({icon_name: 'dialog-warning-symbolic'}));
   const popup = popupSettings();
   if (popup) {
-    const button = new Gtk.Button({label: 'Turn Off', valign: Gtk.Align.CENTER});
+    const button = new Gtk.Button({label: _('Turn Off'), valign: Gtk.Align.CENTER});
     button.connect('clicked', () => popup.set_boolean('blur', false));
     row.add_suffix(button);
   }

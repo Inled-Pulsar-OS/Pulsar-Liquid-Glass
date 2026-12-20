@@ -1,6 +1,8 @@
 import Adw from 'gi://Adw';
 import Gtk from 'gi://Gtk';
 import Gio from 'gi://Gio';
+import {gettext as _, ngettext} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {N_} from './i18n.js';
 
 const WINDOW_LIST_BUS_NAME = 'org.gnome.Shell';
 const WINDOW_LIST_OBJECT_PATH = '/org/gnome/Shell/Extensions/LiquidGlass';
@@ -54,7 +56,7 @@ class WindowListClient {
   listWindows(callback) {
     const proxy = this._ensureProxy();
     if (!proxy) {
-      callback(null, 'Could not connect to GNOME Shell.');
+      callback(null, _('Could not connect to GNOME Shell.'));
       return;
     }
 
@@ -65,7 +67,7 @@ class WindowListClient {
         const [json] = source.call_finish(result).deep_unpack();
         windows = JSON.parse(json);
       } catch {
-        error = 'The window list is only available while the extension is enabled.';
+        error = _('The window list is only available while the extension is enabled.');
       }
       callback(windows, error);
     });
@@ -77,9 +79,9 @@ function windowRowSubtitle(info, rowTitle) {
   if (rowTitle !== info.wmClass)
     details.push(info.wmClass);
   if (info.count > 1)
-    details.push(`${info.count} windows`);
+    details.push(ngettext('%d window', '%d windows', info.count).format(info.count));
   if (!info.normal)
-    details.push('not a normal window — the effect cannot apply');
+    details.push(_('not a normal window — the effect cannot apply'));
   return details.join(' · ');
 }
 
@@ -104,7 +106,7 @@ function addWindowRowSuffix(row, alreadyAdded, onAdd) {
     const added = new Gtk.Image({
       icon_name: 'object-select-symbolic',
       valign: Gtk.Align.CENTER,
-      tooltip_text: 'Already in the list',
+      tooltip_text: _('Already in the list'),
     });
     added.add_css_class('success');
     row.add_suffix(added);
@@ -115,7 +117,7 @@ function addWindowRowSuffix(row, alreadyAdded, onAdd) {
     icon_name: 'list-add-symbolic',
     valign: Gtk.Align.CENTER,
     css_classes: ['flat'],
-    tooltip_text: 'Add',
+    tooltip_text: _('Add'),
   });
   button.connect('clicked', onAdd);
   row.add_suffix(button);
@@ -148,19 +150,19 @@ export class WindowRules {
   }
 
   add(page) {
-    const group = this.controls.group(page, 'Application windows');
-    this.controls.toggle(group, 'Window glass', 'enable-application-glass');
-    const allRow = this.controls.toggle(group, 'Include all applications', 'application-glass-all-windows');
-    const opacityRow = this.controls.number(group, 'Content opacity', ['application-content-opacity'], 0, 1, 0.05);
+    const group = this.controls.group(page, _('Application windows'));
+    this.controls.toggle(group, _('Window glass'), 'enable-application-glass');
+    const allRow = this.controls.toggle(group, _('Include all applications'), 'application-glass-all-windows');
+    const opacityRow = this.controls.number(group, _('Content opacity'), ['application-content-opacity'], 0, 1, 0.05);
     this.settings.bind('enable-application-glass', allRow, 'visible', Gio.SettingsBindFlags.GET);
     this.settings.bind('enable-application-glass', opacityRow, 'visible', Gio.SettingsBindFlags.GET);
     for (const [all, key, title] of [
-      [false, 'application-window-whitelist', 'Included applications'],
-      [true, 'application-window-blacklist', 'Excluded applications'],
+      [false, 'application-window-whitelist', N_('Included applications')],
+      [true, 'application-window-blacklist', N_('Excluded applications')],
     ]) {
       this._addWindowClassEditor(page, this.settings, this.client, {
-        key, title, description: '', emptyTitle: 'No applications added',
-        emptySubtitle: '', pickerTitle: 'Choose an application',
+        key, title: _(title), description: '', emptyTitle: _('No applications added'),
+        emptySubtitle: '', pickerTitle: _('Choose an application'),
         activeKey: 'application-glass-all-windows', activeWhen: all,
       });
     }
@@ -206,7 +208,7 @@ export class WindowRules {
           icon_name: 'user-trash-symbolic',
           valign: Gtk.Align.CENTER,
           css_classes: ['flat', 'error'],
-          tooltip_text: 'Remove',
+          tooltip_text: _('Remove'),
         });
         removeButton.connect('clicked', () => {
           settings.set_strv(key, settings.get_strv(key).filter((v) => v !== item));
@@ -225,11 +227,11 @@ export class WindowRules {
     this.controls.watch([key], refreshList);
 
     const manualExpander = new Adw.ExpanderRow({
-      title: 'Add by application ID',
+      title: _('Add by application ID'),
     });
     listGroup.add(manualExpander);
 
-    const entryRow = new Adw.EntryRow({ title: 'Application ID', show_apply_button: true });
+    const entryRow = new Adw.EntryRow({ title: _('Application ID'), show_apply_button: true });
     entryRow.connect('apply', () => {
       const value = entryRow.get_text().trim();
       if (!value) return;
@@ -302,8 +304,8 @@ export class WindowRules {
       clearContent();
 
       if (!windows || windows.length === 0) {
-        showStatus('window-symbolic', 'No open windows',
-          'Open an application window and it will appear here.');
+        showStatus('window-symbolic', _('No open windows'),
+          _('Open an application window and it will appear here.'));
         return;
       }
 
@@ -328,7 +330,7 @@ export class WindowRules {
       client.listWindows((windows, error) => {
         if (!alive || currentRequest !== request) return;
         if (error)
-          showStatus('dialog-warning-symbolic', 'Window list unavailable', error);
+          showStatus('dialog-warning-symbolic', _('Window list unavailable'), error);
         else
           showWindows(windows);
       });
@@ -345,7 +347,7 @@ export class WindowRules {
     dialog.connect('closed', cleanup);
     this.controls.onClose(cleanup);
 
-    showStatus('content-loading-symbolic', 'Loading…', null);
+    showStatus('content-loading-symbolic', _('Loading…'), null);
     refresh();
 
     dialog.present(parentWidget);

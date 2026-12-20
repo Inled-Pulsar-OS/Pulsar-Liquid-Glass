@@ -2,6 +2,7 @@ import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
+import {gettext as _, ngettext} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 // The settings as `dconf dump` writes them, so a file can also be loaded with
 // `dconf load /org/gnome/shell/extensions/liquid-glass/`.
@@ -38,7 +39,7 @@ export function parseSettings(settings, text) {
 }
 
 export function addBackup(page, controls, window) {
-  const group = controls.group(page, 'Backup', 'Keep your settings in a file, or move them to another computer.');
+  const group = controls.group(page, _('Backup'), _('Keep your settings in a file, or move them to another computer.'));
   const toast = title => window.add_toast(new Adw.Toast({title}));
   const row = (title, subtitle, label, run) => {
     const action = new Adw.ActionRow({title, subtitle});
@@ -50,42 +51,45 @@ export function addBackup(page, controls, window) {
   };
   const dialog = title => new Gtk.FileDialog({title, initial_name: 'liquid-glass-settings.txt'});
 
-  row('Export settings', 'Saves every setting to a file', 'Export…', () => {
-    dialog('Export Settings').save(window, null, (self, result) => {
+  row(_('Export settings'), _('Saves every setting to a file'), _('Export…'), () => {
+    dialog(_('Export Settings')).save(window, null, (self, result) => {
       let file;
       try {
         file = self.save_finish(result);
       } catch (error) {
-        if (!error.matches(Gtk.DialogError, Gtk.DialogError.DISMISSED)) toast(`Could not export: ${error.message}`);
+        if (!error.matches(Gtk.DialogError, Gtk.DialogError.DISMISSED)) toast(_('Could not export: %s').format(error.message));
         return;
       }
       try {
         file.replace_contents(new TextEncoder().encode(dumpSettings(controls.settings)), null, false,
           Gio.FileCreateFlags.REPLACE_DESTINATION, null);
-        toast('Settings exported');
+        toast(_('Settings exported'));
       } catch (error) {
-        toast(`Could not export: ${error.message}`);
+        toast(_('Could not export: %s').format(error.message));
       }
     });
   });
 
-  row('Import settings', 'Loads a file saved with Export; settings it does not hold stay as they are', 'Import…', () => {
-    dialog('Import Settings').open(window, null, (self, result) => {
+  row(_('Import settings'), _('Loads a file saved with Export; settings it does not hold stay as they are'), _('Import…'), () => {
+    dialog(_('Import Settings')).open(window, null, (self, result) => {
       let text;
       try {
         const [, bytes] = self.open_finish(result).load_contents(null);
         text = new TextDecoder().decode(bytes);
       } catch (error) {
-        if (!error.matches(Gtk.DialogError, Gtk.DialogError.DISMISSED)) toast(`Could not import: ${error.message}`);
+        if (!error.matches(Gtk.DialogError, Gtk.DialogError.DISMISSED)) toast(_('Could not import: %s').format(error.message));
         return;
       }
       const {changes, skipped} = parseSettings(controls.settings, text);
       if (changes.length === 0) {
-        toast('Nothing to import in that file');
+        toast(_('Nothing to import in that file'));
         return;
       }
       controls.commit(changes);
-      toast(skipped ? `Imported ${changes.length} settings, skipped ${skipped}` : `Imported ${changes.length} settings`);
+      toast(skipped
+        ? ngettext('Imported %d setting, skipped %d', 'Imported %d settings, skipped %d', changes.length)
+          .format(changes.length, skipped)
+        : ngettext('Imported %d setting', 'Imported %d settings', changes.length).format(changes.length));
     });
   });
 }

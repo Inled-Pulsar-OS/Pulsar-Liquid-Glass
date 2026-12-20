@@ -1,0 +1,2088 @@
+# Translations for liquid-glass (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the liquid-glass package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: liquid-glass\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: dist/desktop/desktopLayer.js:22
+msgid "Bottom Left"
+msgstr ""
+
+#: dist/desktop/desktopLayer.js:22
+msgid "Bottom Right"
+msgstr ""
+
+#: dist/desktop/desktopLayer.js:22
+msgid "Top Left"
+msgstr ""
+
+#: dist/desktop/desktopLayer.js:22
+msgid "Top Right"
+msgstr ""
+
+#: dist/desktop/desktopLayer.js:23 preferences/desktop.js:21
+msgid "Center"
+msgstr ""
+
+#: dist/desktop/desktopLayer.js:292
+msgid "Move"
+msgstr ""
+
+#: dist/desktop/desktopLayer.js:292
+msgid "Move and Resize"
+msgstr ""
+
+#: dist/desktop/desktopLayer.js:294
+msgid "Reset Size"
+msgstr ""
+
+#: dist/desktop/desktopLayer.js:296 macos/prefs.js:77
+msgid "Position"
+msgstr ""
+
+#: dist/desktop/desktopLayer.js:304
+msgid "Desktop Settings"
+msgstr ""
+
+#: dist/desktop/editFrame.js:64
+msgid "Done"
+msgstr ""
+
+#: dist/desktop/events.js:31
+msgid "Up Next"
+msgstr ""
+
+#: dist/desktop/events.js:68
+msgid "No calendars"
+msgstr ""
+
+#: dist/desktop/events.js:83 macos/widgets/worldClock.js:43
+msgid "Tomorrow"
+msgstr ""
+
+#: dist/desktop/events.js:89 macos/widgets/calendar.js:162
+msgid "All day"
+msgstr ""
+
+#: dist/desktop/events.js:92
+msgid "Nothing else today or tomorrow"
+msgstr ""
+
+#: dist/desktop/weather.js:29 dist/desktop/weather.js:65
+#: macos/lib/weatherData.js:43
+msgid "Clear"
+msgstr ""
+
+#: dist/desktop/weather.js:30
+msgid "Mostly Clear"
+msgstr ""
+
+#: dist/desktop/weather.js:31 dist/desktop/weather.js:65
+#: macos/lib/weatherData.js:45
+msgid "Partly Cloudy"
+msgstr ""
+
+#: dist/desktop/weather.js:32 dist/desktop/weather.js:65
+msgid "Cloudy"
+msgstr ""
+
+#: dist/desktop/weather.js:33 dist/desktop/weather.js:66
+#: macos/lib/weatherData.js:47
+msgid "Fog"
+msgstr ""
+
+#: dist/desktop/weather.js:34 macos/lib/weatherData.js:48
+msgid "Rime Fog"
+msgstr ""
+
+#: dist/desktop/weather.js:35 macos/lib/weatherData.js:49
+msgid "Light Drizzle"
+msgstr ""
+
+#: dist/desktop/weather.js:36 macos/lib/weatherData.js:50
+msgid "Drizzle"
+msgstr ""
+
+#: dist/desktop/weather.js:37
+msgid "Heavy Drizzle"
+msgstr ""
+
+#: dist/desktop/weather.js:38 dist/desktop/weather.js:39
+#: macos/lib/weatherData.js:52
+msgid "Freezing Drizzle"
+msgstr ""
+
+#: dist/desktop/weather.js:40
+msgid "Light Rain"
+msgstr ""
+
+#: dist/desktop/weather.js:41 dist/desktop/weather.js:66
+#: macos/lib/weatherData.js:55
+msgid "Rain"
+msgstr ""
+
+#: dist/desktop/weather.js:42 macos/lib/weatherData.js:56
+msgid "Heavy Rain"
+msgstr ""
+
+#: dist/desktop/weather.js:43 dist/desktop/weather.js:44
+#: macos/lib/weatherData.js:57
+msgid "Freezing Rain"
+msgstr ""
+
+#: dist/desktop/weather.js:45
+msgid "Light Snow"
+msgstr ""
+
+#: dist/desktop/weather.js:46 dist/desktop/weather.js:67
+#: macos/lib/weatherData.js:60
+msgid "Snow"
+msgstr ""
+
+#: dist/desktop/weather.js:47 macos/lib/weatherData.js:61
+msgid "Heavy Snow"
+msgstr ""
+
+#: dist/desktop/weather.js:48 macos/lib/weatherData.js:62
+msgid "Snow Grains"
+msgstr ""
+
+#: dist/desktop/weather.js:49 dist/desktop/weather.js:50
+msgid "Rain Showers"
+msgstr ""
+
+#: dist/desktop/weather.js:51
+msgid "Violent Showers"
+msgstr ""
+
+#: dist/desktop/weather.js:52
+msgid "Snow Showers"
+msgstr ""
+
+#: dist/desktop/weather.js:53 macos/lib/weatherData.js:67
+msgid "Heavy Snow Showers"
+msgstr ""
+
+#: dist/desktop/weather.js:54 dist/desktop/weather.js:67
+#: macos/lib/weatherData.js:68
+msgid "Thunderstorm"
+msgstr ""
+
+#: dist/desktop/weather.js:55 dist/desktop/weather.js:56
+msgid "Thunderstorm, Hail"
+msgstr ""
+
+#: dist/desktop/weather.js:59 macos/lib/weatherData.js:71
+msgid "Unknown"
+msgstr ""
+
+#: dist/desktop/weather.js:66 macos/lib/weatherData.js:64
+msgid "Showers"
+msgstr ""
+
+#: dist/desktop/weather.js:161
+msgid "Install GNOME Weather, or choose a place in the Liquid Glass preferences"
+msgstr ""
+
+#: dist/desktop/weather.js:179 macos/prefs.js:410 preferences/desktop.js:25
+msgid "Weather"
+msgstr ""
+
+#: dist/desktop/weather.js:248 dist/desktop/weather.js:326
+#, javascript-format
+msgid "H %s  L %s"
+msgstr ""
+
+#: dist/desktop/weather.js:257
+msgid "Choose a location in GNOME Weather, or a place in the Liquid Glass preferences"
+msgstr ""
+
+#: dist/desktop/weather.js:261 dist/desktop/weather.js:281
+#: macos/widgets/weather.js:204 preferences/windows.js:350
+msgid "Loading…"
+msgstr ""
+
+#: dist/desktop/weather.js:261 dist/desktop/weather.js:276
+#: dist/desktop/weather.js:334
+msgid "Weather is not available right now"
+msgstr ""
+
+#: dist/desktop/weather.js:279
+msgid "Weather data by MET Norway"
+msgstr ""
+
+#: dist/desktop/weather.js:327
+msgid "Weather data by Open-Meteo.com"
+msgstr ""
+
+#: dist/diagnostics/dumpShortcut.js:63
+msgid "Diagnostic dump stopped"
+msgstr ""
+
+#: dist/diagnostics/dumpShortcut.js:73
+#, javascript-format
+msgid "Diagnostic dump running %ds — ends at %s (%s to stop)"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:17
+msgid "Rim width"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:18
+msgid "Rim light away from the light"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:19
+msgid "Sheen (top lighter than bottom)"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:20 dist/iconStyle/styleColors.js:49
+msgid "Plates in different colors: how far apart"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:23 dist/iconStyle/styleColors.js:41
+msgid "Glass lightness"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:24 dist/iconStyle/styleColors.js:37
+msgid "Glass opacity"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:25
+msgid "Color in the glass at full tint strength"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:26
+msgid "Plates: white mixed into the color"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:27 dist/iconStyle/styleColors.js:43
+msgid "Plates: opacity"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:28
+msgid "Symbol: white mixed into the color"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:29
+msgid "Colors lighter than this get a dark symbol on plates"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:31
+msgid "Dark symbol on plates: color mixed into the glass"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:33
+msgid "Light symbol on plates: white mixed into the color"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:35 dist/iconStyle/styleColors.js:40
+#: dist/iconStyle/styleColors.js:45
+msgid "Rim brightness"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:36
+msgid "Glass: black mixed into the color"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:38
+msgid "Plates: white over the glass"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:39
+msgid "Symbol: color mixed into white"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:42
+msgid "Plates: lightness"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:44
+msgid "Symbol: lightness"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:46
+msgid "Glass: white frost"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:47
+msgid "Plates: white frost"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:48
+msgid "Rim: width against the glass's"
+msgstr ""
+
+#: dist/iconStyle/styleColors.js:51
+msgid "Symbol: shadow under it"
+msgstr ""
+
+#: dist/launcher/launcher.js:201 preferences/icons.js:153
+msgid "Search"
+msgstr ""
+
+#: dist/launcher/launcher.js:837
+msgid "Back to the search"
+msgstr ""
+
+#: dist/launcher/launcher.js:842
+msgid "Pinned"
+msgstr ""
+
+#: dist/launcher/launcher.js:915
+msgid "Nothing pinned yet. Point at a search result and click the pin on its left."
+msgstr ""
+
+#: macos/lib/desktopWidget.js:246
+msgid "Glass Style"
+msgstr ""
+
+#: macos/lib/desktopWidget.js:251
+msgid "Lock Position"
+msgstr ""
+
+#: macos/lib/desktopWidget.js:257
+msgid "Widget Settings…"
+msgstr ""
+
+#: macos/lib/timerModel.js:123 macos/lib/timerModel.js:129 macos/prefs.js:380
+msgid "Timer"
+msgstr ""
+
+#: macos/lib/timerModel.js:130
+msgid "Time’s up!"
+msgstr ""
+
+#: macos/lib/weatherData.js:44
+msgid "Mainly Clear"
+msgstr ""
+
+#: macos/lib/weatherData.js:46
+msgid "Overcast"
+msgstr ""
+
+#: macos/lib/weatherData.js:51
+msgid "Dense Drizzle"
+msgstr ""
+
+#: macos/lib/weatherData.js:53
+msgid "Heavy Freezing Drizzle"
+msgstr ""
+
+#: macos/lib/weatherData.js:54
+msgid "Slight Rain"
+msgstr ""
+
+#: macos/lib/weatherData.js:58
+msgid "Heavy Freezing Rain"
+msgstr ""
+
+#: macos/lib/weatherData.js:59
+msgid "Slight Snow"
+msgstr ""
+
+#: macos/lib/weatherData.js:63
+msgid "Light Showers"
+msgstr ""
+
+#: macos/lib/weatherData.js:65
+msgid "Heavy Showers"
+msgstr ""
+
+#: macos/lib/weatherData.js:66
+msgid "Light Snow Showers"
+msgstr ""
+
+#: macos/lib/weatherData.js:69
+msgid "Thunderstorm with Hail"
+msgstr ""
+
+#: macos/lib/weatherData.js:70
+msgid "Heavy Thunderstorm"
+msgstr ""
+
+#: macos/lib/weatherData.js:92
+msgid "E"
+msgstr ""
+
+#: macos/lib/weatherData.js:92
+msgid "N"
+msgstr ""
+
+#: macos/lib/weatherData.js:92
+msgid "NE"
+msgstr ""
+
+#: macos/lib/weatherData.js:92
+msgid "NW"
+msgstr ""
+
+#: macos/lib/weatherData.js:92
+msgid "S"
+msgstr ""
+
+#: macos/lib/weatherData.js:92
+msgid "SE"
+msgstr ""
+
+#: macos/lib/weatherData.js:92
+msgid "SW"
+msgstr ""
+
+#: macos/lib/weatherData.js:92
+msgid "W"
+msgstr ""
+
+#: macos/lib/weatherData.js:186
+msgid "Location not found"
+msgstr ""
+
+#: macos/lib/weatherData.js:210
+msgid "Weather unavailable"
+msgstr ""
+
+#: macos/lib/weatherData.js:319
+msgid "Sunrise"
+msgstr ""
+
+#: macos/lib/weatherData.js:319
+msgid "Sunset"
+msgstr ""
+
+#: macos/lib/weatherData.js:350
+msgid "Precipitation expected today"
+msgstr ""
+
+#: macos/lib/weatherData.js:352
+msgid "Precipitation expected tomorrow"
+msgstr ""
+
+#: macos/lib/weatherData.js:354
+#, javascript-format
+msgid "No precipitation for %d day"
+msgid_plural "No precipitation for %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: macos/lib/weatherData.js:365
+#, javascript-format
+msgid "%s km/h %s"
+msgstr ""
+
+#: macos/prefs.js:78 macos/prefs.js:505 macos/widgets/timer.js:770
+msgid "Reset"
+msgstr ""
+
+#: macos/prefs.js:114 macos/prefs.js:149
+msgid "Add a city or time zone"
+msgstr ""
+
+#: macos/prefs.js:114 macos/prefs.js:149
+msgid "Change city or time zone"
+msgstr ""
+
+#: macos/prefs.js:130 preferences/icons.js:136 preferences/windows.js:211
+msgid "Remove"
+msgstr ""
+
+#: macos/prefs.js:148
+#, javascript-format
+msgid "Up to %d cities"
+msgstr ""
+
+#: macos/prefs.js:170
+msgid "No matching time zone"
+msgstr ""
+
+#: macos/prefs.js:218
+msgid "%s%"
+msgstr ""
+
+#: macos/prefs.js:219
+#, javascript-format
+msgid "%s px"
+msgstr ""
+
+#: macos/prefs.js:230
+msgid "macOS Widgets"
+msgstr ""
+
+#: macos/prefs.js:234
+msgid "All Widgets"
+msgstr ""
+
+#: macos/prefs.js:235
+msgid "Lock position"
+msgstr ""
+
+#: macos/prefs.js:236
+msgid "Stop widgets from moving when dragged."
+msgstr ""
+
+#: macos/prefs.js:248
+msgid "macOS Clocks"
+msgstr ""
+
+#: macos/prefs.js:251
+msgid "Clock I"
+msgstr ""
+
+#: macos/prefs.js:252
+msgid "Numbered dial. Drag a clock with the left mouse button; right-click it for options."
+msgstr ""
+
+#: macos/prefs.js:255
+msgid "Clock II"
+msgstr ""
+
+#: macos/prefs.js:256
+msgid "Dial with hour marks and no numbers."
+msgstr ""
+
+#: macos/prefs.js:259
+msgid "Clock III"
+msgstr ""
+
+#: macos/prefs.js:260
+msgid "Ticks around the edge, with 12, 3, 6 and 9."
+msgstr ""
+
+#: macos/prefs.js:262
+msgid "Digital Clock"
+msgstr ""
+
+#: macos/prefs.js:263
+msgid "Hours and minutes inside a ring of ticks that counts the seconds. Uses the 12/24-hour format from GNOME Settings."
+msgstr ""
+
+#: macos/prefs.js:264
+msgid "Smooth seconds ring"
+msgstr ""
+
+#: macos/prefs.js:265
+msgid "Off moves the ring once a second, which uses less power."
+msgstr ""
+
+#: macos/prefs.js:268
+msgid "World Clock I"
+msgstr ""
+
+#: macos/prefs.js:269
+msgid "Up to four cities on numbered dials. Each dial is light in its city’s daytime and dark at night."
+msgstr ""
+
+#: macos/prefs.js:272
+msgid "World Clock II"
+msgstr ""
+
+#: macos/prefs.js:273
+msgid "Up to four cities on dials with hour marks."
+msgstr ""
+
+#: macos/prefs.js:276
+msgid "World Clock III"
+msgstr ""
+
+#: macos/prefs.js:277
+msgid "One city on the edge-tick dial, with its hour difference."
+msgstr ""
+
+#: macos/prefs.js:279
+msgid "World Clock Digital"
+msgstr ""
+
+#: macos/prefs.js:280
+msgid "One city on the digital clock."
+msgstr ""
+
+#: macos/prefs.js:287
+msgid "Glass Text Clock"
+msgstr ""
+
+#: macos/prefs.js:288
+msgid "The digits are the glass: the wallpaper refracts through every stroke. The glass sliders on the Appearance page shape it."
+msgstr ""
+
+#: macos/prefs.js:290 macos/prefs.js:349 macos/prefs.js:366 macos/prefs.js:383
+#: macos/prefs.js:396 macos/prefs.js:413
+msgid "Show on desktop"
+msgstr ""
+
+#: macos/prefs.js:291 macos/prefs.js:350 macos/prefs.js:371 macos/prefs.js:386
+#: macos/prefs.js:399 macos/prefs.js:416 preferences/desktop.js:265
+#: preferences/icons.js:63
+msgid "Size"
+msgstr ""
+
+#: macos/prefs.js:292 preferences/desktop.js:91
+msgid "Font"
+msgstr ""
+
+#: macos/prefs.js:293
+msgid "New York"
+msgstr ""
+
+#: macos/prefs.js:293
+msgid "Rails"
+msgstr ""
+
+#: macos/prefs.js:293
+msgid "Rounded"
+msgstr ""
+
+#: macos/prefs.js:293 preferences/pages.js:79
+msgid "Soft"
+msgstr ""
+
+#: macos/prefs.js:293
+msgid "Stencil"
+msgstr ""
+
+#: macos/prefs.js:294
+msgid "Text tint"
+msgstr ""
+
+#: macos/prefs.js:295 macos/prefs.js:522 preferences/model.js:40
+#: preferences/model.js:51 preferences/model.js:65 preferences/pages.js:78
+msgid "Off"
+msgstr ""
+
+#: macos/prefs.js:298
+msgid "Text color"
+msgstr ""
+
+#: macos/prefs.js:299
+msgid "Color of the tinted text over the glass digits."
+msgstr ""
+
+#: macos/prefs.js:333 macos/prefs.js:367 macos/prefs.js:384 macos/prefs.js:397
+#: macos/prefs.js:414
+msgid "Layout"
+msgstr ""
+
+#: macos/prefs.js:334
+msgid "Grid"
+msgstr ""
+
+#: macos/prefs.js:334
+msgid "Row, with city names"
+msgstr ""
+
+#: macos/prefs.js:344
+msgid "Sweeping second hand"
+msgstr ""
+
+#: macos/prefs.js:345
+msgid "Off moves the second hand once a second, which uses less power."
+msgstr ""
+
+#: macos/prefs.js:353
+msgid "Fully opaque background"
+msgstr ""
+
+#: macos/prefs.js:354
+msgid "In Solid style, use a flat dark card instead of the glass material."
+msgstr ""
+
+#: macos/prefs.js:363 preferences/advanced-model.js:5
+msgid "Calendar"
+msgstr ""
+
+#: macos/prefs.js:364
+msgid "The wide layout lists upcoming events from your calendars in GNOME Calendar (including online accounts). They are read on this computer only."
+msgstr ""
+
+#: macos/prefs.js:368
+msgid "Month"
+msgstr ""
+
+#: macos/prefs.js:368
+msgid "Wide, with upcoming events"
+msgstr ""
+
+#: macos/prefs.js:369
+msgid "Show events for the next"
+msgstr ""
+
+#: macos/prefs.js:370
+msgid "14 days"
+msgstr ""
+
+#: macos/prefs.js:370
+msgid "30 days"
+msgstr ""
+
+#: macos/prefs.js:370
+msgid "60 days"
+msgstr ""
+
+#: macos/prefs.js:370
+msgid "7 days"
+msgstr ""
+
+#: macos/prefs.js:372
+msgid "First day of the week"
+msgstr ""
+
+#: macos/prefs.js:373 preferences/advanced.js:68 preferences/desktop.js:312
+msgid "Automatic"
+msgstr ""
+
+#: macos/prefs.js:373
+msgid "Monday"
+msgstr ""
+
+#: macos/prefs.js:373
+msgid "Sunday"
+msgstr ""
+
+#: macos/prefs.js:381
+msgid "Scroll or drag the numbers to set the time. A running timer keeps going while the screen is locked."
+msgstr ""
+
+#: macos/prefs.js:385 macos/prefs.js:415
+msgid "Small"
+msgstr ""
+
+#: macos/prefs.js:385
+msgid "Wide, with presets"
+msgstr ""
+
+#: macos/prefs.js:393
+msgid "Music"
+msgstr ""
+
+#: macos/prefs.js:394
+msgid "Shows what’s playing in any app that supports media controls (MPRIS). Lyrics come from LRCLIB.net and are only looked up while the lyrics view is open."
+msgstr ""
+
+#: macos/prefs.js:398
+msgid "Bar"
+msgstr ""
+
+#: macos/prefs.js:398
+msgid "Square"
+msgstr ""
+
+#: macos/prefs.js:398
+msgid "Tall"
+msgstr ""
+
+#: macos/prefs.js:398
+msgid "Wide"
+msgstr ""
+
+#: macos/prefs.js:400
+msgid "Blur upcoming lyrics"
+msgstr ""
+
+#: macos/prefs.js:401
+msgid "Track title above lyrics"
+msgstr ""
+
+#: macos/prefs.js:402
+msgid "Hide when nothing is playing"
+msgstr ""
+
+#: macos/prefs.js:403
+msgid "Fades the widget out 30 seconds after playback stops."
+msgstr ""
+
+#: macos/prefs.js:411
+msgid "Forecasts from Open-Meteo.com (CC BY 4.0). No account or API key is needed."
+msgstr ""
+
+#: macos/prefs.js:415
+msgid "Large"
+msgstr ""
+
+#: macos/prefs.js:415
+msgid "Medium"
+msgstr ""
+
+#: macos/prefs.js:417
+msgid "Temperature unit"
+msgstr ""
+
+#: macos/prefs.js:418 preferences/desktop.js:313
+msgid "Celsius"
+msgstr ""
+
+#: macos/prefs.js:418 preferences/desktop.js:314
+msgid "Fahrenheit"
+msgstr ""
+
+#: macos/prefs.js:421
+msgid "Location"
+msgstr ""
+
+#: macos/prefs.js:431
+msgid "Search for a city"
+msgstr ""
+
+#: macos/prefs.js:448
+msgid "Searching…"
+msgstr ""
+
+#: macos/prefs.js:453
+msgid "Search failed. Check your internet connection."
+msgstr ""
+
+#: macos/prefs.js:457
+msgid "No places found"
+msgstr ""
+
+#: macos/prefs.js:484
+msgid "macOS Glass"
+msgstr ""
+
+#: macos/prefs.js:488 macos/prefs.js:489 preferences/advanced.js:56
+msgid "Style"
+msgstr ""
+
+#: macos/prefs.js:489 macos/prefs.js:503 preferences/pages.js:50
+msgid "Glass"
+msgstr ""
+
+#: macos/prefs.js:489
+msgid "Solid"
+msgstr ""
+
+#: macos/prefs.js:490 preferences/pages.js:39
+msgid "Appearance"
+msgstr ""
+
+#: macos/prefs.js:491 preferences/advanced.js:70 preferences/icons.js:54
+msgid "Dark"
+msgstr ""
+
+#: macos/prefs.js:491
+msgid "Follow system"
+msgstr ""
+
+#: macos/prefs.js:491 preferences/advanced.js:69 preferences/icons.js:55
+msgid "Light"
+msgstr ""
+
+#: macos/prefs.js:492
+msgid "Glass tint"
+msgstr ""
+
+#: macos/prefs.js:496
+msgid "Shape"
+msgstr ""
+
+#: macos/prefs.js:497
+msgid "Corner radius"
+msgstr ""
+
+#: macos/prefs.js:499
+msgid "Corner smoothness"
+msgstr ""
+
+#: macos/prefs.js:511
+msgid "Edge thickness"
+msgstr ""
+
+#: macos/prefs.js:513
+msgid "Refraction strength"
+msgstr ""
+
+#: macos/prefs.js:515
+msgid "Refraction index"
+msgstr ""
+
+#: macos/prefs.js:517
+msgid "Color fringing"
+msgstr ""
+
+#: macos/prefs.js:519
+msgid "Edge highlight"
+msgstr ""
+
+#: macos/prefs.js:521
+msgid "Blur radius"
+msgstr ""
+
+#: macos/widgets/calendar.js:128 macos/widgets/weather.js:98
+msgid "AM"
+msgstr ""
+
+#: macos/widgets/calendar.js:128 macos/widgets/weather.js:98
+msgid "PM"
+msgstr ""
+
+#: macos/widgets/calendar.js:158
+msgid "Untitled event"
+msgstr ""
+
+#: macos/widgets/calendar.js:180
+msgid "Events today"
+msgstr ""
+
+#: macos/widgets/calendar.js:181
+msgid "This week"
+msgstr ""
+
+#: macos/widgets/calendar.js:182
+msgid "Upcoming"
+msgstr ""
+
+#: macos/widgets/calendar.js:235
+msgid "Open Calendar"
+msgstr ""
+
+#: macos/widgets/calendar.js:239
+msgid "Refresh Events"
+msgstr ""
+
+#: macos/widgets/calendar.js:345
+msgid "No upcoming events"
+msgstr ""
+
+#: macos/widgets/calendar.js:346
+msgid "Couldn’t read your calendars"
+msgstr ""
+
+#: macos/widgets/calendar.js:346
+msgid "Loading events…"
+msgstr ""
+
+#: macos/widgets/clockAnalog.js:186 macos/widgets/clockDigital.js:90
+#: macos/widgets/clockGlassText.js:188 macos/widgets/worldClock.js:525
+msgid "Adjust Date and Time…"
+msgstr ""
+
+#: macos/widgets/music.js:499 macos/widgets/music.js:500
+msgid "Loading lyrics…"
+msgstr ""
+
+#: macos/widgets/music.js:501
+msgid "Couldn’t load lyrics. Click to retry."
+msgstr ""
+
+#: macos/widgets/music.js:502 macos/widgets/music.js:503
+msgid "No lyrics available"
+msgstr ""
+
+#: macos/widgets/music.js:697 macos/widgets/timer.js:584
+msgid "Pause"
+msgstr ""
+
+#: macos/widgets/music.js:697 macos/widgets/music.js:1115
+msgid "Play"
+msgstr ""
+
+#: macos/widgets/music.js:988 macos/widgets/music.js:1291
+#: macos/widgets/music.js:1295
+msgid "Lyrics"
+msgstr ""
+
+#: macos/widgets/music.js:1116
+msgid "Next Track"
+msgstr ""
+
+#: macos/widgets/music.js:1117
+msgid "Previous Track"
+msgstr ""
+
+#: macos/widgets/music.js:1170
+msgid "Not Playing"
+msgstr ""
+
+#: macos/widgets/timer.js:506
+msgid "min"
+msgstr ""
+
+#: macos/widgets/timer.js:507
+msgid "sec"
+msgstr ""
+
+#: macos/widgets/timer.js:585
+msgid "Resume"
+msgstr ""
+
+#: macos/widgets/timer.js:585 macos/widgets/timer.js:769
+msgid "Start"
+msgstr ""
+
+#: macos/widgets/timer.js:787
+msgid "Presets"
+msgstr ""
+
+#: macos/widgets/timer.js:811
+#, javascript-format
+msgid "%d min"
+msgid_plural "%d min"
+msgstr[0] ""
+msgstr[1] ""
+
+#: macos/widgets/weather.js:153
+msgid "Refresh"
+msgstr ""
+
+#: macos/widgets/weather.js:250
+msgid "Precipitation"
+msgstr ""
+
+#: macos/widgets/weather.js:253
+msgid "Wind"
+msgstr ""
+
+#: macos/widgets/weather.js:285
+#, javascript-format
+msgid "H:%s  L:%s"
+msgstr ""
+
+#: macos/widgets/worldClock.js:41
+msgid "Yesterday"
+msgstr ""
+
+#: macos/widgets/worldClock.js:44
+msgid "Today"
+msgstr ""
+
+#: preferences/advanced-model.js:4 preferences/icons.js:44
+#: preferences/pages.js:68
+msgid "Dock"
+msgstr ""
+
+#: preferences/advanced-model.js:6
+msgid "Other top bar menus"
+msgstr ""
+
+#: preferences/advanced-model.js:7
+msgid "Menus of the other top bar indicators: keyboard layout, accessibility, extensions"
+msgstr ""
+
+#: preferences/advanced-model.js:8
+msgid "Notifications"
+msgstr ""
+
+#: preferences/advanced-model.js:9
+msgid "Quick settings"
+msgstr ""
+
+#: preferences/advanced-model.js:10
+msgid "Volume and brightness"
+msgstr ""
+
+#: preferences/advanced-model.js:11 preferences/windows.js:153
+msgid "Application windows"
+msgstr ""
+
+#: preferences/advanced-model.js:12
+msgid "Desktop menu"
+msgstr ""
+
+#: preferences/advanced-model.js:13 preferences/advanced.js:110
+#: preferences/pages.js:67
+msgid "Top bar"
+msgstr ""
+
+#: preferences/advanced-model.js:14
+msgid "Desktop widgets"
+msgstr ""
+
+#: preferences/advanced-model.js:15 preferences/desktop.js:323
+#: preferences/icons.js:45
+msgid "Launcher"
+msgstr ""
+
+#: preferences/advanced-model.js:19 preferences/advanced.js:81
+#: preferences/desktop.js:278 preferences/pages.js:51
+msgid "Blur"
+msgstr ""
+
+#: preferences/advanced-model.js:20 preferences/pages.js:52
+msgid "Corners"
+msgstr ""
+
+#: preferences/advanced-model.js:21 preferences/desktop.js:279
+#: preferences/icons.js:60 preferences/pages.js:54
+msgid "Tint strength"
+msgstr ""
+
+#: preferences/advanced-model.js:22
+msgid "Brightness"
+msgstr ""
+
+#: preferences/advanced-model.js:23
+msgid "Contrast"
+msgstr ""
+
+#: preferences/advanced-model.js:24
+msgid "Saturation"
+msgstr ""
+
+#: preferences/advanced-model.js:28
+msgid "Edge spacing"
+msgstr ""
+
+#: preferences/advanced-model.js:28 preferences/advanced-model.js:29
+#: preferences/advanced-model.js:31 preferences/advanced-model.js:33
+#: preferences/advanced-model.js:34 preferences/advanced-model.js:37
+msgid "Glass expansion"
+msgstr ""
+
+#: preferences/advanced-model.js:29 preferences/advanced-model.js:31
+#: preferences/advanced-model.js:34
+msgid "Horizontal offset"
+msgstr ""
+
+#: preferences/advanced-model.js:30 preferences/advanced-model.js:32
+msgid "Menu scale"
+msgstr ""
+
+#: preferences/advanced-model.js:30 preferences/advanced-model.js:32
+#: preferences/advanced-model.js:33 preferences/advanced-model.js:35
+#: preferences/advanced-model.js:37
+msgid "Vertical offset"
+msgstr ""
+
+#: preferences/advanced-model.js:35
+msgid "Button base color"
+msgstr ""
+
+#: preferences/advanced-model.js:36
+msgid "Button corners"
+msgstr ""
+
+#: preferences/advanced-model.js:39 preferences/windows.js:156
+msgid "Content opacity"
+msgstr ""
+
+#: preferences/advanced-model.js:40
+msgid "Margin bottom"
+msgstr ""
+
+#: preferences/advanced-model.js:40
+msgid "Margin top"
+msgstr ""
+
+#: preferences/advanced-model.js:41
+msgid "Margin left"
+msgstr ""
+
+#: preferences/advanced-model.js:41
+msgid "Margin right"
+msgstr ""
+
+#: preferences/advanced-model.js:42
+msgid "Padding bottom"
+msgstr ""
+
+#: preferences/advanced-model.js:42
+msgid "Padding top"
+msgstr ""
+
+#: preferences/advanced-model.js:43
+msgid "Padding left"
+msgstr ""
+
+#: preferences/advanced-model.js:43
+msgid "Padding right"
+msgstr ""
+
+#: preferences/advanced-model.js:49
+msgid "Spring stiffness"
+msgstr ""
+
+#: preferences/advanced-model.js:50
+msgid "Spring damping"
+msgstr ""
+
+#: preferences/advanced-model.js:51
+msgid "Spring mass"
+msgstr ""
+
+#: preferences/advanced-model.js:52
+msgid "Animation interval (ms)"
+msgstr ""
+
+#: preferences/advanced-model.js:56
+msgid "Thickness"
+msgstr ""
+
+#: preferences/advanced-model.js:57 preferences/pages.js:75
+msgid "Refraction"
+msgstr ""
+
+#: preferences/advanced-model.js:58
+msgid "Edge smoothing"
+msgstr ""
+
+#: preferences/advanced-model.js:59
+msgid "Surface curvature"
+msgstr ""
+
+#: preferences/advanced-model.js:60
+msgid "Index of refraction"
+msgstr ""
+
+#: preferences/advanced-model.js:61
+msgid "Color separation"
+msgstr ""
+
+#: preferences/advanced-model.js:62
+msgid "Corner smoothing"
+msgstr ""
+
+#: preferences/advanced-model.js:66
+msgid "Highlights"
+msgstr ""
+
+#: preferences/advanced-model.js:67
+msgid "Shininess"
+msgstr ""
+
+#: preferences/advanced-model.js:68
+msgid "Edge light width"
+msgstr ""
+
+#: preferences/advanced-model.js:69 preferences/pages.js:76
+msgid "Edge light"
+msgstr ""
+
+#: preferences/advanced-model.js:70
+msgid "Edge directionality"
+msgstr ""
+
+#: preferences/advanced-model.js:71
+msgid "Edge falloff"
+msgstr ""
+
+#: preferences/advanced-model.js:72
+msgid "Edge color strength"
+msgstr ""
+
+#: preferences/advanced-model.js:73
+msgid "Sheen"
+msgstr ""
+
+#: preferences/advanced-model.js:74
+msgid "Light angle"
+msgstr ""
+
+#: preferences/advanced-model.js:78
+msgid "Shadow radius"
+msgstr ""
+
+#: preferences/advanced-model.js:79
+msgid "Shadow strength"
+msgstr ""
+
+#: preferences/advanced-model.js:80
+msgid "Inner shading"
+msgstr ""
+
+#: preferences/advanced-model.js:81
+msgid "Inner shading radius"
+msgstr ""
+
+#: preferences/advanced.js:16 preferences/pages.js:57
+msgid "Animations"
+msgstr ""
+
+#: preferences/advanced.js:18
+msgid "Grow from the button"
+msgstr ""
+
+#: preferences/advanced.js:19
+msgid "The glass leaves the button as a drop and stretches into the menu"
+msgstr ""
+
+#: preferences/advanced.js:35
+msgid "Match quick settings height"
+msgstr ""
+
+#: preferences/advanced.js:56 preferences/advanced.js:110
+msgid "The bar itself; menus have their own entries"
+msgstr ""
+
+#: preferences/advanced.js:57
+msgid "Apply glass to"
+msgstr ""
+
+#: preferences/advanced.js:59 preferences/pages.js:53
+msgid "Tint"
+msgstr ""
+
+#: preferences/advanced.js:64 preferences/pages.js:60
+msgid "Adaptive color"
+msgstr ""
+
+#: preferences/advanced.js:64 preferences/pages.js:61
+msgid "Text and icons turn light or dark to stay readable on the glass"
+msgstr ""
+
+#: preferences/advanced.js:65
+msgid "Adaptive color interval (ms)"
+msgstr ""
+
+#: preferences/advanced.js:67
+msgid "Preferred text color"
+msgstr ""
+
+#: preferences/advanced.js:71
+msgid "Decides only when both colors are equally readable"
+msgstr ""
+
+#: preferences/advanced.js:82
+msgid "Method"
+msgstr ""
+
+#: preferences/advanced.js:83
+msgid "Gaussian"
+msgstr ""
+
+#: preferences/advanced.js:84
+msgid "Dual Kawase"
+msgstr ""
+
+#: preferences/advanced.js:86
+msgid "Resolution"
+msgstr ""
+
+#: preferences/advanced.js:87
+msgid "Half"
+msgstr ""
+
+#: preferences/advanced.js:88
+msgid "Quarter"
+msgstr ""
+
+#: preferences/advanced.js:91
+msgid "Lighting"
+msgstr ""
+
+#: preferences/advanced.js:91
+msgid "Optics"
+msgstr ""
+
+#: preferences/advanced.js:91 preferences/pages.js:77
+msgid "Shadows"
+msgstr ""
+
+#: preferences/advanced.js:95
+msgid "Color from backdrop"
+msgstr ""
+
+#: preferences/advanced.js:96
+msgid "Light takes the color of what is behind the glass instead of white"
+msgstr ""
+
+#: preferences/advanced.js:104 preferences/advanced.js:109
+msgid "Individual effects"
+msgstr ""
+
+#: preferences/advanced.js:105
+msgid "Surface"
+msgstr ""
+
+#: preferences/backup.js:42
+msgid "Backup"
+msgstr ""
+
+#: preferences/backup.js:42
+msgid "Keep your settings in a file, or move them to another computer."
+msgstr ""
+
+#: preferences/backup.js:54
+msgid "Export settings"
+msgstr ""
+
+#: preferences/backup.js:54
+msgid "Export…"
+msgstr ""
+
+#: preferences/backup.js:54
+msgid "Saves every setting to a file"
+msgstr ""
+
+#: preferences/backup.js:55
+msgid "Export Settings"
+msgstr ""
+
+#: preferences/backup.js:60 preferences/backup.js:68
+#, javascript-format
+msgid "Could not export: %s"
+msgstr ""
+
+#: preferences/backup.js:66
+msgid "Settings exported"
+msgstr ""
+
+#: preferences/backup.js:73
+msgid "Import settings"
+msgstr ""
+
+#: preferences/backup.js:73
+msgid "Import…"
+msgstr ""
+
+#: preferences/backup.js:73
+msgid "Loads a file saved with Export; settings it does not hold stay as they are"
+msgstr ""
+
+#: preferences/backup.js:74
+msgid "Import Settings"
+msgstr ""
+
+#: preferences/backup.js:80
+#, javascript-format
+msgid "Could not import: %s"
+msgstr ""
+
+#: preferences/backup.js:85
+msgid "Nothing to import in that file"
+msgstr ""
+
+#: preferences/backup.js:90
+#, javascript-format
+msgid "Imported %d setting, skipped %d"
+msgid_plural "Imported %d settings, skipped %d"
+msgstr[0] ""
+msgstr[1] ""
+
+#: preferences/backup.js:92
+#, javascript-format
+msgid "Imported %d setting"
+msgid_plural "Imported %d settings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: preferences/blur-my-shell.js:35
+msgid "Blur my Shell is blurring popups"
+msgstr ""
+
+#: preferences/blur-my-shell.js:36
+msgid "Its blur shows through the glass on menus, notifications and OSDs. Turn off Popups in Blur my Shell."
+msgstr ""
+
+#: preferences/blur-my-shell.js:41
+msgid "Turn Off"
+msgstr ""
+
+#: preferences/controls.js:60
+msgid "Custom"
+msgstr ""
+
+#: preferences/controls.js:129 preferences/controls.js:164
+msgid "Custom · changing this applies everywhere"
+msgstr ""
+
+#: preferences/desktop.js:17
+msgid "Top left"
+msgstr ""
+
+#: preferences/desktop.js:18
+msgid "Top right"
+msgstr ""
+
+#: preferences/desktop.js:19
+msgid "Bottom left"
+msgstr ""
+
+#: preferences/desktop.js:20
+msgid "Bottom right"
+msgstr ""
+
+#: preferences/desktop.js:25
+msgid "For the place below, or the location set in GNOME Weather"
+msgstr ""
+
+#: preferences/desktop.js:26
+msgid "The rest of today and tomorrow from your calendars"
+msgstr ""
+
+#: preferences/desktop.js:26
+msgid "Up next"
+msgstr ""
+
+#: preferences/desktop.js:27
+msgid "Now playing"
+msgstr ""
+
+#: preferences/desktop.js:27
+msgid "Shown while a music or video player is running"
+msgstr ""
+
+#: preferences/desktop.js:46
+msgid "Where each was put"
+msgstr ""
+
+#: preferences/desktop.js:46
+msgid "Where it was moved"
+msgstr ""
+
+#: preferences/desktop.js:92
+msgid "Installed font"
+msgstr ""
+
+#: preferences/desktop.js:92
+msgid "Interface font"
+msgstr ""
+
+#: preferences/desktop.js:94
+msgid "Clock Font"
+msgstr ""
+
+#: preferences/desktop.js:96
+msgid "Weight"
+msgstr ""
+
+#: preferences/desktop.js:199
+msgid "Weather place"
+msgstr ""
+
+#: preferences/desktop.js:201
+msgid "Forget the place"
+msgstr ""
+
+#: preferences/desktop.js:201
+msgid "Use the location set in GNOME Weather"
+msgstr ""
+
+#: preferences/desktop.js:204
+msgid "Search for a city or town"
+msgstr ""
+
+#: preferences/desktop.js:209
+msgid "None"
+msgstr ""
+
+#: preferences/desktop.js:209
+msgid "The location set in GNOME Weather"
+msgstr ""
+
+#: preferences/desktop.js:233
+msgid "The search failed"
+msgstr ""
+
+#: preferences/desktop.js:237
+#, javascript-format
+msgid "Nothing called “%s” was found"
+msgstr ""
+
+#: preferences/desktop.js:259
+msgid "Glass clock"
+msgstr ""
+
+#: preferences/desktop.js:260
+msgid "A large clock whose digits are glass. Right-click it to move or resize it."
+msgstr ""
+
+#: preferences/desktop.js:261
+msgid "Show the clock"
+msgstr ""
+
+#: preferences/desktop.js:264 preferences/desktop.js:310
+msgid "Place"
+msgstr ""
+
+#: preferences/desktop.js:266 preferences/desktop.js:339
+msgid "Width"
+msgstr ""
+
+#: preferences/desktop.js:267
+msgid "Height"
+msgstr ""
+
+#: preferences/desktop.js:268
+msgid "Taller digits"
+msgstr ""
+
+#: preferences/desktop.js:269
+msgid "Evenly"
+msgstr ""
+
+#: preferences/desktop.js:270
+msgid "Along upright strokes"
+msgstr ""
+
+#: preferences/desktop.js:271
+msgid "How the digits grow when the height is above 1"
+msgstr ""
+
+#: preferences/desktop.js:272
+msgid "Time format"
+msgstr ""
+
+#: preferences/desktop.js:273
+msgid "As in Settings"
+msgstr ""
+
+#: preferences/desktop.js:274
+msgid "24-hour"
+msgstr ""
+
+#: preferences/desktop.js:275
+msgid "12-hour"
+msgstr ""
+
+#: preferences/desktop.js:277
+msgid "Show the date"
+msgstr ""
+
+#: preferences/desktop.js:286
+msgid "Widgets"
+msgstr ""
+
+#: preferences/desktop.js:287
+msgid "Cards of glass on the desktop, below the windows. Right-click one to move it."
+msgstr ""
+
+#: preferences/desktop.js:288
+msgid "Show widgets"
+msgstr ""
+
+#: preferences/desktop.js:308
+msgid "Sound bars"
+msgstr ""
+
+#: preferences/desktop.js:309
+msgid "On Now playing. GNOME shows the microphone indicator while they listen"
+msgstr ""
+
+#: preferences/desktop.js:311
+msgid "Temperature"
+msgstr ""
+
+#: preferences/desktop.js:324
+msgid "A search field on glass, with the same results as the overview's search."
+msgstr ""
+
+#: preferences/desktop.js:325
+msgid "Search launcher"
+msgstr ""
+
+#: preferences/desktop.js:326
+msgid "Shortcut"
+msgstr ""
+
+#: preferences/desktop.js:334
+msgid "Change to pinned items"
+msgstr ""
+
+#: preferences/desktop.js:335
+msgid "Morph"
+msgstr ""
+
+#: preferences/desktop.js:336
+msgid "Ease"
+msgstr ""
+
+#: preferences/desktop.js:337
+msgid "Ctrl+P shows the pinned items. Morph flows the glass into its new shape with the content seen deep in it; Ease moves it smoothly and fades the content"
+msgstr ""
+
+#: preferences/desktop.js:339
+msgid "Of the search field and its results"
+msgstr ""
+
+#: preferences/desktop.js:340
+msgid "Pinned items height"
+msgstr ""
+
+#: preferences/desktop.js:341
+msgid "Pinned icon size"
+msgstr ""
+
+#: preferences/desktop.js:342
+msgid "Fewer, larger tiles in a narrow launcher; the tiles are spread evenly over the row"
+msgstr ""
+
+#: preferences/icon-tuning.js:10 preferences/icons.js:50
+msgctxt "icon look"
+msgid "Clear"
+msgstr ""
+
+#: preferences/icon-tuning.js:10 preferences/icons.js:49
+msgid "Mono"
+msgstr ""
+
+#: preferences/icon-tuning.js:10
+msgid "Tinted, dark"
+msgstr ""
+
+#: preferences/icon-tuning.js:10
+msgid "Tinted, light"
+msgstr ""
+
+#: preferences/icon-tuning.js:22
+msgid "Glass Tuning"
+msgstr ""
+
+#: preferences/icon-tuning.js:25
+msgid "Every look back to its defaults"
+msgstr ""
+
+#: preferences/icon-tuning.js:25
+msgid "Reset All"
+msgstr ""
+
+#: preferences/icon-tuning.js:30
+msgid "Changes show on the icons as you make them."
+msgstr ""
+
+#: preferences/icon-tuning.js:58
+#, javascript-format
+msgid "Default %s"
+msgstr ""
+
+#: preferences/icons.js:23
+msgid "Show Apps"
+msgstr ""
+
+#: preferences/icons.js:42
+msgid "Application icons"
+msgstr ""
+
+#: preferences/icons.js:43
+msgid "Redraws icons as glass plates under a one-color symbol. An icon that carries a picture is left as it is."
+msgstr ""
+
+#: preferences/icons.js:44
+msgid "Dash to Dock"
+msgstr ""
+
+#: preferences/icons.js:46
+msgid "App grid"
+msgstr ""
+
+#: preferences/icons.js:46
+msgid "In the overview, folders included"
+msgstr ""
+
+#: preferences/icons.js:47
+msgid "Look"
+msgstr ""
+
+#: preferences/icons.js:48
+msgid "Tinted"
+msgstr ""
+
+#: preferences/icons.js:53
+msgid "Variant"
+msgstr ""
+
+#: preferences/icons.js:56
+msgid "Dark glass under a colored symbol, or colored glass under a white one"
+msgstr ""
+
+#: preferences/icons.js:57
+msgid "Accent color"
+msgstr ""
+
+#: preferences/icons.js:58
+msgid "The system accent color, from GNOME 47 on"
+msgstr ""
+
+#: preferences/icons.js:59
+msgid "Color"
+msgstr ""
+
+#: preferences/icons.js:61
+msgid "From dark glass to the full color"
+msgstr ""
+
+#: preferences/icons.js:64
+msgid "As a share of the size each place gives them"
+msgstr ""
+
+#: preferences/icons.js:65
+msgid "Symbol opacity"
+msgstr ""
+
+#: preferences/icons.js:67 preferences/windows.js:155
+msgid "Include all applications"
+msgstr ""
+
+#: preferences/icons.js:78
+msgid "Icons to redraw"
+msgstr ""
+
+#: preferences/icons.js:79
+msgid "Icons to leave as they are"
+msgstr ""
+
+#: preferences/icons.js:85
+msgid "Hard to see?"
+msgstr ""
+
+#: preferences/icons.js:86
+msgid "Clear icons show what is behind them. On a light wallpaper, a black dock tint at 0.16 strength keeps them readable."
+msgstr ""
+
+#: preferences/icons.js:87 preferences/icons.js:95
+msgid "Apply"
+msgstr ""
+
+#: preferences/icons.js:95
+msgid "Applied"
+msgstr ""
+
+#: preferences/icons.js:101
+msgid "Glass tuning"
+msgstr ""
+
+#: preferences/icons.js:101
+msgid "The finer numbers of the current look"
+msgstr ""
+
+#: preferences/icons.js:118 preferences/icons.js:150 preferences/windows.js:165
+msgid "Choose an application"
+msgstr ""
+
+#: preferences/icons.js:133
+msgid "Not installed"
+msgstr ""
+
+#: preferences/icons.js:142 preferences/windows.js:164
+msgid "No applications added"
+msgstr ""
+
+#: preferences/icons.js:167 preferences/windows.js:109
+msgid "Already in the list"
+msgstr ""
+
+#: preferences/icons.js:172 preferences/windows.js:120
+msgid "Add"
+msgstr ""
+
+#: preferences/model.js:41
+msgid "Smooth"
+msgstr ""
+
+#: preferences/model.js:45
+msgid "Sharp"
+msgstr ""
+
+#: preferences/model.js:46
+msgid "Balanced"
+msgstr ""
+
+#: preferences/model.js:47
+msgid "Fast"
+msgstr ""
+
+#: preferences/model.js:52
+msgid "One pill"
+msgstr ""
+
+#: preferences/model.js:53
+msgid "Three pills"
+msgstr ""
+
+#: preferences/model.js:57
+msgid "Whole menu"
+msgstr ""
+
+#: preferences/model.js:58
+msgid "Individual buttons"
+msgstr ""
+
+#: preferences/model.js:61
+msgid "Whole menu: one pane of glass behind the entire menu. Individual buttons: only the toggle buttons become glass, on the theme's own menu background"
+msgstr ""
+
+#: preferences/model.js:66
+msgid "On"
+msgstr ""
+
+#: preferences/pages.js:40
+msgid "Effects"
+msgstr ""
+
+#: preferences/pages.js:41
+msgid "Desktop"
+msgstr ""
+
+#: preferences/pages.js:42 preferences/pages.js:73
+msgid "Rendering"
+msgstr ""
+
+#: preferences/pages.js:44
+msgid "Settings"
+msgstr ""
+
+#: preferences/pages.js:45
+msgid "Settings view"
+msgstr ""
+
+#: preferences/pages.js:46
+msgid "Simple"
+msgstr ""
+
+#: preferences/pages.js:47
+msgid "Advanced"
+msgstr ""
+
+#: preferences/pages.js:50
+msgid "One look for all effects. Existing differences stay until you change a control."
+msgstr ""
+
+#: preferences/pages.js:56
+msgid "Behavior"
+msgstr ""
+
+#: preferences/pages.js:58
+msgid "Menus grow from their button"
+msgstr ""
+
+#: preferences/pages.js:59
+msgid "Calendar and other top bar menus, while animations are on"
+msgstr ""
+
+#: preferences/pages.js:62
+msgid "Match menu heights"
+msgstr ""
+
+#: preferences/pages.js:66
+msgid "Show glass on"
+msgstr ""
+
+#: preferences/pages.js:67
+msgid "The bar itself; menus are below"
+msgstr ""
+
+#: preferences/pages.js:69
+msgid "Calendar, quick settings, other top bar menus and desktop"
+msgstr ""
+
+#: preferences/pages.js:69
+msgid "Menus"
+msgstr ""
+
+#: preferences/pages.js:70
+msgid "Apply quick settings glass to"
+msgstr ""
+
+#: preferences/pages.js:71
+msgid "Notifications and volume / brightness indicators"
+msgstr ""
+
+#: preferences/pages.js:71
+msgid "Popups"
+msgstr ""
+
+#: preferences/pages.js:74
+msgid "Quality"
+msgstr ""
+
+#: preferences/pages.js:80
+msgid "Strong"
+msgstr ""
+
+#: preferences/pages.js:82
+msgid "Edge shading"
+msgstr ""
+
+#: preferences/pages.js:92
+msgid "Troubleshooting"
+msgstr ""
+
+#: preferences/pages.js:93
+msgid "Logging"
+msgstr ""
+
+#: preferences/pages.js:94
+msgid "Adds rendering overhead; leave off for normal use."
+msgstr ""
+
+#: preferences/pages.js:94
+msgid "Render diagnostics"
+msgstr ""
+
+#: preferences/pages.js:95
+msgid "A global shortcut that records the glass state for bug reports (Ctrl+Alt+L unless rebound)."
+msgstr ""
+
+#: preferences/pages.js:95
+msgid "Dump shortcut"
+msgstr ""
+
+#: preferences/panel-menus.js:6
+msgid "Keyboard layout"
+msgstr ""
+
+#: preferences/panel-menus.js:7
+msgid "Vitals"
+msgstr ""
+
+#: preferences/panel-menus.js:11
+msgid "Detected top bar menus"
+msgstr ""
+
+#: preferences/panel-menus.js:12
+msgid "Menus of the other top bar indicators. The calendar and quick settings have their own settings."
+msgstr ""
+
+#: preferences/panel-menus.js:13
+msgid "No additional menus detected"
+msgstr ""
+
+#: preferences/windows.js:59
+msgid "Could not connect to GNOME Shell."
+msgstr ""
+
+#: preferences/windows.js:70
+msgid "The window list is only available while the extension is enabled."
+msgstr ""
+
+#: preferences/windows.js:82
+#, javascript-format
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] ""
+msgstr[1] ""
+
+#: preferences/windows.js:84
+msgid "not a normal window — the effect cannot apply"
+msgstr ""
+
+#: preferences/windows.js:154
+msgid "Window glass"
+msgstr ""
+
+#: preferences/windows.js:160
+msgid "Included applications"
+msgstr ""
+
+#: preferences/windows.js:161
+msgid "Excluded applications"
+msgstr ""
+
+#: preferences/windows.js:230
+msgid "Add by application ID"
+msgstr ""
+
+#: preferences/windows.js:234
+msgid "Application ID"
+msgstr ""
+
+#: preferences/windows.js:307
+msgid "No open windows"
+msgstr ""
+
+#: preferences/windows.js:308
+msgid "Open an application window and it will appear here."
+msgstr ""
+
+#: preferences/windows.js:333
+msgid "Window list unavailable"
+msgstr ""

@@ -6,23 +6,25 @@ import Pango from 'gi://Pango';
 import Soup from 'gi://Soup?version=3.0';
 
 import {BUNDLED_FAMILIES} from '../dist/desktop/bundledFonts.js';
+import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {N_} from './i18n.js';
 
 const GEOCODING = 'https://geocoding-api.open-meteo.com/v1/search';
 const USER_AGENT = 'Liquid Glass GNOME Shell extension (https://github.com/ryohsuke1231/liquid-glass)';
 const MAX_PLACES = 8;
 
 const PLACES = [
-  ['top-left', 'Top left'],
-  ['top-right', 'Top right'],
-  ['bottom-left', 'Bottom left'],
-  ['bottom-right', 'Bottom right'],
-  ['center', 'Center'],
+  ['top-left', N_('Top left')],
+  ['top-right', N_('Top right')],
+  ['bottom-left', N_('Bottom left')],
+  ['bottom-right', N_('Bottom right')],
+  ['center', N_('Center')],
 ];
 
 const WIDGETS = [
-  ['weather', 'Weather', 'For the place below, or the location set in GNOME Weather'],
-  ['events', 'Up next', 'The rest of today and tomorrow from your calendars'],
-  ['media', 'Now playing', 'Shown while a music or video player is running'],
+  ['weather', N_('Weather'), N_('For the place below, or the location set in GNOME Weather')],
+  ['events', N_('Up next'), N_('The rest of today and tomorrow from your calendars')],
+  ['media', N_('Now playing'), N_('Shown while a music or video player is running')],
 ];
 
 function jsonSetting(settings, key) {
@@ -41,7 +43,7 @@ const movedPositions = settings => jsonSetting(settings, 'desktop-item-positions
 function placeRow(group, controls, title, key, id) {
   const settings = controls.settings;
   const row = new Adw.ComboRow({title,
-    model: Gtk.StringList.new([...PLACES.map(([, name]) => name), id ? 'Where it was moved' : 'Where each was put'])});
+    model: Gtk.StringList.new([...PLACES.map(([, name]) => _(name)), id ? _('Where it was moved') : _('Where each was put')])});
   row.list_factory = controls.readoutListFactory(row, PLACES.length);
   group.add(row);
   let syncing = false;
@@ -86,12 +88,12 @@ function weightIndex(description, family) {
 function fontRows(group, controls) {
   const settings = controls.settings;
   const families = Object.keys(BUNDLED_FAMILIES);
-  const row = new Adw.ComboRow({title: 'Font',
-    model: Gtk.StringList.new([...families, 'Interface font', 'Installed font'])});
+  const row = new Adw.ComboRow({title: _('Font'),
+    model: Gtk.StringList.new([...families, _('Interface font'), _('Installed font')])});
   const button = new Gtk.FontDialogButton({valign: Gtk.Align.CENTER, level: Gtk.FontLevel.FACE,
-    dialog: new Gtk.FontDialog({title: 'Clock Font'})});
+    dialog: new Gtk.FontDialog({title: _('Clock Font')})});
   row.add_suffix(button);
-  const weight = new Adw.ComboRow({title: 'Weight', model: Gtk.StringList.new(WEIGHTS)});
+  const weight = new Adw.ComboRow({title: _('Weight'), model: Gtk.StringList.new(WEIGHTS)});
   group.add(row);
   group.add(weight);
   const interfaceIndex = families.length;
@@ -194,17 +196,17 @@ function searchPlacesIn(session, text, lang, cancellable) {
 function weatherPlaceRows(group, controls) {
   const settings = controls.settings;
   const hasWeather = Gio.AppInfo.get_all().some(app => app.get_id() === 'org.gnome.Weather.desktop');
-  const current = new Adw.ActionRow({title: 'Weather place'});
+  const current = new Adw.ActionRow({title: _('Weather place')});
   const reset = new Gtk.Button({icon_name: 'edit-undo-symbolic', valign: Gtk.Align.CENTER, css_classes: ['flat'],
-    tooltip_text: hasWeather ? 'Use the location set in GNOME Weather' : 'Forget the place'});
+    tooltip_text: hasWeather ? _('Use the location set in GNOME Weather') : _('Forget the place')});
   current.add_suffix(reset);
   group.add(current);
-  const search = new Adw.EntryRow({title: 'Search for a city or town', show_apply_button: true});
+  const search = new Adw.EntryRow({title: _('Search for a city or town'), show_apply_button: true});
   group.add(search);
 
   controls.watch(['weather-place'], () => {
     const [name] = settings.get_value('weather-place').deep_unpack();
-    current.subtitle = name || (hasWeather ? 'The location set in GNOME Weather' : 'None');
+    current.subtitle = name || (hasWeather ? _('The location set in GNOME Weather') : _('None'));
     reset.sensitive = name !== '';
   });
   reset.connect('clicked', () => controls.write({'weather-place': ['', 0, 0]}));
@@ -228,11 +230,11 @@ function weatherPlaceRows(group, controls) {
       places = await searchPlaces(session, text, cancellable);
     } catch (error) {
       if (error instanceof GLib.Error && error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) return;
-      showFound([new Adw.ActionRow({title: 'The search failed', subtitle: String(error.message ?? error)})]);
+      showFound([new Adw.ActionRow({title: _('The search failed'), subtitle: String(error.message ?? error)})]);
       return;
     }
     if (places.length === 0) {
-      showFound([new Adw.ActionRow({title: `Nothing called “${text}” was found`})]);
+      showFound([new Adw.ActionRow({title: _('Nothing called “%s” was found').format(text)})]);
       return;
     }
     showFound(places.map(place => {
@@ -254,39 +256,39 @@ function weatherPlaceRows(group, controls) {
 }
 
 function addClock(page, controls) {
-  const group = controls.group(page, 'Glass clock',
-    'A large clock whose digits are glass. Right-click it to move or resize it.');
-  const show = controls.toggle(group, 'Show the clock', 'enable-glass-clock');
+  const group = controls.group(page, _('Glass clock'),
+    _('A large clock whose digits are glass. Right-click it to move or resize it.'));
+  const show = controls.toggle(group, _('Show the clock'), 'enable-glass-clock');
   // Shown only while the clock is, so the page stays short when it is off.
   const details = controls.group(page, '');
-  placeRow(details, controls, 'Place', 'glass-clock-position', 'clock');
-  controls.number(details, 'Size', ['glass-clock-size'], 48, 480, 1, '', {slider: true});
-  controls.number(details, 'Width', ['glass-clock-stretch'], 0.3, 4, 0.01, '', {slider: true});
-  controls.number(details, 'Height', ['glass-clock-height'], 1, 3, 0.01, '', {slider: true});
-  controls.choice(details, 'Taller digits', [
-    {title: 'Evenly', patch: {'glass-clock-tall-style': 'even'}},
-    {title: 'Along upright strokes', patch: {'glass-clock-tall-style': 'upright'}},
-  ], 'How the digits grow when the height is above 1', false);
-  controls.choice(details, 'Time format', [
-    {title: 'As in Settings', patch: {'glass-clock-format': 'system'}},
-    {title: '24-hour', patch: {'glass-clock-format': '24h'}},
-    {title: '12-hour', patch: {'glass-clock-format': '12h'}},
+  placeRow(details, controls, _('Place'), 'glass-clock-position', 'clock');
+  controls.number(details, _('Size'), ['glass-clock-size'], 48, 480, 1, '', {slider: true});
+  controls.number(details, _('Width'), ['glass-clock-stretch'], 0.3, 4, 0.01, '', {slider: true});
+  controls.number(details, _('Height'), ['glass-clock-height'], 1, 3, 0.01, '', {slider: true});
+  controls.choice(details, _('Taller digits'), [
+    {title: N_('Evenly'), patch: {'glass-clock-tall-style': 'even'}},
+    {title: N_('Along upright strokes'), patch: {'glass-clock-tall-style': 'upright'}},
+  ], _('How the digits grow when the height is above 1'), false);
+  controls.choice(details, _('Time format'), [
+    {title: N_('As in Settings'), patch: {'glass-clock-format': 'system'}},
+    {title: N_('24-hour'), patch: {'glass-clock-format': '24h'}},
+    {title: N_('12-hour'), patch: {'glass-clock-format': '12h'}},
   ], '', false);
-  controls.toggle(details, 'Show the date', 'glass-clock-show-date');
-  controls.number(details, 'Blur', ['glass-clock-blur-radius'], 0, 30, 1, '', {slider: true});
-  controls.number(details, 'Tint strength', ['glass-clock-tint-strength'], 0, 1, 0.01, '', {slider: true});
+  controls.toggle(details, _('Show the date'), 'glass-clock-show-date');
+  controls.number(details, _('Blur'), ['glass-clock-blur-radius'], 0, 30, 1, '', {slider: true});
+  controls.number(details, _('Tint strength'), ['glass-clock-tint-strength'], 0, 1, 0.01, '', {slider: true});
   fontRows(details, controls);
   controls.watch(['enable-glass-clock'], () => { details.visible = show.active; });
 }
 
 function addWidgets(page, controls) {
   const settings = controls.settings;
-  const group = controls.group(page, 'Widgets',
-    'Cards of glass on the desktop, below the windows. Right-click one to move it.');
-  const show = controls.toggle(group, 'Show widgets', 'enable-desktop-widgets');
+  const group = controls.group(page, _('Widgets'),
+    _('Cards of glass on the desktop, below the windows. Right-click one to move it.'));
+  const show = controls.toggle(group, _('Show widgets'), 'enable-desktop-widgets');
   const rows = [];
   for (const [id, title, subtitle] of WIDGETS) {
-    const row = new Adw.SwitchRow({title, subtitle});
+    const row = new Adw.SwitchRow({title: _(title), subtitle: _(subtitle)});
     group.add(row);
     let syncing = false;
     controls.watch(['desktop-widgets'], () => {
@@ -303,13 +305,13 @@ function addWidgets(page, controls) {
     });
     rows.push(row);
   }
-  rows.push(controls.toggle(group, 'Sound bars', 'media-visualizer',
-    'On Now playing. GNOME shows the microphone indicator while they listen'));
-  rows.push(placeRow(group, controls, 'Place', 'desktop-widgets-position', null));
-  rows.push(controls.choice(group, 'Temperature', [
-    {title: 'Automatic', patch: {'weather-temperature-unit': 'auto'}},
-    {title: 'Celsius', patch: {'weather-temperature-unit': 'celsius'}},
-    {title: 'Fahrenheit', patch: {'weather-temperature-unit': 'fahrenheit'}},
+  rows.push(controls.toggle(group, _('Sound bars'), 'media-visualizer',
+    _('On Now playing. GNOME shows the microphone indicator while they listen')));
+  rows.push(placeRow(group, controls, _('Place'), 'desktop-widgets-position', null));
+  rows.push(controls.choice(group, _('Temperature'), [
+    {title: N_('Automatic'), patch: {'weather-temperature-unit': 'auto'}},
+    {title: N_('Celsius'), patch: {'weather-temperature-unit': 'celsius'}},
+    {title: N_('Fahrenheit'), patch: {'weather-temperature-unit': 'fahrenheit'}},
   ], '', false));
   rows.push(...weatherPlaceRows(group, controls));
   controls.watch(['enable-desktop-widgets'], () => {
@@ -318,10 +320,10 @@ function addWidgets(page, controls) {
 }
 
 function addLauncher(page, controls) {
-  const group = controls.group(page, 'Launcher',
-    'A search field on glass, with the same results as the overview\'s search.');
-  const show = controls.toggle(group, 'Search launcher', 'enable-launcher');
-  const shortcut = entryRow(group, controls, 'Shortcut', 'launcher-shortcut', {
+  const group = controls.group(page, _('Launcher'),
+    _('A search field on glass, with the same results as the overview\'s search.'));
+  const show = controls.toggle(group, _('Search launcher'), 'enable-launcher');
+  const shortcut = entryRow(group, controls, _('Shortcut'), 'launcher-shortcut', {
     read: value => value[0] ?? '',
     write: text => [text],
     valid: text => {
@@ -329,15 +331,15 @@ function addLauncher(page, controls) {
       return ok && key !== 0;
     },
   });
-  const transition = controls.choice(group, 'Change to pinned items', [
-    {title: 'Morph', patch: {'launcher-pinned-transition': 'morph'}},
-    {title: 'Ease', patch: {'launcher-pinned-transition': 'tween'}},
-  ], 'Ctrl+P shows the pinned items. Morph flows the glass into its new shape with the content seen deep in it; ' +
-    'Ease moves it smoothly and fades the content', false);
-  const width = controls.number(group, 'Width', ['launcher-width'], 320, 1400, 10, 'Of the search field and its results', {slider: true});
-  const height = controls.number(group, 'Pinned items height', ['launcher-pinned-height'], 240, 1200, 10, '', {slider: true});
-  const iconSize = controls.number(group, 'Pinned icon size', ['launcher-pinned-icon-size'], 32, 96, 4,
-    'Fewer, larger tiles in a narrow launcher; the tiles are spread evenly over the row', {slider: true});
+  const transition = controls.choice(group, _('Change to pinned items'), [
+    {title: N_('Morph'), patch: {'launcher-pinned-transition': 'morph'}},
+    {title: N_('Ease'), patch: {'launcher-pinned-transition': 'tween'}},
+  ], _('Ctrl+P shows the pinned items. Morph flows the glass into its new shape with the content seen deep in it; ' +
+    'Ease moves it smoothly and fades the content'), false);
+  const width = controls.number(group, _('Width'), ['launcher-width'], 320, 1400, 10, _('Of the search field and its results'), {slider: true});
+  const height = controls.number(group, _('Pinned items height'), ['launcher-pinned-height'], 240, 1200, 10, '', {slider: true});
+  const iconSize = controls.number(group, _('Pinned icon size'), ['launcher-pinned-icon-size'], 32, 96, 4,
+    _('Fewer, larger tiles in a narrow launcher; the tiles are spread evenly over the row'), {slider: true});
   controls.watch(['enable-launcher'], () => {
     for (const row of [shortcut, transition, width, height, iconSize]) row.sensitive = show.active;
   });

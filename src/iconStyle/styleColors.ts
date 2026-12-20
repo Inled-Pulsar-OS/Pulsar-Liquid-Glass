@@ -2,6 +2,9 @@
 // tinted, white and clear icons. Pure, so that the contact sheet and the
 // preferences can use it too.
 
+// Marks a string for translation where it is kept in a table; the code that shows it passes it to _().
+const N_ = (s: string): string => s;
+
 export type IconStyleMode = 'tinted' | 'mono' | 'clear';
 // Tinted icons on dark glass under a symbol in the color, or on glass in the color under a white symbol.
 export type IconStyleVariant = 'dark' | 'light';
@@ -59,41 +62,41 @@ const CLEAR_WITHOUT_BACKDROP = { rim: 0.8, rimWidth: 12, rimBase: 0, sheen: 0.5,
 
 export const ICON_TUNING: IconTuning[] = [
   ...Object.entries(GLASS).flatMap(([look, [width, base, sheen, spread]]) => [
-    { key: `${look}RimWidth`, title: 'Rim width', looks: [look], min: 1, max: 16, value: width },
-    { key: `${look}RimBase`, title: 'Rim light away from the light', looks: [look], min: 0, max: 1, value: base },
-    { key: `${look}Sheen`, title: 'Sheen (top lighter than bottom)', looks: [look], min: 0, max: 0.5, value: sheen },
-    { key: `${look}ToneSpread`, title: 'Plates in different colors: how far apart', looks: [look], min: 0, max: 2,
+    { key: `${look}RimWidth`, title: N_('Rim width'), looks: [look], min: 1, max: 16, value: width },
+    { key: `${look}RimBase`, title: N_('Rim light away from the light'), looks: [look], min: 0, max: 1, value: base },
+    { key: `${look}Sheen`, title: N_('Sheen (top lighter than bottom)'), looks: [look], min: 0, max: 0.5, value: sheen },
+    { key: `${look}ToneSpread`, title: N_('Plates in different colors: how far apart'), looks: [look], min: 0, max: 2,
       value: spread },
   ]),
-  { key: 'darkGlass', title: 'Glass lightness', looks: ['dark'], min: 0, max: 0.6, value: 0.12 },
-  { key: 'darkGlassAlpha', title: 'Glass opacity', looks: ['dark'], min: 0, max: 1, value: 1 },
-  { key: 'darkTintReach', title: 'Color in the glass at full tint strength', looks: ['dark'], min: 0, max: 1, value: 0.38 },
-  { key: 'darkInnerWhite', title: 'Plates: white mixed into the color', looks: ['dark'], min: 0, max: 1, value: 0.11 },
-  { key: 'darkInnerAlpha', title: 'Plates: opacity', looks: ['dark'], min: 0, max: 1, value: 1 },
-  { key: 'darkSymbolWhite', title: 'Symbol: white mixed into the color', looks: ['dark'], min: 0, max: 1, value: 0.15 },
-  { key: 'darkLightTint', title: 'Colors lighter than this get a dark symbol on plates', looks: ['dark'], min: 0, max: 1,
+  { key: 'darkGlass', title: N_('Glass lightness'), looks: ['dark'], min: 0, max: 0.6, value: 0.12 },
+  { key: 'darkGlassAlpha', title: N_('Glass opacity'), looks: ['dark'], min: 0, max: 1, value: 1 },
+  { key: 'darkTintReach', title: N_('Color in the glass at full tint strength'), looks: ['dark'], min: 0, max: 1, value: 0.38 },
+  { key: 'darkInnerWhite', title: N_('Plates: white mixed into the color'), looks: ['dark'], min: 0, max: 1, value: 0.11 },
+  { key: 'darkInnerAlpha', title: N_('Plates: opacity'), looks: ['dark'], min: 0, max: 1, value: 1 },
+  { key: 'darkSymbolWhite', title: N_('Symbol: white mixed into the color'), looks: ['dark'], min: 0, max: 1, value: 0.15 },
+  { key: 'darkLightTint', title: N_('Colors lighter than this get a dark symbol on plates'), looks: ['dark'], min: 0, max: 1,
     value: 0.15 },
-  { key: 'darkSymbolOnLight', title: 'Dark symbol on plates: color mixed into the glass', looks: ['dark'], min: 0, max: 1,
+  { key: 'darkSymbolOnLight', title: N_('Dark symbol on plates: color mixed into the glass'), looks: ['dark'], min: 0, max: 1,
     value: 0 },
-  { key: 'darkSymbolOnDark', title: 'Light symbol on plates: white mixed into the color', looks: ['dark'], min: 0, max: 1,
+  { key: 'darkSymbolOnDark', title: N_('Light symbol on plates: white mixed into the color'), looks: ['dark'], min: 0, max: 1,
     value: 0.75 },
-  { key: 'darkRim', title: 'Rim brightness', looks: ['dark'], min: 0, max: 1, value: 0.55 },
-  { key: 'lightGlassBlack', title: 'Glass: black mixed into the color', looks: ['light'], min: 0, max: 1, value: 0.21 },
-  { key: 'lightGlassAlpha', title: 'Glass opacity', looks: ['light'], min: 0, max: 1, value: 1 },
-  { key: 'lightInnerAlpha', title: 'Plates: white over the glass', looks: ['light'], min: 0, max: 1, value: 0.26 },
-  { key: 'lightSymbolTint', title: 'Symbol: color mixed into white', looks: ['light'], min: 0, max: 1, value: 0.21 },
-  { key: 'lightRim', title: 'Rim brightness', looks: ['light'], min: 0, max: 1, value: 0.6 },
-  { key: 'monoGlass', title: 'Glass lightness', looks: ['mono'], min: 0, max: 0.6, value: 0.12 },
-  { key: 'monoInner', title: 'Plates: lightness', looks: ['mono'], min: 0, max: 1, value: 0.64 },
-  { key: 'monoInnerAlpha', title: 'Plates: opacity', looks: ['mono'], min: 0, max: 1, value: 0.92 },
-  { key: 'monoSymbol', title: 'Symbol: lightness', looks: ['mono'], min: 0, max: 1, value: 1 },
-  { key: 'monoRim', title: 'Rim brightness', looks: ['mono'], min: 0, max: 1, value: 0.55 },
-  { key: 'clearGlassAlpha', title: 'Glass: white frost', looks: ['clear'], min: 0, max: 1, value: 0.02 },
-  { key: 'clearInnerAlpha', title: 'Plates: white frost', looks: ['clear'], min: 0, max: 1, value: 0.02 },
-  { key: 'clearRimScale', title: 'Rim: width against the glass\'s', looks: ['clear'], min: 1, max: 4, value: 1.6 },
-  { key: 'clearToneSpread', title: 'Plates in different colors: how far apart', looks: ['clear'], min: 0, max: 2,
+  { key: 'darkRim', title: N_('Rim brightness'), looks: ['dark'], min: 0, max: 1, value: 0.55 },
+  { key: 'lightGlassBlack', title: N_('Glass: black mixed into the color'), looks: ['light'], min: 0, max: 1, value: 0.21 },
+  { key: 'lightGlassAlpha', title: N_('Glass opacity'), looks: ['light'], min: 0, max: 1, value: 1 },
+  { key: 'lightInnerAlpha', title: N_('Plates: white over the glass'), looks: ['light'], min: 0, max: 1, value: 0.26 },
+  { key: 'lightSymbolTint', title: N_('Symbol: color mixed into white'), looks: ['light'], min: 0, max: 1, value: 0.21 },
+  { key: 'lightRim', title: N_('Rim brightness'), looks: ['light'], min: 0, max: 1, value: 0.6 },
+  { key: 'monoGlass', title: N_('Glass lightness'), looks: ['mono'], min: 0, max: 0.6, value: 0.12 },
+  { key: 'monoInner', title: N_('Plates: lightness'), looks: ['mono'], min: 0, max: 1, value: 0.64 },
+  { key: 'monoInnerAlpha', title: N_('Plates: opacity'), looks: ['mono'], min: 0, max: 1, value: 0.92 },
+  { key: 'monoSymbol', title: N_('Symbol: lightness'), looks: ['mono'], min: 0, max: 1, value: 1 },
+  { key: 'monoRim', title: N_('Rim brightness'), looks: ['mono'], min: 0, max: 1, value: 0.55 },
+  { key: 'clearGlassAlpha', title: N_('Glass: white frost'), looks: ['clear'], min: 0, max: 1, value: 0.02 },
+  { key: 'clearInnerAlpha', title: N_('Plates: white frost'), looks: ['clear'], min: 0, max: 1, value: 0.02 },
+  { key: 'clearRimScale', title: N_('Rim: width against the glass\'s'), looks: ['clear'], min: 1, max: 4, value: 1.6 },
+  { key: 'clearToneSpread', title: N_('Plates in different colors: how far apart'), looks: ['clear'], min: 0, max: 2,
     value: 1 },
-  { key: 'clearSymbolShadow', title: 'Symbol: shadow under it', looks: ['clear'], min: 0, max: 1, value: 0.4 },
+  { key: 'clearSymbolShadow', title: N_('Symbol: shadow under it'), looks: ['clear'], min: 0, max: 1, value: 0.4 },
 ];
 
 const WHITE = [1, 1, 1];
