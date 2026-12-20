@@ -1,5 +1,6 @@
 import St from 'gi://St';
 import GLib from 'gi://GLib';
+import { isActorValid } from '../actors/lifecycle.js';
 import { QS_MENU_TOGGLE_CLASS } from '../shellVersion.js';
 // Quick Settings' toggle-button mode: every toggle pod gets its own piece of
 // glass. This finds the pods, samples each pod's own color (it changes with
@@ -39,13 +40,14 @@ function _mergeStyle(style, extra) {
     return `${base.endsWith(';') ? base : `${base};`} ${tail}`;
 }
 function _restoreStyle(actor, origStyle) {
-    if (!(actor instanceof St.Widget))
+    // A sub-actor can be destroyed by the shell while we still hold it.
+    if (!isActorValid(actor) || !(actor instanceof St.Widget))
         return;
     const extra = _extraForeground(actor.get_style() || '', origStyle);
     actor.set_style(_mergeStyle(origStyle, extra) || null);
 }
 function _overrideStyle(actor, origStyle) {
-    if (!(actor instanceof St.Widget))
+    if (!isActorValid(actor) || !(actor instanceof St.Widget))
         return;
     const extra = _extraForeground(actor.get_style() || '', origStyle);
     actor.set_style(_mergeStyle(_withOverride(origStyle), extra));
@@ -347,6 +349,8 @@ export class ToggleStyles {
         if (!forceFull && stateKey === entry.stateKey)
             return;
         entry.stateKey = stateKey;
+        // Drop sub-actors the shell has destroyed since the last pass.
+        entry.styledSubs = entry.styledSubs.filter(s => isActorValid(s.actor));
         for (const { actor, origStyle } of entry.styledSubs)
             _restoreStyle(actor, origStyle);
         if (this._releaseIfSliderLostPill(pod, entry))

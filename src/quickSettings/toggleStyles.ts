@@ -1,6 +1,7 @@
 import Clutter from 'gi://Clutter';
 import St from 'gi://St';
 import GLib from 'gi://GLib';
+import { isActorValid } from '../actors/lifecycle.js';
 import type { Logger } from '../logger.js';
 import { QS_MENU_TOGGLE_CLASS } from '../shellVersion.js';
 
@@ -58,13 +59,14 @@ function _mergeStyle(style: string, extra: string[]): string {
 }
 
 function _restoreStyle(actor: Clutter.Actor, origStyle: string): void {
-  if (!(actor instanceof St.Widget)) return;
+  // A sub-actor can be destroyed by the shell while we still hold it.
+  if (!isActorValid(actor) || !(actor instanceof St.Widget)) return;
   const extra = _extraForeground(actor.get_style() || '', origStyle);
   actor.set_style(_mergeStyle(origStyle, extra) || null);
 }
 
 function _overrideStyle(actor: Clutter.Actor, origStyle: string): void {
-  if (!(actor instanceof St.Widget)) return;
+  if (!isActorValid(actor) || !(actor instanceof St.Widget)) return;
   const extra = _extraForeground(actor.get_style() || '', origStyle);
   actor.set_style(_mergeStyle(_withOverride(origStyle), extra));
 }
@@ -377,6 +379,9 @@ export class ToggleStyles {
     const stateKey = this._podStateKey(pod, primary);
     if (!forceFull && stateKey === entry.stateKey) return;
     entry.stateKey = stateKey;
+
+    // Drop sub-actors the shell has destroyed since the last pass.
+    entry.styledSubs = entry.styledSubs.filter(s => isActorValid(s.actor));
 
     for (const { actor, origStyle } of entry.styledSubs)
       _restoreStyle(actor, origStyle);
