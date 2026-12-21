@@ -57,6 +57,8 @@ export class MaterialSettings {
         this._uniforms.set('cursor_y', -10.0);
         this._uniforms.set('cursor_radius', 170.0);
         this._uniforms.set('cursor_light', 0.0);
+        // Edge light tilt in degrees; the rim tilt timer writes the real value.
+        this._uniforms.set('rim_tilt_deg', 0.0);
         this._settingsIds = [];
         if (this._settings) {
             this._bindSettings();
