@@ -185,6 +185,11 @@ export class GlassRenderer {
         this.uniforms.set('cursor_radius', radiusPx);
         this._repaintIfDirty();
     }
+    /** Edge light tilt in degrees (-90..90). */
+    setRimTilt(deg) {
+        this.uniforms.set('rim_tilt_deg', deg);
+        this._repaintIfDirty();
+    }
     setAnimationScale(scale) {
         if (this.material.setAnimationScale(scale))
             this._repaintIfDirty();

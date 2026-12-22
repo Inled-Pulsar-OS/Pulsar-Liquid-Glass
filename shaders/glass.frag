@@ -60,6 +60,9 @@ uniform float corner_smoothing_enabled;
 uniform float ao_intensity; // 0 = none, 1 = fully black at the edge
 uniform float ao_radius;    // px inward over which the band fades out
 uniform float light_angle_deg;
+// Edge light tilt in degrees (-90..90), written by the rim tilt timer.
+// 0 = the original horizontal / light-angle rim.
+uniform float rim_tilt_deg;
 uniform float shadow_radius;
 uniform float shadow_intensity;
 // Room (px) the drop shadow has outside the glass before the actor clips it.
@@ -1003,7 +1006,15 @@ void main() {
 
     float rimDot = 1.0 - max(dot(normal, viewDir), 0.0);
     float rimFresnel = pow(max(rimDot, 0.0), max(rim_power, 0.001));
-    float lightMask = pow(abs(dot(normal, lightDir)), max(rim_directional_power, 1.0));
+    // Tilt the edge light around the view axis: the rim highlight rotates by
+    // rim_tilt_deg instead of always facing light_angle_deg.
+    float rimTiltRad = radians(rim_tilt_deg);
+    vec2 rimLightXY = vec2(cos(lightAngleRad), sin(lightAngleRad));
+    vec2 rimLightXYTilt = vec2(
+        rimLightXY.x * cos(rimTiltRad) - rimLightXY.y * sin(rimTiltRad),
+        rimLightXY.x * sin(rimTiltRad) + rimLightXY.y * cos(rimTiltRad));
+    vec3 rimLightDir = normalize(vec3(rimLightXYTilt, 0.38));
+    float lightMask = pow(abs(dot(normal, rimLightDir)), max(rim_directional_power, 1.0));
 
     // The inner shadow falls where the rim light does not, as on macOS. With
     // the surface light off it runs all the way round.

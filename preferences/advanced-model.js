@@ -72,6 +72,9 @@ export const LIGHTING = [
   ['glass-rim-light-color-intensity', N_('Edge color strength'), 0, 5, 0.1],
   ['glass-sheen-intensity', N_('Sheen'), 0, 2, 0.01],
   ['glass-light-angle-deg', N_('Light angle'), 0, 360, 1],
+  ['glass-rim-tilt-max-deg', N_('Edge tilt limit (°)'), 0, 90, 1],
+  ['glass-rim-tilt-period-min', N_('Edge tilt swing (minutes)'), 1, 1440, 1],
+  ['glass-rim-tilt-deg', N_('Edge tilt angle (fixed)'), -90, 90, 1],
 ];
 
 export const SHADOWS = [

@@ -52,6 +52,17 @@ export function buildPreferences(window, settings) {
   controls.number(glass, _('Corners'), [...sharedKeys('corner-radius'), 'quick-settings-toggle-corner-radius'], 0, 200, 1, '', {slider: true});
   controls.color(glass, _('Tint'), sharedKeys('tint-color'));
   controls.number(glass, _('Tint strength'), sharedKeys('tint-strength'), 0, 1, 0.05, '', {slider: true});
+  controls.choice(glass, _('Edge tilt'), [
+    {title: N_('Time'), patch: {'glass-rim-tilt-mode': 'time'}},
+    {title: N_('Screen light'), patch: {'glass-rim-tilt-mode': 'light'}},
+    {title: N_('Fixed'), patch: {'glass-rim-tilt-mode': 'fixed'}},
+  ], _('Tilts the edge light so it is not always horizontal'));
+  controls.number(glass, _('Edge tilt limit (°)'), ['glass-rim-tilt-max-deg'], 0, 90, 1,
+    _('Largest angle; changes apply live'), {slider: true});
+  controls.number(glass, _('Edge tilt swing (minutes)'), ['glass-rim-tilt-period-min'], 1, 1440, 1,
+    _('One full swing in Time mode, from 1 minute to 24 hours'), {slider: true});
+  controls.number(glass, _('Edge tilt angle'), ['glass-rim-tilt-deg'], -90, 90, 1,
+    _('Used when Edge tilt is Fixed; changes apply live'), {slider: true});
 
   const behavior = controls.group(appearance, _('Behavior'));
   controls.choice(behavior, _('Animations'), MOTION);

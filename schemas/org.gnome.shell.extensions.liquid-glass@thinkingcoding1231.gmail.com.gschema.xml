@@ -767,6 +767,38 @@
       <description>The directional angle of the virtual light source illuminating the glass.</description>
     </key>
 
+    <key name="glass-rim-tilt-mode" type="s">
+      <choices>
+        <choice value="time"/>
+        <choice value="light"/>
+        <choice value="fixed"/>
+      </choices>
+      <default>'time'</default>
+      <summary>Edge light tilt mode</summary>
+      <description>Time swings the edge light angle up and down over time. Screen light uses the display brightness. Fixed uses the chosen angle.</description>
+    </key>
+
+    <key name="glass-rim-tilt-deg" type="d">
+      <range min="-90.0" max="90.0"/>
+      <default>0.0</default>
+      <summary>Fixed edge light tilt (degrees)</summary>
+      <description>Rotation of the edge light when the tilt mode is Fixed. From -90 to 90 degrees; 0 is the original horizontal look.</description>
+    </key>
+
+    <key name="glass-rim-tilt-max-deg" type="d">
+      <range min="0.0" max="90.0"/>
+      <default>40.0</default>
+      <summary>Maximum edge light tilt (degrees)</summary>
+      <description>Largest angle the edge light reaches in Time and Screen light modes, and the upper limit for the Fixed angle. 0 keeps the edge light horizontal.</description>
+    </key>
+
+    <key name="glass-rim-tilt-period-min" type="i">
+      <range min="1" max="1440"/>
+      <default>10</default>
+      <summary>Edge light swing period (minutes)</summary>
+      <description>Time in minutes for one full swing of the edge light in Time mode. From 1 minute to 24 hours (1440 minutes).</description>
+    </key>
+
     <key name="shadow-radius" type="d">
       <default>5.0</default>
       <summary>Drop shadow radius (px)</summary>
