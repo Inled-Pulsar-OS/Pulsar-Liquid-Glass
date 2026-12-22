@@ -773,7 +773,7 @@
         <choice value="light"/>
         <choice value="fixed"/>
       </choices>
-      <default>'time'</default>
+      <default>'fixed'</default>
       <summary>Edge light tilt mode</summary>
       <description>Time swings the edge light angle up and down over time. Screen light uses the display brightness. Fixed uses the chosen angle.</description>
     </key>

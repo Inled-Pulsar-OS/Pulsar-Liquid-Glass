@@ -10,8 +10,8 @@ import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import { forEachGlass } from '../diagnostics/glass.js';
 
-// 20 Hz is smooth enough for a slow swing and cheap on the paint path.
-const INTERVAL_MS = 50;
+// The swing is slow (minutes to hours): 4 Hz is plenty and keeps the shell idle.
+const INTERVAL_MS = 250;
 // Swing period in minutes, from 1 minute to 24 hours.
 const MIN_PERIOD_MIN = 1;
 const MAX_PERIOD_MIN = 1440;
@@ -19,7 +19,8 @@ const DEFAULT_PERIOD_MIN = 10;
 // Largest tilt angle in degrees.
 const DEFAULT_MAX_TILT_DEG = 40.0;
 const MAX_ALLOWED_TILT_DEG = 90.0;
-const MIN_STEP_DEG = 0.05;
+// Every glass is repainted when the angle changes: only do it for a visible step.
+const MIN_STEP_DEG = 0.25;
 // How often the backlight and brightness files are read.
 const BACKLIGHT_CHECK_MS = 1000;
 const BRIGHTNESS_READ_MS = 250;
