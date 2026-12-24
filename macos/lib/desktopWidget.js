@@ -137,8 +137,7 @@ class DesktopWidget extends St.Widget {
             this.layoutContent(width, height);
             return;
         }
-        let x = this._settings.get_int(`${this._prefix}-x`);
-        let y = this._settings.get_int(`${this._prefix}-y`);
+        let [x, y] = this.readPosition();
 
         if (x < 0 || y < 0) {
             const area = Main.layoutManager.getWorkAreaForMonitor(Main.layoutManager.primaryIndex);
@@ -206,8 +205,7 @@ class DesktopWidget extends St.Widget {
         // between the two would see a stale (or unset, -1) y and jump.
         const {x, y} = this;
         this._savingPosition = true;
-        this._settings.set_int(`${this._prefix}-x`, x);
-        this._settings.set_int(`${this._prefix}-y`, y);
+        this.writePosition(x, y);
         this._savingPosition = false;
         return Clutter.EVENT_STOP;
     }
@@ -278,6 +276,16 @@ class DesktopWidget extends St.Widget {
     // setParams() and setPointer().
     createGlass() {
         return new LiquidGlass();
+    }
+
+    // Saved [x, y] (negative: none yet) and where a drag stores it.
+    readPosition() {
+        return [this._settings.get_int(`${this._prefix}-x`), this._settings.get_int(`${this._prefix}-y`)];
+    }
+
+    writePosition(x, y) {
+        this._settings.set_int(`${this._prefix}-x`, x);
+        this._settings.set_int(`${this._prefix}-y`, y);
     }
 
     // Size settings, as suffixes after `<prefix>-`; a change re-runs readSize().

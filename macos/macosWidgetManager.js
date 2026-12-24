@@ -11,6 +11,8 @@ import {MusicWidget} from './widgets/music.js';
 import {TimerWidget} from './widgets/timer.js';
 import {WeatherWidget} from './widgets/weather.js';
 import {NcCardWidget} from './widgets/ncCard.js';
+import {scanWidgets, WidgetWatcher} from './lib/widgetkit.js';
+import {PluginWidget} from './widgets/pluginWidget.js';
 import {CityAnalogClock, CityDigitalClock, CityMultiClock} from './widgets/worldClock.js';
 
 // Each entry: settings key that toggles the widget, and its class factory.
@@ -39,6 +41,15 @@ export class MacosWidgetManager {
         this._extension = extension;
         this._settings = settings;
         this._widgets = new Map();
+        // WidgetKit packages (docs/widgetkit-spec.md): found on disk, placed by 'plugin-widgets'.
+        this._plugins = new Map();
+        this._pluginWidgets = new Map();
+        this._watcher = null;
+    }
+
+    /* Installed WidgetKit packages that can live on the desktop, by id. */
+    pluginEntries() {
+        return [...this._plugins.values()];
     }
 
     enable() {
@@ -47,10 +58,66 @@ export class MacosWidgetManager {
         for (const {key} of WIDGETS)
             this._settings.connectObject(`changed::${key}`, () => this._sync(), this);
         Main.sessionMode.connectObject('updated', () => this._sync(), this);
+        try {
+            this._settings.connectObject('changed::plugin-widgets', () => this._syncPlugins(), this);
+        } catch (e) {}
+        this._scanPlugins();
+        this._watcher = new WidgetWatcher(() => this._scanPlugins());
         this._sync();
     }
 
+    _scanPlugins() {
+        try {
+            this._plugins = scanWidgets();
+        } catch (e) {
+            console.error('[LiquidGlass] WidgetKit scan failed:', e);
+            this._plugins = new Map();
+        }
+        // A package that changed on disk is rebuilt from the new files.
+        for (const id of [...this._pluginWidgets.keys()])
+            this._destroyPlugin(id);
+        this._syncPlugins();
+    }
+
+    _destroyPlugin(id) {
+        const widget = this._pluginWidgets.get(id);
+        this._pluginWidgets.delete(id);
+        try {
+            widget?.destroy();
+        } catch (e) {
+            console.error(`[LiquidGlass] Error destroying plugin widget ${id}:`, e);
+        }
+    }
+
+    _syncPlugins() {
+        let ids = [];
+        try {
+            ids = Main.sessionMode.isLocked ? [] : this._settings.get_strv('plugin-widgets');
+        } catch (e) {
+            // A schema from before WidgetKit: no packages, but the rest of the widgets still work.
+        }
+        const wanted = new Set(ids);
+        for (const id of [...this._pluginWidgets.keys()]) {
+            if (!wanted.has(id) || !this._plugins.has(id))
+                this._destroyPlugin(id);
+        }
+        for (const id of wanted) {
+            const entry = this._plugins.get(id);
+            if (!entry?.desktopSize || this._pluginWidgets.has(id))
+                continue;
+            try {
+                this._pluginWidgets.set(id, new PluginWidget(this._extension, this._settings, entry));
+            } catch (e) {
+                console.error(`[LiquidGlass] Failed to create plugin widget ${id}:`, e);
+            }
+        }
+    }
+
     disable() {
+        this._watcher?.destroy();
+        this._watcher = null;
+        for (const id of [...this._pluginWidgets.keys()])
+            this._destroyPlugin(id);
         this._settings.disconnectObject(this);
         Main.sessionMode.disconnectObject(this);
         for (const widget of this._widgets.values()) {
@@ -79,6 +146,7 @@ export class MacosWidgetManager {
 
     _sync() {
         const locked = Main.sessionMode.isLocked;
+        this._syncPlugins();
 
         for (const {key, create} of WIDGETS) {
             const wanted = !locked && this._settings.get_boolean(key);
