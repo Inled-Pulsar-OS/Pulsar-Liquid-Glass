@@ -6,7 +6,7 @@ con el gestor de paquetes y que aparezca donde el desarrollador haya decidido:
 control** (`cc`), y que el usuario lo vea en la galería "Editar widgets…" como
 cualquier otro.
 
-Estado: **borrador**. Lo que ya existe y sobre lo que se apoya:
+Estado: **borrador**; el cargador v1 para `desktop` y `nc` está implementado (`macos/lib/widgetkit.js`, `macos/widgets/pluginWidget.js`; en el centro, `pluginKit.js` del Notification Center); ejemplo real: `PKG/pulsar-widget-codexbar`. Sin implementar aún: `cc`, `settings` propios, `permissions` mostrados al instalar, CLI `pulsar-widget`. Colocación: escritorio = clave `plugin-widgets` (+ posiciones en `plugin-widget-positions`); centro = `nc-layout`. Lo que ya existe y sobre lo que se apoya:
 `widgetRegistry.js` (registro único, hoy con la lista fija), `nc-layout` y
 `bar-controls` (dónde está cada widget, en dconf), la galería con previews vivas
 y los widgets "desacoplados" (`constructDetached`) que ya se alojan en otro sitio.
