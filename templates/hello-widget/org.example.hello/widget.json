@@ -1,0 +1,19 @@
+{
+  "spec": 1,
+  "id": "org.example.hello",
+  "name": { "en": "Hello", "es": "Hola" },
+  "description": {
+    "en": "A greeting, the time and a counter. Starting point for your own widget.",
+    "es": "Un saludo, la hora y un contador. Punto de partida para tu propio widget."
+  },
+  "version": "1.0.0",
+  "author": "Your Name <you@example.org>",
+  "license": "GPL-3.0-or-later",
+  "entry": "widget.js",
+  "hosts": {
+    "desktop": { "size": [200, 140] },
+    "nc": { "size": "half" }
+  },
+  "category": "clock",
+  "permissions": []
+}

@@ -1,147 +1,198 @@
-# Pulsar WidgetKit — borrador de especificación (v0)
+# Pulsar WidgetKit: specification v1
 
-Objetivo: que cualquiera pueda empaquetar un widget para Pulsar OS, instalarlo
-con el gestor de paquetes y que aparezca donde el desarrollador haya decidido:
-**escritorio** (`desktop`), **Centro de notificaciones** (`nc`) o **Centro de
-control** (`cc`), y que el usuario lo vea en la galería "Editar widgets…" como
-cualquier otro.
+Status: **v1, final for what is implemented.** Anything marked *roadmap* is not implemented and must not be relied on.
 
-Estado: **borrador**; el cargador v1 para `desktop` y `nc` está implementado (`macos/lib/widgetkit.js`, `macos/widgets/pluginWidget.js`; en el centro, `pluginKit.js` del Notification Center); ejemplo real: `PKG/pulsar-widget-codexbar`. Sin implementar aún: `cc`, `settings` propios, `permissions` mostrados al instalar, CLI `pulsar-widget`. Colocación: escritorio = clave `plugin-widgets` (+ posiciones en `plugin-widget-positions`); centro = `nc-layout`. Lo que ya existe y sobre lo que se apoya:
-`widgetRegistry.js` (registro único, hoy con la lista fija), `nc-layout` y
-`bar-controls` (dónde está cada widget, en dconf), la galería con previews vivas
-y los widgets "desacoplados" (`constructDetached`) que ya se alojan en otro sitio.
+WidgetKit lets anyone package a widget for Pulsar OS and have it appear on the **desktop** and in the
+**Notification Centre**, in the "Edit Widgets…" gallery next to the built-in ones. A widget is a folder with a manifest
+and a JavaScript module that runs inside GNOME Shell (GJS). The host draws the card and the glass; the widget supplies
+one Clutter actor.
 
-## 1. Paquete
+Related: [tutorial](widgetkit-tutorial.md) · [packaging](widgetkit-packaging.md) · [FAQ](widgetkit-faq.md) ·
+[template](../templates/hello-widget) · a real widget:
+[`pulsar-widget-codexbar`](https://github.com/Inled-Pulsar-OS/PKG/tree/main/pulsar-widget-codexbar).
 
-Un widget es una carpeta con un manifiesto y un módulo ES:
+| Implemented in v1 | Roadmap (not implemented) |
+|---|---|
+| hosts `desktop` and `nc` | host `cc` (Control Centre) |
+| manifest validation, locale strings, live reload, failure isolation | per-widget settings schema (`settings`; `host.settings` is always `null`) |
+| install from `/usr/share/pulsar-widgets` and `~/.local/share/pulsar-widgets` | showing `permissions` at install; `pulsar-widget` CLI; `.pulsarwidget` zip install |
+| desktop placement, drag, per-widget position | any kind of sandbox: **widgets are trusted code** |
+
+## 1. Package layout
 
 ```
-/usr/share/pulsar-widgets/<id>/        (sistema, paquetes .pkg/.deb)
-~/.local/share/pulsar-widgets/<id>/    (usuario)
-├── widget.json
-├── widget.js
-├── icon.svg            (opcional, para la galería)
-└── locale/es.json …    (opcional)
+/usr/share/pulsar-widgets/<id>/         system packages (.pkg.tar.zst, .deb)
+~/.local/share/pulsar-widgets/<id>/     per user; a user copy shadows the system one with the same id
+├── widget.json        manifest (required)
+├── widget.js          entry module (name configurable)
+├── icon.svg           optional, shown in the gallery
+└── locale/en.json …   optional strings (see 4)
 ```
 
-### `widget.json`
+The **folder name must equal `id`**. Only `widget.json` and the entry are required.
+
+## 2. Manifest: `widget.json`
 
 ```json
 {
   "spec": 1,
-  "id": "org.ejemplo.reloj-mundial",
-  "name": { "en": "World Clock", "es": "Reloj mundial" },
-  "description": { "en": "Three cities", "es": "Tres ciudades" },
-  "version": "1.2.0",
-  "author": "Nombre <correo>",
+  "id": "org.example.hello",
+  "name": { "en": "Hello", "es": "Hola" },
+  "description": { "en": "A greeting and the time." },
+  "version": "1.0.0",
+  "author": "Your Name <you@example.org>",
   "license": "GPL-3.0-or-later",
   "entry": "widget.js",
   "hosts": {
-    "desktop": { "size": [160, 160], "resizable": true },
-    "nc":      { "size": "half" },
-    "cc":      { "kind": "toggle", "span": 2 }
+    "desktop": { "size": [200, 140] },
+    "nc": { "size": "half" }
   },
   "category": "clock",
-  "settings": "org.ejemplo.reloj-mundial.gschema.xml",
-  "permissions": ["network", "dbus:org.freedesktop.UPower"]
+  "permissions": []
 }
 ```
 
-* `hosts` lista **dónde puede vivir**; el desarrollador elige, el usuario decide
-  entre esos. Un widget que solo declara `nc` no ofrece "+ Escritorio".
-* `size` en `nc`: `half` (media fila), `full` (fila entera) o `[ancho, alto]`.
-* `cc.kind`: `toggle` (pastilla), `circle` (botón redondo) o `slider`.
-* `id` en formato DNS inverso; es la clave en `nc-layout`/`bar-controls`.
+| Field | Required | Rules (as enforced by the loader) |
+|---|---|---|
+| `spec` | yes | must be the number `1` |
+| `id` | yes | reverse-DNS, `^[a-z0-9]+(\.[a-z0-9-]+)+$` (lowercase, at least one dot); must equal the folder name |
+| `hosts` | yes | non-empty object. Known hosts: `desktop`, `nc`. Unknown keys (such as `cc`) are accepted and ignored |
+| `hosts.desktop.size` | if `desktop` | `[width, height]`, each between 80 and 1200 logical pixels. The size is fixed: `resizable` is read but the desktop host does not resize widgets yet |
+| `hosts.nc.size` | no | `"half"` (146×146, default), `"full"` (301×146) or `[w, h]` with each value 60–400 (a width above 200 makes it a *full* card) |
+| `entry` | no | file name inside the package, default `widget.js`; no `/`, no `..`; must exist |
+| `name`, `description` | no | string or `{ "<lang>": "text" }`. Resolved with the user's language (`es_ES`, then `es`), then `en`, then the first entry. `name` falls back to the id |
+| `category` | no | `all` (default), `clock`, `calendar`, `weather`, `music`, `timer`; any other value shows under "All widgets" |
+| `version`, `author`, `license` | no | informational; the gallery shows `version` |
+| `permissions` | no | array of strings, **informational only**: declare honestly what you access (`exec:foo`, `network`, `gsettings:schema (read)`, `dbus:name`) |
 
-### `widget.js`
+A package that fails validation is skipped and the reason is logged:
+`[WidgetKit] <path>: <reason>` (read it with `journalctl --user -b -o cat /usr/bin/gnome-shell | grep WidgetKit`).
+
+A widget only offers the places it declares: without `hosts.nc` the Notification Centre gallery does not offer it
+there.
+
+## 3. Entry module
 
 ```js
 export default {
-  // host: {kind, size, settings, theme, ...}  (ver §2)
-  create(host) {
-    const actor = new St.Label({text: '…'});
-    return {
-      actor,                 // lo que se muestra
-      refresh() {},          // opcional: el host lo llama cada pocos segundos
-      destroy() {},          // opcional: limpiar timers/señales
-    };
-  },
+    create(host) {
+        const actor = new St.Label({text: 'hi'});
+        return {
+            actor,            // required: what is shown
+            refresh() {},     // optional: called by the host every 5 seconds
+            destroy() {},     // optional: free what you created
+        };
+    },
 };
 ```
 
-El mismo `create()` se llama **una vez por sitio** (una instancia en el
-escritorio y otra en el centro a la vez, sin compartir estado salvo `settings`).
+* The module is loaded with a dynamic `import()` of `file://…/widget.js?v=<mtime>`, so saving the file loads the new
+  code. Modules your entry imports itself (`import './lib.js'`) are cached by the shell until the next login.
+* You can import any GI library available to the shell: `gi://St`, `Clutter`, `GLib`, `Gio`, `Pango`, `Cairo`… Do **not**
+  import shell resources (`resource:///org/gnome/shell/…`): they are not part of the contract and can change.
+* `create()` runs once **per place**: the same widget on the desktop and in the Notification Centre has two
+  independent instances.
+* `create()` must return synchronously.
 
-## 2. API del host
+### The `host` object (all there is)
 
-Lo que recibe `create(host)`:
-
-| campo | significado |
+| Member | Meaning |
 |---|---|
-| `host.kind` | `'desktop'`, `'nc'` o `'cc'` |
-| `host.size` | `[w, h]` en px lógicos que el host reserva; el actor debe adaptarse |
-| `host.theme` | `{foreground, background, dark, accent}`; se actualiza con `host.onTheme(cb)` |
-| `host.settings` | `Gio.Settings` del widget (si declaró esquema) |
-| `host.onResize(cb)` | el host cambió el tamaño (p. ej. escala del centro) |
-| `host.openPreferences()` | abre los ajustes del widget |
-| `host.timer(sec, fn)` | temporizador que el host limpia al destruir (preferido) |
+| `host.kind` | `'desktop'` or `'nc'` |
+| `host.size` | `[width, height]` in logical pixels **available to your actor**. Desktop: exactly the manifest size. Notification Centre: the card minus its padding (a `half` card gives `[122, 126]`, a `full` one `[277, 126]`). Changes arrive through `onResize` |
+| `host.theme` | `{foreground, background, dark, accent}`: CSS colour strings (`rgba(r, g, b, a)` or `#rrggbb`); `dark` is a boolean. `background` is informational: **do not paint it**, the host already draws the card. On the desktop the colours follow the glass and wallpaper; in the Notification Centre `foreground` is white (dark mode) or near-black and `accent` is a fixed orange |
+| `host.onTheme(cb)` | `cb(theme)` when light/dark, wallpaper tint or accent change |
+| `host.onResize(cb)` | `cb([w, h])` when the host changes the size |
+| `host.dir` | absolute path of the package (to load your own files) |
+| `host.strings` | the parsed `locale/<lang>.json` (flat object), or `{}` |
+| `host.tr(key, fallback)` | `host.strings[key]`, else `fallback`, else `key` |
+| `host.timer(seconds, fn)` | repeating timer (minimum 1 s) that is guarded and removed automatically when the widget is destroyed |
+| `host.openPreferences()` | opens the Liquid Glass preferences (no per-widget page yet) |
+| `host.settings` | always `null` in v1 (*roadmap*) |
 
-**El host aporta el cristal**: el widget no dibuja fondo glass ni controla el
-arrastre; en el escritorio el host usa Liquid Glass, en el centro la tarjeta
-(`quick-toggle`) y en el Centro de control el *pod*. Así el mismo widget se ve
-nativo en los tres sitios y las regiones de cristal no se solapan.
+### Sizes, glass and look
 
-## 3. Cómo lo cargan los anfitriones
+* The **host draws the card**: Liquid Glass (or solid fill when glass is off) on the desktop, the Notification Centre's
+  card in the centre, plus rounding, shadow, dragging and the context menu. Your actor gets transparent space of
+  exactly `host.size`. Do not draw a background, a shadow or your own blur: glass regions must not overlap.
+* Lay out for `host.size` and re-layout on `onResize`. Typical sizes: desktop 160×160 … 300×200; centre cards are
+  146×146 and 301×146 minus padding (see `host.size`).
+* Use `host.theme.foreground` for text and `host.theme.accent` for highlights; never assume a dark or light backdrop.
+* The host sets your actor to the full available size; give your root `x_expand`/`y_expand` and it will fill it.
+* Keep the actor tree small and avoid per-frame work: the shell draws everything on its main loop.
 
-1. Un único cargador (en Liquid Glass, junto al registro) escanea
-   `pulsar-widgets/*/widget.json`, valida `spec`, `id` único y `hosts`, y
-   **añade las entradas al registro** (mismo formato que las integradas:
-   `id`, `size`, título, `hosts`).
-2. La galería lee el registro: previews vivas (`create()` a media escala), botones
-   por cada host declarado. Estado en dconf: `nc-layout`, la lista de escritorio
-   (`desktop-widgets`) y `bar-controls`/`cc-layout`.
-3. Cada anfitrión (Liquid Glass / NC / CC) pide al cargador `instance(id, hostKind)`
-   y coloca `actor`; destruye con `destroy()`.
-4. Errores aislados: si `create()` lanza, el host muestra una tarjeta vacía con el
-   nombre y registra el fallo; nunca tumba el shell.
+### Failure isolation
 
-## 4. Instalación y empaquetado
+* If `create()` throws, or returns no `actor`, the card shows the widget's name and ⚠ and the error is logged.
+* Exceptions in `refresh()`, timers and the callbacks are caught. After **3 consecutive failures** the instance is
+  destroyed and the card shows ⚠. Fix the code and save the file (or re-add the widget).
+* This protects against exceptions, **not** against infinite loops, blocking calls or heavy synchronous work: those
+  freeze the whole desktop. Use asynchronous APIs (`Gio.Subprocess` with `communicate_utf8_async`, `Soup`, async file
+  reads) and give every external process a timeout.
 
-* **Pacman/deb**: instalar en `/usr/share/pulsar-widgets/<id>/` (paquete
-  `pulsar-widget-<nombre>`); el cargador observa el directorio y recarga sin
-  cerrar sesión.
-* **Usuario**: `pulsar-widget install ./reloj.pulsarwidget` (zip con la carpeta)
-  descomprime en `~/.local/share/pulsar-widgets/`. `list`, `remove`, `validate`.
-* Esquema dconf propio: el cargador compila el `.gschema.xml` del widget en un
-  directorio de usuario sumado a `GSETTINGS_SCHEMA_DIR`.
+## 4. Localisation
 
-## 5. Seguridad (importante)
+* `name` and `description` in the manifest: `{ "en": "…", "es": "…" }`.
+* In-widget text: `locale/<lang>.json`, a flat object of keys to strings. The loader tries each language of the user's
+  `LANGUAGE`/`LANG` list (`es_ES`, then `es`) and finally `en`; the first file that exists is used **entirely** (there is
+  no merging, so give each file every key, and use the `fallback` argument of `host.tr`).
+* Placeholders are your own convention (`%s` and `String.replace` in the template).
 
-Los widgets corren **dentro de gnome-shell**: un widget malicioso es código con
-los permisos del usuario y puede colgar el shell. Por eso:
+## 5. Installing, enabling, removing
 
-* `permissions` es obligatorio y se muestra al instalar (red, D-Bus, ficheros).
-  En v0 es informativo (no hay sandbox real); no se promete aislamiento.
-* Solo se instalan desde repositorios firmados o con confirmación explícita del
-  usuario para paquetes locales.
-* Un widget que falle N veces seguidas queda desactivado hasta que el usuario lo
-  reactive.
-* A medio plazo: renderizar widgets de terceros fuera del shell (proceso aparte
-  que dibuja a un `Gtk`/textura compartida) para tener aislamiento de verdad.
+* **Install**: put the folder in one of the two directories (or install a package, see [packaging](widgetkit-packaging.md)).
+  A file monitor watches both; after about a second the widget appears in the gallery. No log-out is needed.
+* **Place**: open the Notification Centre, press **Edit Widgets…**, and choose *Desktop* or *Notification Centre* for the
+  widget in the gallery (the gallery lists the built-in widgets and every valid package). Moving a widget on the desktop is done by dragging it; the position is
+  remembered per widget id.
+* **Update/remove**: replace or delete the folder; a removed package's instances disappear and its ids are dropped from
+  the layout.
+* **Under the hood** (for scripts and tests), in the schema `org.gnome.shell.extensions.liquidglass-widgets`:
 
-## 6. Hoja de ruta propuesta
+| Key | Type | Meaning |
+|---|---|---|
+| `plugin-widgets` | `as` | ids of the packages placed on the desktop |
+| `plugin-widget-positions` | `s` | JSON `{ "<id>": [x, y] }` |
+| `nc-layout` | `as` | ordered ids shown in the Notification Centre (shared with built-in widgets) |
 
-1. **v0 (interno)**: mover los widgets actuales al formato del manifiesto (los
-   integrados pasan a ser paquetes de sistema) — valida la API sin terceros.
-2. **v1**: cargador + `pulsar-widget` CLI + galería leyendo paquetes de terceros.
-3. **v2**: widgets de Centro de control (`cc`) y de barra superior (`bar`).
-4. **v3**: tienda/repositorio firmado y, si compensa, aislamiento por proceso.
+```sh
+gsettings set org.gnome.shell.extensions.liquidglass-widgets plugin-widgets "['org.example.hello']"
+```
 
-## 7. Preguntas abiertas
+## 6. Hosts
 
-* ¿Un widget puede declarar varios tamaños para `desktop` (pequeño/mediano/grande)
-  como en macOS? Propuesta: `sizes: [{name, size}]` y el usuario elige.
-* Datos compartidos (p. ej. el tiempo): ¿servicio central en el shell que los
-  widgets consultan, para no hacer N peticiones iguales?
-* Compatibilidad con los widgets de KDE ya portados (los relojes analógicos
-  vienen de ahí): ¿un adaptador o se reescriben?
+| Host | Where | Card |
+|---|---|---|
+| `desktop` | the desktop, below windows | Liquid Glass (or solid), draggable, size from the manifest |
+| `nc` | the Notification Centre, in the widget grid | the centre's own card; `half` = one cell, `full` = a wide card |
+| `cc` | Control Centre | *roadmap* |
+
+## 7. Debugging
+
+* Log: `journalctl --user -f -o cat /usr/bin/gnome-shell` (on a systemd session; otherwise the terminal that launched the
+  shell). Lines start with `[WidgetKit] <id> …`; the Notification Centre prefixes its own with `[nc]`. Use `console.log('…')` in your widget.
+* Looking Glass: `Alt+F2`, `lg`, to inspect actors and see JavaScript errors.
+* Validate the manifest without the shell: `gjs -m` with a two-line script importing `scanWidgets` from
+  `macos/lib/widgetkit.js` prints what the loader sees (see the [FAQ](widgetkit-faq.md#how-do-i-check-my-manifest-without-restarting-anything)).
+* After changing `widget.json` the loader rescans by itself; if the gallery still shows the old data, log out and in.
+
+## 8. Security
+
+Widgets run **inside gnome-shell with the user's privileges**. There is no sandbox in v1: a malicious or buggy widget
+can read the user's files, run programs and freeze the desktop. Consequences:
+
+* Install widgets only from sources you trust. Pulsar's repositories are signed; local packages are unsigned.
+* Declare `permissions` honestly (shown to users in a future version).
+* Never ship secrets in a widget, never read credentials you do not need, and execute external commands with an argument
+  vector (never through a shell string).
+* Process isolation of third-party widgets is on the roadmap.
+
+## 9. Versioning
+
+`"spec": 1` is this document. Backwards-compatible additions (new optional fields, new `host` members) do not change
+the number; a breaking change becomes `"spec": 2`, and a loader ignores packages whose spec it does not support.
+
+## 10. Roadmap
+
+Control Centre host · `settings` schemas and a preferences page · multiple desktop sizes · permissions UI · `pulsar-widget`
+CLI and `.pulsarwidget` bundles · out-of-process rendering for third-party widgets.
