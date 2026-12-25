@@ -1,5 +1,7 @@
 import GLib from 'gi://GLib';
 
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {UIManager} from './dist/uiManager.js';
@@ -56,7 +58,12 @@ export default class LiquidGlassExtension extends Extension {
     try {
       this._macosWidgetSettings = this.getSettings('org.gnome.shell.extensions.liquidglass-widgets');
       this._macosWidgetManager = new MacosWidgetManager(this, this._macosWidgetSettings);
-      this._macosWidgetManager.enable();
+      // The desktop widgets are not needed to draw the first frames: they are built once the shell has finished
+      // starting and gone quiet, so the login burst is spread out (the widgets fade in, no flash).
+      this._whenShellSettled(() => {
+        this._macosWidgetManager?.enable();
+        this._macosWidgetsEnabled = true;
+      });
     } catch (e) {
       this._logger?.warn(`Failed to initialize macOS widgets: ${e}`);
     }
@@ -115,6 +122,37 @@ export default class LiquidGlassExtension extends Extension {
     startRimTilt(this._settings);
   }
 
+  /** Runs `fn` once the shell has finished starting up and 2.5 s have passed (at once when it already has). */
+  _whenShellSettled(fn) {
+    const run = () => {
+      this._settleTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT_IDLE, 2500, () => {
+        this._settleTimeoutId = 0;
+        fn();
+        return GLib.SOURCE_REMOVE;
+      });
+    };
+    if (!Main.layoutManager._startingUp) {
+      fn();
+      return;
+    }
+    this._settleStartupId = Main.layoutManager.connect('startup-complete', () => {
+      Main.layoutManager.disconnect(this._settleStartupId);
+      this._settleStartupId = 0;
+      run();
+    });
+  }
+
+  _cancelSettledWait() {
+    if (this._settleStartupId) {
+      Main.layoutManager.disconnect(this._settleStartupId);
+      this._settleStartupId = 0;
+    }
+    if (this._settleTimeoutId) {
+      GLib.Source.remove(this._settleTimeoutId);
+      this._settleTimeoutId = 0;
+    }
+  }
+
   disable() {
     stopCursorLight();
     stopRimTilt();
@@ -138,8 +176,11 @@ export default class LiquidGlassExtension extends Extension {
     this._desktopLayer.cleanup();
     this._desktopLayer = null;
 
+    this._cancelSettledWait();
     if (this._macosWidgetManager) {
-      this._macosWidgetManager.disable();
+      if (this._macosWidgetsEnabled)
+        this._macosWidgetManager.disable();
+      this._macosWidgetsEnabled = false;
       this._macosWidgetManager = null;
     }
     this._macosWidgetSettings = null;
