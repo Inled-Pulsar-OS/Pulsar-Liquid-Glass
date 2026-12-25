@@ -30,7 +30,7 @@ import {LyricsClient, LyricsState} from '../lib/lyrics.js';
 import {MprisWatcher} from '../lib/mpris.js';
 
 const PREFIX = 'music';
-const FONT_FAMILY = 'SF Pro Display';
+const FONT_FAMILY = 'Inter';
 
 const LAYOUT_WIDE = 1;
 const LAYOUT_BAR = 2;

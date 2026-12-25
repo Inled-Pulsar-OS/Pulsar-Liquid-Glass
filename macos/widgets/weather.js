@@ -21,7 +21,7 @@ import {weatherGradient} from '../lib/colors.js';
 import {WeatherClient} from '../lib/weatherData.js';
 
 const PREFIX = 'weather';
-const FONT_FAMILY = 'SF Pro Display';
+const FONT_FAMILY = 'Inter';
 
 const LAYOUT_SMALL = 0;
 const LAYOUT_MEDIUM = 1;

@@ -31,7 +31,7 @@ import {offsetLabel, parseClocks, zoneNow} from '../lib/worldTime.js';
 import {AnalogClock} from './clockAnalog.js';
 import {DigitalClock} from './clockDigital.js';
 
-const ROUNDED = 'SF Pro Rounded';
+const ROUNDED = 'Open Runde';
 const SECOND_HAND = rgba('#F6A029');
 const LAYOUT_ROW = 1;
 const MAX_CITIES = 4;

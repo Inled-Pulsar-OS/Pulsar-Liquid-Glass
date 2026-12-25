@@ -22,7 +22,7 @@ import {setSource, TextPainter} from '../lib/draw.js';
 import {TimerState} from '../lib/timerModel.js';
 
 const PREFIX = 'timer';
-const FONT_FAMILY = 'SF Pro Display';
+const FONT_FAMILY = 'Inter';
 const PRESET_MINUTES = [1, 2, 3, 5, 10, 15];
 
 const LAYOUT_WIDE = 1;

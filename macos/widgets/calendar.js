@@ -26,7 +26,7 @@ import {DesktopWidget} from '../lib/desktopWidget.js';
 import {setSource, TextPainter} from '../lib/draw.js';
 
 const PREFIX = 'calendar';
-const FONT_FAMILY = 'SF Pro Display';
+const FONT_FAMILY = 'Inter';
 const LAYOUT_WIDE = 1;
 const WIDE_FACTOR = 2.15;
 const LOOKAHEAD_DAYS = [7, 14, 30, 60];

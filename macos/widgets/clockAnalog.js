@@ -27,7 +27,7 @@ import {rgba, withAlpha} from '../lib/colors.js';
 import {perimeterTicks} from '../lib/squircle.js';
 
 const SECOND_HAND = rgba('#F6A029');
-const FONT_FAMILY = 'SF Pro Rounded';
+const FONT_FAMILY = 'Open Runde';
 
 // Per-variant differences from Clock I.
 export const ANALOG_VARIANTS = {

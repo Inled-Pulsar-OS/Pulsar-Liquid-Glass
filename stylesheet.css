@@ -404,7 +404,7 @@
 
 /* Lockscreen clock match */
 .unlock-dialog-clock-time {
-  font-family: "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system, system-ui, sans-serif !important;
+  font-family: "Inter", system-ui, sans-serif !important;
   font-size: 104pt !important;
   font-weight: 600 !important;
   padding-top: 20px !important;
@@ -413,7 +413,7 @@
 }
 
 .unlock-dialog-clock-date {
-  font-family: "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system, system-ui, sans-serif !important;
+  font-family: "Inter", system-ui, sans-serif !important;
   font-size: 20pt !important;
   font-weight: 500 !important;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45) !important;

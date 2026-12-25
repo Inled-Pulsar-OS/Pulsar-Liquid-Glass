@@ -290,7 +290,7 @@ export class MacosWidgetsPreferencesBuilder {
         group.add(switchRow(settings, 'clock-glass-text-enabled', _('Show on desktop')));
         group.add(spinRow(settings, 'clock-glass-text-size', _('Size'), {lower: 100, upper: 720, step: 10}));
         group.add(comboRow(settings, 'clock-glass-text-glyph-font', _('Font'),
-            [_('Soft'), _('Rounded'), _('Rails'), _('New York'), _('Stencil')]));
+            [_('Soft'), _('Rounded'), _('Rails'), _('Serif'), _('Stencil')]));
         group.add(sliderRow(settings, 'clock-glass-text-text-tint-pct', _('Text tint'),
             {lower: 0, upper: 100, format: v => (v === 0 ? _('Off') : percent(v))}));
 

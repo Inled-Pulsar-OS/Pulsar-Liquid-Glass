@@ -25,13 +25,13 @@ const ASPECT = 300 / 180; // the KDE widget's default size
 
 // Digit fonts, in the order of the settings combo (KDE's glyphFont index).
 export const GLYPH_FONTS = [
-    {family: 'SF Pro - Soft', weight: Pango.Weight.NORMAL},
-    {family: 'SF Pro Rounded', weight: Pango.Weight.SEMIBOLD},
-    {family: 'SF Pro - Rails', weight: Pango.Weight.NORMAL},
-    {family: 'New York Extra Large', weight: Pango.Weight.ULTRABOLD},
-    {family: 'SF Pro - Stencil', weight: Pango.Weight.NORMAL},
+    {family: 'Inter', weight: Pango.Weight.NORMAL},
+    {family: 'Open Runde', weight: Pango.Weight.SEMIBOLD},
+    {family: 'Barlow Condensed', weight: Pango.Weight.SEMIBOLD},
+    {family: 'Newsreader', weight: Pango.Weight.ULTRABOLD},
+    {family: 'Big Shoulders Stencil Display', weight: Pango.Weight.BOLD},
 ];
-// The date line always uses the soft font.
+// The date line always uses the first (soft) font.
 const DAY_FONT = GLYPH_FONTS[0];
 
 function makeLayout(cr, text, font, size, letterSpacing) {
