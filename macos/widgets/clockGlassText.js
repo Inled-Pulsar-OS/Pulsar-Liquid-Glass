@@ -24,9 +24,12 @@ const PREFIX = 'clock-glass-text';
 const ASPECT = 300 / 180; // the KDE widget's default size
 
 // Digit fonts, in the order of the settings combo (KDE's glyphFont index).
+// Soft (the default) is Open Runde Semibold: round terminals and the same
+// stroke weight as the reference look (selected by silhouette comparison
+// against the rounded sans designs).
 export const GLYPH_FONTS = [
-    {family: 'Inter', weight: Pango.Weight.NORMAL},
     {family: 'Open Runde', weight: Pango.Weight.SEMIBOLD},
+    {family: 'Open Runde', weight: Pango.Weight.BOLD},
     {family: 'Barlow Condensed', weight: Pango.Weight.SEMIBOLD},
     {family: 'Newsreader', weight: Pango.Weight.ULTRABOLD},
     {family: 'Big Shoulders Stencil Display', weight: Pango.Weight.BOLD},
@@ -106,7 +109,7 @@ class GlassTextClock extends DesktopWidget {
         const requested = Math.min(w * 0.42, h * 0.62);
         const available = Math.max(40, w * 0.86);
         const widthAt = size => {
-            const spacing = -size * 0.02;
+            const spacing = 0;
             const hw = makeLayout(cr, hours, font, size, spacing).get_pixel_extents()[1].width;
             const mw = makeLayout(cr, minutes, font, size, spacing).get_pixel_extents()[1].width;
             return hw + mw + Math.max(3, Math.round(size * 0.11)) + 2 * size * 0.10;
@@ -115,9 +118,9 @@ class GlassTextClock extends DesktopWidget {
         const size = natural > available ? requested * available / natural : requested;
 
         const daySize = size * 0.22;
-        const dayLayout = makeLayout(cr, day, DAY_FONT, daySize, -daySize * 0.01);
-        const hourLayout = makeLayout(cr, hours, font, size, -size * 0.02);
-        const minuteLayout = makeLayout(cr, minutes, font, size, -size * 0.02);
+        const dayLayout = makeLayout(cr, day, DAY_FONT, daySize, daySize * 0.01);
+        const hourLayout = makeLayout(cr, hours, font, size, 0);
+        const minuteLayout = makeLayout(cr, minutes, font, size, 0);
         const [, dayRect] = dayLayout.get_pixel_extents();
         const [, hourRect] = hourLayout.get_pixel_extents();
         const [, minuteRect] = minuteLayout.get_pixel_extents();
