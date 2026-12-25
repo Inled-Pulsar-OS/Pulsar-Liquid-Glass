@@ -192,8 +192,14 @@ cogl_color_out = lg_glass(cogl_sampler0, (cogl_tex_coord_in[0].xy - lg_frame.xy)
     cogl_color_in.a;
 `;
 
+// GObject.registerClass() may only run once per class name: cache the registered class, otherwise the
+// second effect created (e.g. after an extension reload) throws "Type name ... is already registered".
+let _RegisteredEffect = null;
+
 function createLiquidGlassEffect() {
     if (Shell.GLSLEffect) {
+        if (_RegisteredEffect)
+            return new _RegisteredEffect();
         const EffectClass = class extends Shell.GLSLEffect {
             _init() {
                 super._init();
@@ -210,8 +216,8 @@ function createLiquidGlassEffect() {
                 this.set_uniform_float(this._locations[name], values.length, values);
             }
         };
-        const Registered = GObject.registerClass(EffectClass);
-        return new Registered();
+        _RegisteredEffect = GObject.registerClass(EffectClass);
+        return new _RegisteredEffect();
     }
 
     const snippet = Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, DECLARATIONS, CODE);
