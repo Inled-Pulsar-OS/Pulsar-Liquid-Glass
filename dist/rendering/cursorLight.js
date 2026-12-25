@@ -6,16 +6,26 @@
 // Editing this file needs a session restart, not just disable/enable: the shell
 // keeps the extension's module graph in memory.
 import GLib from 'gi://GLib';
+import Clutter from 'gi://Clutter';
 import { forEachGlass } from '../diagnostics/glass.js';
 
 // ~30 Hz. Twice that would look no smoother on a rim and cost twice the paints.
 const INTERVAL_MS = 33;
+// With the pointer and the set of glasses unchanged for QUIET_TICKS ticks the
+// poll backs off to SLOW_MS; a motion event reaching the stage, or a change seen
+// by the slow poll (a menu holding a grab), brings the fast poll back. An idle
+// desktop then wakes the shell ~4 times a second instead of 30.
+const SLOW_MS = 250;
+const QUIET_TICKS = 15;
 // Reach of the highlight, in shader pixels.
 const RADIUS_PX = 170.0;
 // How far outside its own box a glass keeps receiving updates, in uv units.
 const MARGIN = 0.15;
 
 let _timerId = 0;
+let _motionId = 0;
+let _quiet = 0;
+let _slow = false;
 let _settingsId = 0;
 let _settings = null;
 let _enabled = true;
@@ -68,21 +78,44 @@ function _apply(px, py) {
     }
 }
 
+function _schedule(ms) {
+    _timerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
+        _timerId = 0;
+        const changed = _tick();
+        _quiet = changed ? 0 : _quiet + 1;
+        _slow = _quiet >= QUIET_TICKS;
+        _schedule(_slow ? SLOW_MS : INTERVAL_MS);
+        return GLib.SOURCE_REMOVE;
+    });
+}
+
+// Returns true when the pointer or the number of glasses changed.
 function _tick() {
     if (!_enabled)
-        return GLib.SOURCE_CONTINUE;
+        return false;
     const [px, py] = global.get_pointer();
     // A popup opening under a still pointer has a new surface to place, so a
     // change in the number of live glasses counts as movement too.
     let count = 0;
     forEachGlass(() => { count++; });
     if (px === _lastPx && py === _lastPy && count === _lastCount)
-        return GLib.SOURCE_CONTINUE;
+        return false;
     _lastPx = px;
     _lastPy = py;
     _lastCount = count;
     _apply(px, py);
-    return GLib.SOURCE_CONTINUE;
+    return true;
+}
+
+// A motion event reached the stage: leave the slow poll right away.
+function _wake() {
+    if (!_slow || !_timerId)
+        return;
+    _slow = false;
+    _quiet = 0;
+    GLib.Source.remove(_timerId);
+    _timerId = 0;
+    _schedule(INTERVAL_MS);
 }
 
 function _readSetting() {
@@ -115,13 +148,32 @@ export function startCursorLight(settings) {
     _lastPx = Number.NEGATIVE_INFINITY;
     _lastPy = Number.NEGATIVE_INFINITY;
     _lastCount = -1;
-    _timerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, INTERVAL_MS, _tick);
+    _quiet = 0;
+    _slow = false;
+    try {
+        _motionId = global.stage.connect('captured-event', (_stage, event) => {
+            if (event.type() === Clutter.EventType.MOTION)
+                _wake();
+            return Clutter.EVENT_PROPAGATE;
+        });
+    }
+    catch (e) {
+    }
+    _schedule(INTERVAL_MS);
 }
 
 export function stopCursorLight() {
     if (_timerId) {
         GLib.Source.remove(_timerId);
         _timerId = 0;
+    }
+    if (_motionId) {
+        try {
+            global.stage.disconnect(_motionId);
+        }
+        catch (e) {
+        }
+        _motionId = 0;
     }
     if (_settingsId) {
         _settings?.disconnect(_settingsId);
