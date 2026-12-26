@@ -1,7 +1,7 @@
 // Hello: the smallest useful Pulsar WidgetKit widget (apiVersion 2).
 //
 // The host (desktop or Notification Centre) draws the card, the glass and handles dragging. This file only
-// builds an actor, keeps it up to date and cleans up after itself. Reference: docs/widgetkit/host-api.md.
+// builds an actor, keeps it up to date and cleans up after itself. Reference: docs/host-api.md.
 
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';

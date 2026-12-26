@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://inled.es/pulsar/widgetkit/index.schema.json",
   "title": "Pulsar WidgetKit catalogue (index.json), indexVersion 1",
-  "description": "A static file listing widgets and where to download them. Serve it over HTTPS from anywhere (a web server, GitHub Pages or Releases). URLs may be relative to the index. Every version carries the SHA-256 of its .pulsarwidget file and the client refuses a download that does not match. See docs/widgetkit/distribution.md.",
+  "description": "A static file listing widgets and where to download them. Serve it over HTTPS from anywhere (a web server, GitHub Pages or Releases). URLs may be relative to the index. Every version carries the SHA-256 of its .pulsarwidget file and the client refuses a download that does not match. See docs/distribution.md.",
   "type": "object",
   "required": ["indexVersion", "widgets"],
   "additionalProperties": false,

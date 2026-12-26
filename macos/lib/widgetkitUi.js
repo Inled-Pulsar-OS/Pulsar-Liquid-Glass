@@ -3,7 +3,7 @@
 //
 // Built with plain St and the shell's own ModalDialog, Slider and Switch, no custom drawing. All decisions
 // (what a value may be, defaults, what a permission means) come from widgetkitCore.js; values are stored through
-// SettingsStore, so a change here reaches every running instance of the widget at once (docs/widgetkit/settings.md).
+// SettingsStore, so a change here reaches every running instance of the widget at once (pulsar-widgetkit docs/settings.md).
 
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';

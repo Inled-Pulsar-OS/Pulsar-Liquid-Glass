@@ -1,4 +1,4 @@
-// The host APIs a widget can only reach through a declared and consented permission (docs/widgetkit/permissions.md):
+// The host APIs a widget can only reach through a declared and consented permission (pulsar-widgetkit docs/permissions.md):
 //   network -> host.http      exec -> host.exec        filesystem-read -> host.readFile
 //   notifications -> host.notify      open-url -> host.openUrl      launch-app -> host.launchApp
 //

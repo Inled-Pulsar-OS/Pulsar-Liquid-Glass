@@ -1,4 +1,4 @@
-// Pulsar WidgetKit loader (docs/widgetkit/spec-v2.md): finds and validates packages, builds the `host` object a
+// Pulsar WidgetKit loader (pulsar-widgetkit docs/spec-v2.md): finds and validates packages, builds the `host` object a
 // widget's create(host) receives, and keeps whatever a widget does inside it.
 //
 //   /usr/share/pulsar-widgets/<id>/       (system packages)

@@ -1,4 +1,4 @@
-// A WidgetKit package (docs/widgetkit/spec-v2.md) on the desktop.
+// A WidgetKit package (pulsar-widgetkit docs/spec-v2.md) on the desktop.
 //
 // The host side of the spec: this class provides the Liquid Glass backdrop,
 // dragging and the `host` object; PluginRuntime (lib/widgetkit.js) runs the

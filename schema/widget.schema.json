@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://inled.es/pulsar/widgetkit/widget.schema.json",
   "title": "Pulsar WidgetKit manifest (widget.json), apiVersion 2",
-  "description": "Describes a v2 manifest. The host loader is more lenient than this schema in one way only: unknown top-level fields are ignored by the loader but rejected here (use an x- prefix for your own fields). Rules a schema cannot express (folder name equals id, the default size is one of sizes, defaults lie inside min/max, choice defaults are options, minApi not newer than the host, files exist) are checked by `pulsar-widget validate` and by the loader. See docs/widgetkit/spec-v2.md.",
+  "description": "Describes a v2 manifest. The host loader is more lenient than this schema in one way only: unknown top-level fields are ignored by the loader but rejected here (use an x- prefix for your own fields). Rules a schema cannot express (folder name equals id, the default size is one of sizes, defaults lie inside min/max, choice defaults are options, minApi not newer than the host, files exist) are checked by `pulsar-widget validate` and by the loader. See docs/spec-v2.md.",
   "type": "object",
   "required": ["apiVersion", "id", "name", "version", "hosts"],
   "additionalProperties": false,
@@ -95,7 +95,7 @@
       "maxLength": 200,
       "pattern": "^(network(:(\\*\\.)?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*)?|exec:([A-Za-z0-9][A-Za-z0-9._+-]{0,63}|/[A-Za-z0-9._+/-]{1,200})|filesystem-(read|write):(~|/)[^\\u0000-\\u001f]*|dbus:(session|system):[A-Za-z_][A-Za-z0-9_-]*(\\.[A-Za-z_][A-Za-z0-9_-]*)+(\\.\\*)?|gsettings:[A-Za-z0-9_.-]{3,120}|notifications|open-url|launch-app:[A-Za-z0-9._-]{1,100})$",
       "not": { "pattern": "(^|/)\\.\\.(/|$)|//" },
-      "description": "network | network:<host> | exec:<command> | filesystem-read:<path> | filesystem-write:<path> | dbus:<session|system>:<name> | gsettings:<schema> | notifications | open-url | launch-app:<desktop-id>. Semantics: docs/widgetkit/permissions.md."
+      "description": "network | network:<host> | exec:<command> | filesystem-read:<path> | filesystem-write:<path> | dbus:<session|system>:<name> | gsettings:<schema> | notifications | open-url | launch-app:<desktop-id>. Semantics: docs/permissions.md."
     },
     "setting": {
       "type": "object",

@@ -1,7 +1,7 @@
 // Smoke test of macos/lib/widgetkitUi.js against stand-ins for the shell toolkit (tests/widgetkit/mock/).
 // It proves the editor builds a control per setting type, that using a control reaches the SettingsStore with
 // validation, that Reset/Done/Allow work, and that nothing throws. It cannot prove the real St/ModalDialog look or
-// behave right: that is the live checklist in docs/widgetkit/README.md.
+// behave right: that is the live checklist in pulsar-widgetkit docs/testing.md.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 

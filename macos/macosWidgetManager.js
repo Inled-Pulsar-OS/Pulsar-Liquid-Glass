@@ -41,7 +41,7 @@ export class MacosWidgetManager {
         this._extension = extension;
         this._settings = settings;
         this._widgets = new Map();
-        // WidgetKit packages (docs/widgetkit/spec-v2.md): found on disk, placed by 'plugin-widgets'.
+        // WidgetKit packages (pulsar-widgetkit docs/spec-v2.md): found on disk, placed by 'plugin-widgets'.
         this._plugins = new Map();
         this._pluginWidgets = new Map();
         this._watcher = null;

@@ -1,4 +1,4 @@
-// Pulsar WidgetKit core: the pure rules of the specification (docs/widgetkit/spec-v2.md).
+// Pulsar WidgetKit core: the pure rules of the specification (pulsar-widgetkit docs/spec-v2.md).
 //
 // No imports on purpose. This file knows nothing about GNOME Shell, GLib or the disk, so it runs unchanged
 // under the shell, `gjs -m` and `node`, and is covered by tests/widgetkit/ without a desktop session.

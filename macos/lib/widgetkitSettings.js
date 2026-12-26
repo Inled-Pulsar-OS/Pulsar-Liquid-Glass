@@ -1,5 +1,5 @@
 // WidgetKit state on disk: per-widget settings, private storage, host-level state and the consent record.
-// (docs/widgetkit/settings.md, docs/widgetkit/host-api.md). GLib/Gio only: no GNOME Shell imports, so it runs
+// (pulsar-widgetkit docs/settings.md, pulsar-widgetkit docs/host-api.md). GLib/Gio only: no GNOME Shell imports, so it runs
 // under `gjs -m` and is covered by tests/widgetkit/ (set XDG_CONFIG_HOME / XDG_STATE_HOME to a temp dir).
 //
 //   settings   ~/.config/pulsar-widgets/<id>/settings.json   user choices for the keys the manifest declares
