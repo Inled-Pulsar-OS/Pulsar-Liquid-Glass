@@ -2086,3 +2086,95 @@ msgstr ""
 #: preferences/windows.js:333
 msgid "Window list unavailable"
 msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Edit Widget…"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Connect to any server on the internet"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Show notifications"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Open web links in your browser"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Connect to %s"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Run the program %s"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Read files under %s"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Write files under %s (declared, not enforced)"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Use D-Bus service %s (declared, not enforced)"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Read or change the settings %s (declared, not enforced)"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Start the application %s"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Size on the desktop"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Permissions"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "This widget uses the older manifest format: its permissions are only informational."
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Installed by a system package, so these are allowed."
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "You allowed these permissions."
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Not allowed yet: the features that need them stay off."
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Nothing here needs your approval."
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Revoke"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Allow"
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Widgets are not sandboxed: they run inside the desktop with your privileges. Only allow widgets you trust."
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "This widget has nothing to configure."
+msgstr ""
+
+#: macos/lib/widgetkitUi.js
+msgid "Reset to defaults"
+msgstr ""

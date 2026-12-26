@@ -1,4 +1,1 @@
-{
-  "greeting": "Hola",
-  "ticks": "Actualizaciones: %s"
-}
+{ "name": "Hola", "greeting": "Hola", "launches": "Iniciado %s veces" }

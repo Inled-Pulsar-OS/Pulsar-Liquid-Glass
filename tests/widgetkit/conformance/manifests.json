@@ -1,0 +1,10423 @@
+{
+ "note": "Shared by the JS core tests and the Python CLI tests. valid: the loader accepts it; errorPaths: the exact set of error paths; schema: optional; \"fail\" = the published JSON Schema is stricter than the loader, \"pass\" = the schema cannot express the rule (cross-field), only the validators catch it.",
+ "cases": [
+  {
+   "name": "v2 full",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 minimal",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "version": "1.0.0",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     }
+    }
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 dual manifest (spec 1 alias)",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "spec": 1
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 spec alias must be 1",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "spec": 2
+   },
+   "valid": false,
+   "errorPaths": [
+    "spec"
+   ]
+  },
+  {
+   "name": "v2 id uppercase",
+   "dirName": "Org.Example.Hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "Org.Example.Hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "id"
+   ]
+  },
+  {
+   "name": "v2 id one label",
+   "dirName": "hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "id"
+   ]
+  },
+  {
+   "name": "v2 id starts with digit",
+   "dirName": "1org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "1org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "id"
+   ]
+  },
+  {
+   "name": "v2 id trailing hyphen label",
+   "dirName": "org.example.hello-",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello-",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "id"
+   ]
+  },
+  {
+   "name": "v2 id with underscore",
+   "dirName": "org.example.hello_world",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello_world",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "id"
+   ]
+  },
+  {
+   "name": "v2 id with path separator",
+   "dirName": "x",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example/../x",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "id"
+   ]
+  },
+  {
+   "name": "v2 id too long",
+   "dirName": "x",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "id"
+   ]
+  },
+  {
+   "name": "v2 id different from folder",
+   "dirName": "org.example.other",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "id"
+   ],
+   "schema": "pass"
+  },
+  {
+   "name": "v2 missing name",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "name"
+   ]
+  },
+  {
+   "name": "v2 name empty string",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": "",
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "name"
+   ]
+  },
+  {
+   "name": "v2 name bad language key",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "EN": "x"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "name.EN"
+   ]
+  },
+  {
+   "name": "v2 name string ok",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": "Hello",
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 version missing",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "version"
+   ]
+  },
+  {
+   "name": "v2 version not semver",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "version"
+   ]
+  },
+  {
+   "name": "v2 version prerelease",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0-beta.1+build5",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 version leading zero",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "01.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "version"
+   ]
+  },
+  {
+   "name": "v2 homepage http",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "homepage": "http://example.org"
+   },
+   "valid": false,
+   "errorPaths": [
+    "homepage"
+   ]
+  },
+  {
+   "name": "v2 homepage https",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "homepage": "https://example.org/w"
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 license missing is a warning",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 minApi satisfied",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "minApi": "2.0"
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 minApi too new",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "minApi": "2.9"
+   },
+   "valid": false,
+   "errorPaths": [
+    "minApi"
+   ],
+   "schema": "pass"
+  },
+  {
+   "name": "v2 minApi wrong major",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "minApi": "1.0"
+   },
+   "valid": false,
+   "errorPaths": [
+    "minApi"
+   ],
+   "schema": "pass"
+  },
+  {
+   "name": "v2 minApi malformed",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "minApi": "two"
+   },
+   "valid": false,
+   "errorPaths": [
+    "minApi"
+   ]
+  },
+  {
+   "name": "v2 unknown category",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "games",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "category"
+   ]
+  },
+  {
+   "name": "v2 refreshInterval 0",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "refreshInterval": 0
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 refreshInterval negative",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "refreshInterval": -1
+   },
+   "valid": false,
+   "errorPaths": [
+    "refreshInterval"
+   ]
+  },
+  {
+   "name": "v2 refreshInterval too large",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "refreshInterval": 4000
+   },
+   "valid": false,
+   "errorPaths": [
+    "refreshInterval"
+   ]
+  },
+  {
+   "name": "v2 refreshInterval float",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "refreshInterval": 1.5
+   },
+   "valid": false,
+   "errorPaths": [
+    "refreshInterval"
+   ]
+  },
+  {
+   "name": "v2 unknown top-level field is a warning",
+   "dirName": "org.example.hello",
+   "schema": "fail",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "colour": "red"
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 x- extension field",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ],
+    "x-note": "ok"
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 entry traversal",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "../evil.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "entry"
+   ]
+  },
+  {
+   "name": "v2 entry subdir",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "lib/widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "entry"
+   ]
+  },
+  {
+   "name": "v2 entry not js",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.sh",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "entry"
+   ]
+  },
+  {
+   "name": "v2 entry mjs",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.mjs",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 hosts missing",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts"
+   ]
+  },
+  {
+   "name": "v2 hosts empty",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {},
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts"
+   ]
+  },
+  {
+   "name": "v2 hosts unknown key",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     },
+     "menubar": {}
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts.menubar"
+   ]
+  },
+  {
+   "name": "v2 hosts cc is a warning",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     },
+     "cc": {}
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 desktop size too small",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       50,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts.desktop.size"
+   ]
+  },
+  {
+   "name": "v2 desktop size too large",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       1300
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts.desktop.size"
+   ]
+  },
+  {
+   "name": "v2 desktop size string",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": "big"
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts.desktop.size"
+   ]
+  },
+  {
+   "name": "v2 desktop sizes ok",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ],
+      "sizes": [
+       [
+        200,
+        140
+       ],
+       [
+        300,
+        200
+       ]
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 desktop sizes must contain default",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ],
+      "sizes": [
+       [
+        300,
+        200
+       ],
+       [
+        400,
+        300
+       ]
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts.desktop.size"
+   ],
+   "schema": "pass"
+  },
+  {
+   "name": "v2 desktop sizes duplicate",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ],
+      "sizes": [
+       [
+        200,
+        140
+       ],
+       [
+        200,
+        140
+       ]
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts.desktop.sizes"
+   ]
+  },
+  {
+   "name": "v2 desktop sizes item bad",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ],
+      "sizes": [
+       [
+        200,
+        140
+       ],
+       [
+        10,
+        10
+       ]
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts.desktop.sizes[1]"
+   ]
+  },
+  {
+   "name": "v2 desktop unknown property",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ],
+      "resizable": true
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts.desktop.resizable"
+   ]
+  },
+  {
+   "name": "v2 nc full",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "full"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 nc array",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": [
+       146,
+       146
+      ]
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 nc bad size",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "huge"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts.nc.size"
+   ]
+  },
+  {
+   "name": "v2 nc without size",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {}
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 only nc",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 permissions all kinds",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     "network",
+     "network:api.example.org",
+     "network:*.example.org",
+     "exec:codexbar",
+     "exec:/usr/bin/foo",
+     "filesystem-read:~/.config/foo",
+     "filesystem-read:/etc/os-release",
+     "filesystem-write:~/.cache/foo",
+     "dbus:session:org.mpris.MediaPlayer2.*",
+     "dbus:system:org.freedesktop.UPower",
+     "gsettings:org.gnome.desktop.interface",
+     "notifications",
+     "open-url",
+     "launch-app:org.gnome.Calculator"
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 permission unknown",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     "root"
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions[0]"
+   ]
+  },
+  {
+   "name": "v2 permission legacy gsettings form",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     "gsettings:org.x.y (read)"
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions[0]"
+   ]
+  },
+  {
+   "name": "v2 permission exec without arg",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     "exec"
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions[0]"
+   ]
+  },
+  {
+   "name": "v2 permission exec with shell",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     "exec:sh -c rm"
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions[0]"
+   ]
+  },
+  {
+   "name": "v2 permission path traversal",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     "filesystem-read:~/../etc"
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions[0]"
+   ]
+  },
+  {
+   "name": "v2 permission relative path",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     "filesystem-read:etc/passwd"
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions[0]"
+   ]
+  },
+  {
+   "name": "v2 permission notifications with arg",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     "notifications:all"
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions[0]"
+   ]
+  },
+  {
+   "name": "v2 permission bad hostname",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     "network:http://x.org"
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions[0]"
+   ]
+  },
+  {
+   "name": "v2 permission duplicate",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     "network",
+     "network"
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions[1]"
+   ]
+  },
+  {
+   "name": "v2 permission not a string",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     3
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions[0]"
+   ]
+  },
+  {
+   "name": "v2 permissions not array",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": "network",
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions"
+   ]
+  },
+  {
+   "name": "v2 permissions too many",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [
+     "exec:tool0",
+     "exec:tool1",
+     "exec:tool2",
+     "exec:tool3",
+     "exec:tool4",
+     "exec:tool5",
+     "exec:tool6",
+     "exec:tool7",
+     "exec:tool8",
+     "exec:tool9",
+     "exec:tool10",
+     "exec:tool11",
+     "exec:tool12",
+     "exec:tool13",
+     "exec:tool14",
+     "exec:tool15",
+     "exec:tool16",
+     "exec:tool17",
+     "exec:tool18",
+     "exec:tool19",
+     "exec:tool20",
+     "exec:tool21",
+     "exec:tool22",
+     "exec:tool23",
+     "exec:tool24",
+     "exec:tool25",
+     "exec:tool26",
+     "exec:tool27",
+     "exec:tool28",
+     "exec:tool29",
+     "exec:tool30",
+     "exec:tool31",
+     "exec:tool32"
+    ],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "permissions"
+   ]
+  },
+  {
+   "name": "v2 settings not array",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": {}
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings"
+   ]
+  },
+  {
+   "name": "v2 settings duplicate key",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "show24h",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[1].key"
+   ],
+   "schema": "pass"
+  },
+  {
+   "name": "v2 settings bad key",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "Show-24",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[0].key"
+   ]
+  },
+  {
+   "name": "v2 settings unknown type",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "slider",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[0].type"
+   ]
+  },
+  {
+   "name": "v2 settings missing default",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      }
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[0].default"
+   ]
+  },
+  {
+   "name": "v2 settings missing label",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[0].label"
+   ]
+  },
+  {
+   "name": "v2 settings bool default wrong",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": "yes"
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[0].default"
+   ]
+  },
+  {
+   "name": "v2 settings int default out of range",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 99
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[1].default"
+   ],
+   "schema": "pass"
+  },
+  {
+   "name": "v2 settings int default float",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 12.5
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[1].default"
+   ]
+  },
+  {
+   "name": "v2 settings int min >= max",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 50,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[1].min"
+   ],
+   "schema": "pass"
+  },
+  {
+   "name": "v2 settings int without range",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[1].min"
+   ]
+  },
+  {
+   "name": "v2 settings int step zero",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20,
+      "step": 0
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[1].step"
+   ]
+  },
+  {
+   "name": "v2 settings number default out of range",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 2
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[2].default"
+   ],
+   "schema": "pass"
+  },
+  {
+   "name": "v2 settings choice default not option",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "k",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[3].default"
+   ],
+   "schema": "pass"
+  },
+  {
+   "name": "v2 settings choice one option",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": "C"
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[3].options"
+   ]
+  },
+  {
+   "name": "v2 settings choice duplicate value",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "c",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[3].options[1].value"
+   ],
+   "schema": "pass"
+  },
+  {
+   "name": "v2 settings choice option extra key",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        },
+        "icon": "x"
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[3].options[0].icon"
+   ]
+  },
+  {
+   "name": "v2 settings choice option without label",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c"
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[3].options[0].label"
+   ]
+  },
+  {
+   "name": "v2 settings text too long default",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[4].default"
+   ],
+   "schema": "pass"
+  },
+  {
+   "name": "v2 settings text maxLength huge",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 99999,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[4].maxLength"
+   ]
+  },
+  {
+   "name": "v2 settings text empty default ok",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 settings color bad",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "blue"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[5].default"
+   ]
+  },
+  {
+   "name": "v2 settings color with alpha",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0a84ff80"
+     }
+    ]
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v2 settings extra property",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "show24h",
+      "type": "bool",
+      "label": {
+       "en": "24-hour"
+      },
+      "default": true,
+      "min": 0
+     },
+     {
+      "key": "size",
+      "type": "int",
+      "label": {
+       "en": "Size"
+      },
+      "min": 10,
+      "max": 40,
+      "default": 20
+     },
+     {
+      "key": "scale",
+      "type": "number",
+      "label": {
+       "en": "Scale"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+     },
+     {
+      "key": "units",
+      "type": "choice",
+      "label": {
+       "en": "Units"
+      },
+      "default": "c",
+      "options": [
+       {
+        "value": "c",
+        "label": {
+         "en": "Celsius"
+        }
+       },
+       {
+        "value": "f",
+        "label": {
+         "en": "Fahrenheit"
+        }
+       }
+      ]
+     },
+     {
+      "key": "city",
+      "type": "text",
+      "label": {
+       "en": "City"
+      },
+      "default": "Madrid",
+      "maxLength": 40,
+      "placeholder": {
+       "en": "City"
+      }
+     },
+     {
+      "key": "tint",
+      "type": "color",
+      "label": {
+       "en": "Tint"
+      },
+      "default": "#0A84FF"
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings[0].min"
+   ]
+  },
+  {
+   "name": "v2 settings too many",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 2,
+    "id": "org.example.hello",
+    "name": {
+     "en": "Hello",
+     "es": "Hola"
+    },
+    "description": {
+     "en": "A greeting."
+    },
+    "version": "1.0.0",
+    "author": "A <a@example.org>",
+    "license": "GPL-3.0-or-later",
+    "entry": "widget.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     },
+     "nc": {
+      "size": "half"
+     }
+    },
+    "category": "clock",
+    "permissions": [],
+    "settings": [
+     {
+      "key": "k0",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k1",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k2",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k3",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k4",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k5",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k6",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k7",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k8",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k9",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k10",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k11",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k12",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k13",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k14",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k15",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k16",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k17",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k18",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k19",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k20",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k21",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k22",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k23",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k24",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k25",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k26",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k27",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k28",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k29",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k30",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k31",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     },
+     {
+      "key": "k32",
+      "type": "bool",
+      "label": "x",
+      "default": false
+     }
+    ]
+   },
+   "valid": false,
+   "errorPaths": [
+    "settings"
+   ]
+  },
+  {
+   "name": "v2 not an object",
+   "dirName": "org.example.hello",
+   "manifest": [],
+   "valid": false,
+   "errorPaths": [
+    ""
+   ]
+  },
+  {
+   "name": "no version marker",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "id": "org.example.hello",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     }
+    }
+   },
+   "valid": false,
+   "errorPaths": [
+    "apiVersion"
+   ]
+  },
+  {
+   "name": "apiVersion from the future",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 3,
+    "id": "org.example.hello",
+    "hosts": {}
+   },
+   "valid": false,
+   "errorPaths": [
+    "apiVersion"
+   ]
+  },
+  {
+   "name": "apiVersion not integer",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": "2",
+    "id": "org.example.hello"
+   },
+   "valid": false,
+   "errorPaths": [
+    "apiVersion"
+   ]
+  },
+  {
+   "name": "v1 minimal",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "spec": 1,
+    "id": "org.example.hello",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     }
+    }
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v1 full legacy",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "spec": 1,
+    "id": "org.example.hello",
+    "name": {
+     "en": "x"
+    },
+    "version": "whatever",
+    "hosts": {
+     "desktop": {
+      "size": [
+       230,
+       170
+      ],
+      "resizable": false
+     },
+     "nc": {
+      "size": "full"
+     }
+    },
+    "category": "whatever",
+    "permissions": [
+     "exec:codexbar",
+     "gsettings:org.x.y (read)"
+    ],
+    "extra": 1
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v1 unknown host ignored",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "spec": 1,
+    "id": "org.example.hello",
+    "hosts": {
+     "cc": {},
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     }
+    }
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v1 spec 2 without apiVersion",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "spec": 2,
+    "id": "org.example.hello",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     }
+    }
+   },
+   "valid": false,
+   "errorPaths": [
+    "spec"
+   ]
+  },
+  {
+   "name": "v1 bad id",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "spec": 1,
+    "id": "Hello",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     }
+    }
+   },
+   "valid": false,
+   "errorPaths": [
+    "id"
+   ]
+  },
+  {
+   "name": "v1 id with digits first label ok",
+   "dirName": "1.2",
+   "manifest": {
+    "spec": 1,
+    "id": "1.2",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     }
+    }
+   },
+   "valid": true,
+   "errorPaths": []
+  },
+  {
+   "name": "v1 hosts missing",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "spec": 1,
+    "id": "org.example.hello"
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts"
+   ]
+  },
+  {
+   "name": "v1 desktop size bad",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "spec": 1,
+    "id": "org.example.hello",
+    "hosts": {
+     "desktop": {
+      "size": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts.desktop.size"
+   ]
+  },
+  {
+   "name": "v1 nc bad",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "spec": 1,
+    "id": "org.example.hello",
+    "hosts": {
+     "nc": {
+      "size": "x"
+     }
+    }
+   },
+   "valid": false,
+   "errorPaths": [
+    "hosts.nc.size"
+   ]
+  },
+  {
+   "name": "v1 entry traversal",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "spec": 1,
+    "id": "org.example.hello",
+    "entry": "../x.js",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     }
+    }
+   },
+   "valid": false,
+   "errorPaths": [
+    "entry"
+   ]
+  },
+  {
+   "name": "apiVersion 1 explicit",
+   "dirName": "org.example.hello",
+   "manifest": {
+    "apiVersion": 1,
+    "id": "org.example.hello",
+    "hosts": {
+     "desktop": {
+      "size": [
+       200,
+       140
+      ]
+     }
+    }
+   },
+   "valid": true,
+   "errorPaths": []
+  }
+ ]
+}

@@ -2090,3 +2090,95 @@ msgstr "Откройте окно приложения, и оно появитс
 #: preferences/windows.js:333
 msgid "Window list unavailable"
 msgstr "Список окон недоступен"
+
+#: macos/lib/widgetkitUi.js
+msgid "Edit Widget…"
+msgstr "Изменить виджет…"
+
+#: macos/lib/widgetkitUi.js
+msgid "Connect to any server on the internet"
+msgstr "Подключаться к любому серверу в интернете"
+
+#: macos/lib/widgetkitUi.js
+msgid "Show notifications"
+msgstr "Показывать уведомления"
+
+#: macos/lib/widgetkitUi.js
+msgid "Open web links in your browser"
+msgstr "Открывать веб-ссылки в браузере"
+
+#: macos/lib/widgetkitUi.js
+msgid "Connect to %s"
+msgstr "Подключаться к %s"
+
+#: macos/lib/widgetkitUi.js
+msgid "Run the program %s"
+msgstr "Запускать программу %s"
+
+#: macos/lib/widgetkitUi.js
+msgid "Read files under %s"
+msgstr "Читать файлы в %s"
+
+#: macos/lib/widgetkitUi.js
+msgid "Write files under %s (declared, not enforced)"
+msgstr "Записывать файлы в %s (объявлено, не принуждается)"
+
+#: macos/lib/widgetkitUi.js
+msgid "Use D-Bus service %s (declared, not enforced)"
+msgstr "Использовать службу D-Bus %s (объявлено, не принуждается)"
+
+#: macos/lib/widgetkitUi.js
+msgid "Read or change the settings %s (declared, not enforced)"
+msgstr "Читать или менять настройки %s (объявлено, не принуждается)"
+
+#: macos/lib/widgetkitUi.js
+msgid "Start the application %s"
+msgstr "Запускать приложение %s"
+
+#: macos/lib/widgetkitUi.js
+msgid "Size on the desktop"
+msgstr "Размер на рабочем столе"
+
+#: macos/lib/widgetkitUi.js
+msgid "Permissions"
+msgstr "Разрешения"
+
+#: macos/lib/widgetkitUi.js
+msgid "This widget uses the older manifest format: its permissions are only informational."
+msgstr "Этот виджет использует старый формат манифеста: его разрешения носят лишь информационный характер."
+
+#: macos/lib/widgetkitUi.js
+msgid "Installed by a system package, so these are allowed."
+msgstr "Установлен системным пакетом, поэтому разрешено."
+
+#: macos/lib/widgetkitUi.js
+msgid "You allowed these permissions."
+msgstr "Вы разрешили эти права."
+
+#: macos/lib/widgetkitUi.js
+msgid "Not allowed yet: the features that need them stay off."
+msgstr "Пока не разрешено: функции, которым они нужны, остаются выключенными."
+
+#: macos/lib/widgetkitUi.js
+msgid "Nothing here needs your approval."
+msgstr "Здесь ничего не требует вашего одобрения."
+
+#: macos/lib/widgetkitUi.js
+msgid "Revoke"
+msgstr "Отозвать"
+
+#: macos/lib/widgetkitUi.js
+msgid "Allow"
+msgstr "Разрешить"
+
+#: macos/lib/widgetkitUi.js
+msgid "Widgets are not sandboxed: they run inside the desktop with your privileges. Only allow widgets you trust."
+msgstr "Виджеты не изолированы: они работают внутри рабочего стола с вашими правами. Разрешайте только доверенные виджеты."
+
+#: macos/lib/widgetkitUi.js
+msgid "This widget has nothing to configure."
+msgstr "У этого виджета нет настроек."
+
+#: macos/lib/widgetkitUi.js
+msgid "Reset to defaults"
+msgstr "Сбросить к значениям по умолчанию"

@@ -1,4 +1,4 @@
-// A WidgetKit package (docs/widgetkit-spec.md) on the desktop.
+// A WidgetKit package (docs/widgetkit/spec-v2.md) on the desktop.
 //
 // The host side of the spec: this class provides the Liquid Glass backdrop,
 // dragging and the `host` object; PluginRuntime (lib/widgetkit.js) runs the
@@ -10,8 +10,12 @@ import GObject from 'gi://GObject';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+
 import {DesktopWidget} from '../lib/desktopWidget.js';
-import {PluginRuntime} from '../lib/widgetkit.js';
+import {PluginRuntime, openEditor, readHostState} from '../lib/widgetkit.js';
 
 const REFRESH_SECONDS = 5;
 const POSITIONS_KEY = 'plugin-widget-positions';
@@ -36,7 +40,9 @@ class PluginWidget extends DesktopWidget {
             theme: this._theme(),
             openPreferences: () => extension.openPreferences(),
             onFailure: () => this._showFailure(),
+            notify: (title, body) => Main.notify(title, body),
         });
+        this._addEditorItem();
         this._runtime.load().then(actor => {
             if (!actor || this._dead)
                 return;
@@ -48,6 +54,18 @@ class PluginWidget extends DesktopWidget {
             this._runtime?.refresh();
             return GLib.SOURCE_CONTINUE;
         });
+    }
+
+    // "Edit Widget…" on top of the common menu, only when there is something to edit: settings, several sizes or
+    // permissions to review. (The menu is built by the base class before this object knows its entry.)
+    _addEditorItem() {
+        const e = this._entry;
+        if (!e.settingsSchema.length && e.desktopSizes.length < 2 && !e.permissions.length)
+            return;
+        const item = new PopupMenu.PopupMenuItem(_('Edit Widget…'));
+        item.connect('activate', () => openEditor(e, {onSize: () => this._loadGeometry()}));
+        this._menu.addMenuItem(item, 0);
+        this._menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem(), 1);
     }
 
     _showFailure() {
@@ -78,8 +96,18 @@ class PluginWidget extends DesktopWidget {
         return [];
     }
 
+    // The size the manifest asks for, or the one the user picked in Edit Widget… among its `sizes`.
     readSize() {
-        return this._entry.desktopSize ?? [160, 160];
+        const e = this._entry;
+        if (e.desktopSizes.length > 1) {
+            try {
+                const saved = readHostState(e.id).desktopSize;
+                const match = e.desktopSizes.find(s => s[0] === saved?.[0] && s[1] === saved?.[1]);
+                if (match)
+                    return match;
+            } catch (err) {}
+        }
+        return e.desktopSize ?? [160, 160];
     }
 
     readPosition() {

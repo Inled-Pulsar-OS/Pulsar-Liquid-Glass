@@ -2085,3 +2085,95 @@ msgstr "Apri la finestra di un’applicazione e apparirà qui."
 #: preferences/windows.js:333
 msgid "Window list unavailable"
 msgstr "Elenco delle finestre non disponibile"
+
+#: macos/lib/widgetkitUi.js
+msgid "Edit Widget…"
+msgstr "Modifica widget…"
+
+#: macos/lib/widgetkitUi.js
+msgid "Connect to any server on the internet"
+msgstr "Connettersi a qualsiasi server su internet"
+
+#: macos/lib/widgetkitUi.js
+msgid "Show notifications"
+msgstr "Mostrare notifiche"
+
+#: macos/lib/widgetkitUi.js
+msgid "Open web links in your browser"
+msgstr "Aprire link web nel browser"
+
+#: macos/lib/widgetkitUi.js
+msgid "Connect to %s"
+msgstr "Connettersi a %s"
+
+#: macos/lib/widgetkitUi.js
+msgid "Run the program %s"
+msgstr "Eseguire il programma %s"
+
+#: macos/lib/widgetkitUi.js
+msgid "Read files under %s"
+msgstr "Leggere i file in %s"
+
+#: macos/lib/widgetkitUi.js
+msgid "Write files under %s (declared, not enforced)"
+msgstr "Scrivere file in %s (dichiarato, non imposto)"
+
+#: macos/lib/widgetkitUi.js
+msgid "Use D-Bus service %s (declared, not enforced)"
+msgstr "Usare il servizio D-Bus %s (dichiarato, non imposto)"
+
+#: macos/lib/widgetkitUi.js
+msgid "Read or change the settings %s (declared, not enforced)"
+msgstr "Leggere o modificare le impostazioni %s (dichiarato, non imposto)"
+
+#: macos/lib/widgetkitUi.js
+msgid "Start the application %s"
+msgstr "Avviare l'applicazione %s"
+
+#: macos/lib/widgetkitUi.js
+msgid "Size on the desktop"
+msgstr "Dimensione sulla scrivania"
+
+#: macos/lib/widgetkitUi.js
+msgid "Permissions"
+msgstr "Permessi"
+
+#: macos/lib/widgetkitUi.js
+msgid "This widget uses the older manifest format: its permissions are only informational."
+msgstr "Questo widget usa il vecchio formato di manifesto: i suoi permessi sono solo informativi."
+
+#: macos/lib/widgetkitUi.js
+msgid "Installed by a system package, so these are allowed."
+msgstr "Installato da un pacchetto di sistema, quindi consentito."
+
+#: macos/lib/widgetkitUi.js
+msgid "You allowed these permissions."
+msgstr "Hai consentito questi permessi."
+
+#: macos/lib/widgetkitUi.js
+msgid "Not allowed yet: the features that need them stay off."
+msgstr "Non ancora consentiti: le funzioni che ne hanno bisogno restano disattivate."
+
+#: macos/lib/widgetkitUi.js
+msgid "Nothing here needs your approval."
+msgstr "Qui nulla richiede la tua approvazione."
+
+#: macos/lib/widgetkitUi.js
+msgid "Revoke"
+msgstr "Revoca"
+
+#: macos/lib/widgetkitUi.js
+msgid "Allow"
+msgstr "Consenti"
+
+#: macos/lib/widgetkitUi.js
+msgid "Widgets are not sandboxed: they run inside the desktop with your privileges. Only allow widgets you trust."
+msgstr "I widget non sono isolati: vengono eseguiti nel desktop con i tuoi privilegi. Consenti solo widget di cui ti fidi."
+
+#: macos/lib/widgetkitUi.js
+msgid "This widget has nothing to configure."
+msgstr "Questo widget non ha nulla da configurare."
+
+#: macos/lib/widgetkitUi.js
+msgid "Reset to defaults"
+msgstr "Ripristina i valori predefiniti"

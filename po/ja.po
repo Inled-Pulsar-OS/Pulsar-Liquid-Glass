@@ -2080,3 +2080,95 @@ msgstr "アプリケーションのウインドウを開くと、ここに表示
 #: preferences/windows.js:333
 msgid "Window list unavailable"
 msgstr "ウインドウの一覧を利用できません"
+
+#: macos/lib/widgetkitUi.js
+msgid "Edit Widget…"
+msgstr "ウィジェットを編集…"
+
+#: macos/lib/widgetkitUi.js
+msgid "Connect to any server on the internet"
+msgstr "インターネット上の任意のサーバーに接続する"
+
+#: macos/lib/widgetkitUi.js
+msgid "Show notifications"
+msgstr "通知を表示する"
+
+#: macos/lib/widgetkitUi.js
+msgid "Open web links in your browser"
+msgstr "Webリンクをブラウザで開く"
+
+#: macos/lib/widgetkitUi.js
+msgid "Connect to %s"
+msgstr "%s に接続する"
+
+#: macos/lib/widgetkitUi.js
+msgid "Run the program %s"
+msgstr "プログラム %s を実行する"
+
+#: macos/lib/widgetkitUi.js
+msgid "Read files under %s"
+msgstr "%s 以下のファイルを読み取る"
+
+#: macos/lib/widgetkitUi.js
+msgid "Write files under %s (declared, not enforced)"
+msgstr "%s 以下にファイルを書き込む（宣言のみ、強制されません）"
+
+#: macos/lib/widgetkitUi.js
+msgid "Use D-Bus service %s (declared, not enforced)"
+msgstr "D-Bus サービス %s を使用する（宣言のみ、強制されません）"
+
+#: macos/lib/widgetkitUi.js
+msgid "Read or change the settings %s (declared, not enforced)"
+msgstr "設定 %s を読み取りまたは変更する（宣言のみ、強制されません）"
+
+#: macos/lib/widgetkitUi.js
+msgid "Start the application %s"
+msgstr "アプリケーション %s を起動する"
+
+#: macos/lib/widgetkitUi.js
+msgid "Size on the desktop"
+msgstr "デスクトップ上のサイズ"
+
+#: macos/lib/widgetkitUi.js
+msgid "Permissions"
+msgstr "権限"
+
+#: macos/lib/widgetkitUi.js
+msgid "This widget uses the older manifest format: its permissions are only informational."
+msgstr "このウィジェットは古いマニフェスト形式を使用しています。権限は参考情報のみです。"
+
+#: macos/lib/widgetkitUi.js
+msgid "Installed by a system package, so these are allowed."
+msgstr "システムパッケージによりインストールされているため、許可されています。"
+
+#: macos/lib/widgetkitUi.js
+msgid "You allowed these permissions."
+msgstr "これらの権限を許可しました。"
+
+#: macos/lib/widgetkitUi.js
+msgid "Not allowed yet: the features that need them stay off."
+msgstr "まだ許可されていません。必要とする機能はオフのままです。"
+
+#: macos/lib/widgetkitUi.js
+msgid "Nothing here needs your approval."
+msgstr "ここには承認が必要なものはありません。"
+
+#: macos/lib/widgetkitUi.js
+msgid "Revoke"
+msgstr "取り消す"
+
+#: macos/lib/widgetkitUi.js
+msgid "Allow"
+msgstr "許可"
+
+#: macos/lib/widgetkitUi.js
+msgid "Widgets are not sandboxed: they run inside the desktop with your privileges. Only allow widgets you trust."
+msgstr "ウィジェットはサンドボックス化されていません。あなたの権限でデスクトップ内で動作します。信頼できるウィジェットのみ許可してください。"
+
+#: macos/lib/widgetkitUi.js
+msgid "This widget has nothing to configure."
+msgstr "このウィジェットには設定項目がありません。"
+
+#: macos/lib/widgetkitUi.js
+msgid "Reset to defaults"
+msgstr "既定値に戻す"
