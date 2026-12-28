@@ -20,6 +20,7 @@
 #define CURSOR_RIM_WIDTH   7.0
 #define CURSOR_BACK_LOBE   0.35
 #define CURSOR_GAIN        0.20
+#define CURSOR_INNER_GAIN  0.10
 #define CURSOR_REACH_SCALE 1.0
 #define CURSOR_MIN_LIGHT   0.75
 uniform sampler2D cogl_sampler0; // Layer 0: the sharp capture
@@ -1082,6 +1083,13 @@ void main() {
     float cursorRim = (1.0 - smoothstep(0.0, CURSOR_RIM_WIDTH, abs(d))) *
         insideMask * rimLobe * cursorFalloff * cursorAmount;
     addedLightVec += vec3(1.0, 0.98, 0.94) * cursorRim * CURSOR_GAIN;
+    // Soft light inside the glass around the pointer, like the moving
+    // highlight of macOS 27 / iOS 27 Liquid Glass. Fades to zero at the reach
+    // edge and stays inside the shape.
+    float cursorCore = 1.0 - smoothstep(0.0, cursorReach * 0.75, cursorDistPx);
+    cursorCore *= cursorCore;
+    float cursorInside = cursorCore * insideMask * cursorAmount;
+    addedLightVec += vec3(1.0, 0.99, 0.96) * cursorInside * CURSOR_INNER_GAIN;
     addedLight = dot(addedLightVec, vec3(0.2126, 0.7152, 0.0722));
 
     // Screen blend, which cannot blow out a white background the way adding
