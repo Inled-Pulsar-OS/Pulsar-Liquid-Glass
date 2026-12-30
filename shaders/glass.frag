@@ -3,25 +3,29 @@
 #define LG_WIDGET_SURFACE_LIGHT 1
 // Refraction ported from liquidglass-kde-widgets, applied to the live
 // screen capture instead of the widget's copy of the wallpaper.
-#define LG_WIDGET_REFRACTION 0
+#define LG_WIDGET_REFRACTION 1
 // The dock keeps ryohsuke's own lens and light, a little over their original
 // strength: its widget version washed across the long edge.
-#define DOCK_DISP_BOOST 1.0
+#define DOCK_DISP_BOOST 1.25
 #define DOCK_LIGHT_BOOST 1.15
 // The highlight runs around the rim the way light does on real glass: a lobe
 // where the outline faces the pointer, and a weaker one diagonally opposite.
 // Together they read as the two arms of an X, not as an even dimming.
 // A line on the outline, not a glow inside the shape: the band is a few pixels
 // wide and centred on the edge, so the interior stays untouched.
-// A real glass slab magnifies what is behind it a little. Scaling the sample
-// about the surface's centre makes the backdrop read as if it were seen
-// through the body of the glass, not only bent at its rim.
-#define GLASS_MAGNIFICATION 0.085
 #define CURSOR_RIM_WIDTH   7.0
 #define CURSOR_BACK_LOBE   0.35
-#define CURSOR_GAIN        0.20
+// Additive, but only a touch: the gate above already does the work, and this is
+// just enough to keep the rim readable on the surfaces whose own edge light is
+// faint (Control Center, panel menus).
+#define CURSOR_GAIN        0.12
+// Multiplies the radius the JS sends, and the width of the glow it adds. Both
+// live here on purpose: editing the shader needs a reload, editing the JS needs
+// a logout.
 #define CURSOR_REACH_SCALE 1.0
-#define CURSOR_MIN_LIGHT   0.75
+#define CURSOR_MIN_LIGHT 0.35
+#define WIDGET_REFRACT_THICKNESS 35.0  // widget default, px
+#define WIDGET_CHROMA_FRACTION 0.35    // widget: chroma * thickness * 0.35
 uniform sampler2D cogl_sampler0; // Layer 0: the sharp capture
 uniform sampler2D cogl_sampler1; // Layer 1: the blurred capture
 
@@ -60,9 +64,6 @@ uniform float corner_smoothing_enabled;
 uniform float ao_intensity; // 0 = none, 1 = fully black at the edge
 uniform float ao_radius;    // px inward over which the band fades out
 uniform float light_angle_deg;
-// Edge light tilt in degrees (-90..90), written by the rim tilt timer.
-// 0 = the original horizontal / light-angle rim.
-uniform float rim_tilt_deg;
 uniform float shadow_radius;
 uniform float shadow_intensity;
 // Room (px) the drop shadow has outside the glass before the actor clips it.
@@ -117,6 +118,8 @@ uniform float blur_tex_h;
 uniform float edge_taps_enabled;
 uniform float early_exit_enabled;
 uniform float debug_view;
+// Edge light tilt in degrees (-90..90), written by the rim tilt timer (kept for the JS side; Angelo's shader ignores it).
+uniform float rim_tilt_deg;
 
 uniform float brightness;
 uniform float contrast;
@@ -455,13 +458,6 @@ vec2 getDisplacement(float d, vec3 normal, vec2 resolution) {
     return displacement;
 }
 
-// Scales the backdrop sample about the glass centre. `local_pos` is the
-// current pixel relative to that centre, so moving the sample inward by a
-// small fraction of it makes the backdrop appear slightly larger.
-vec2 magnifyUV(vec2 uv, vec2 local_pos, vec2 resolution) {
-    return uv - local_pos * (GLASS_MAGNIFICATION / max(resolution, vec2(1.0)));
-}
-
 // Pulls UVs near the texture edge back inside, so bilinear filtering never
 // reads the black outside it.
 vec2 stabilizedUV(vec2 candidate, vec2 fallback) {
@@ -758,7 +754,7 @@ void main() {
             edgeFeather * 4.0),
         max(ao_radius, rim_width));
     if (early_exit_enabled > 0.5 && debug_view < 0.5 && -d >= interiorThreshold) {
-        vec2 uvFlat = stabilizedUV(magnifyUV(uv, local_pos, resolution), uv);
+        vec2 uvFlat = stabilizedUV(uv, uv);
 
         // The same RGSS taps and spread as the full path away from the edge.
         vec2 texelFlat = vec2(0.75) / resolution;
@@ -931,7 +927,6 @@ void main() {
         : vec2(0.0);
 
     vec2 refractedUv = stabilizedUV(uv + disp, uv);
-    refractedUv = stabilizedUV(magnifyUV(refractedUv, local_pos, resolution), refractedUv);
 
     // Chromatic aberration as dispersion: blue bends more than red, by a
     // fraction of the refraction, so the colours part only where the glass
@@ -939,18 +934,15 @@ void main() {
 #if LG_WIDGET_REFRACTION
     vec2 chromaVec;
     if (isDock > 0.5) {
-        float effectiveChroma = max(chroma_strength, 0.40);
-        chromaVec = disp * clamp(effectiveChroma, 0.0, 1.0);
+        chromaVec = disp * clamp(chroma_strength, 0.0, 1.0);
     } else {
         float chromaT = 1.0 - clamp(max(-d, 0.0) / WIDGET_REFRACT_THICKNESS, 0.0, 1.0);
-        float effectiveChroma = max(chroma_strength, 0.40);
-        float wChromaPx = effectiveChroma * WIDGET_REFRACT_THICKNESS *
+        float wChromaPx = chroma_strength * WIDGET_REFRACT_THICKNESS *
                           WIDGET_CHROMA_FRACTION * chromaT;
         chromaVec = (-surfaceDir * wChromaPx) / max(resolution, vec2(1.0));
     }
 #else
-    float effectiveChroma = max(chroma_strength, 0.40);
-    vec2 chromaVec = disp * clamp(effectiveChroma, 0.0, 1.0);
+    vec2 chromaVec = disp * clamp(chroma_strength, 0.0, 1.0);
 #endif
     vec2 uvG = refractedUv;
 
@@ -1001,37 +993,29 @@ void main() {
 
     // The rim band. The width is kept above 0 for smoothstep(), and the step()
     // makes a rim width of 0 really turn it off.
-    float safeRimWidth = max(rim_width, 1.8);
+    float safeRimWidth = max(rim_width, 0.001);
     float edgeBand = (1.0 - smoothstep(0.0, safeRimWidth, abs(d))) * step(0.0005, rim_width);
 
     float rimDot = 1.0 - max(dot(normal, viewDir), 0.0);
     float rimFresnel = pow(max(rimDot, 0.0), max(rim_power, 0.001));
-    // Tilt the edge light around the view axis: the rim highlight rotates by
-    // rim_tilt_deg instead of always facing light_angle_deg.
-    float rimTiltRad = radians(rim_tilt_deg);
-    vec2 rimLightXY = vec2(cos(lightAngleRad), sin(lightAngleRad));
-    vec2 rimLightXYTilt = vec2(
-        rimLightXY.x * cos(rimTiltRad) - rimLightXY.y * sin(rimTiltRad),
-        rimLightXY.x * sin(rimTiltRad) + rimLightXY.y * cos(rimTiltRad));
-    vec3 rimLightDir = normalize(vec3(rimLightXYTilt, 0.38));
-    float lightMask = pow(abs(dot(normal, rimLightDir)), max(rim_directional_power, 1.0));
+    float lightMask = pow(abs(dot(normal, lightDir)), max(rim_directional_power, 1.0));
 
     // The inner shadow falls where the rim light does not, as on macOS. With
     // the surface light off it runs all the way round.
-    float aoLight = mix(1.0, 1.0 - lightMask * 0.7, surface_light_enabled);
-    baseColor *= (1.0 - aoMask * max(ao_intensity, 0.25) * aoLight);
+    float aoLight = mix(1.0, 1.0 - lightMask, surface_light_enabled);
+    baseColor *= (1.0 - aoMask * ao_intensity * aoLight);
 
     float rimShape = mix(pow(edgeBand, 0.85), rimFresnel, 0.55) * edgeBand;
-    float finalRimLight = rimShape * (0.35 + 0.65 * lightMask) * max(rim_intensity, 0.70) * max(rim_light_color_intensity, 0.70);
+    float finalRimLight = rimShape * lightMask * rim_intensity * rim_light_color_intensity;
     finalRimLight *= response;
 
     float specularDot = max(dot(reflectDir, viewDir), 0.0);
     float specularLight = pow(specularDot, max(shininess, 1.0));
-    specularLight *= max(specular_intensity, 0.65) * response;
-    float specMask = mix(0.35, 1.0, insideMask) * clamp(edgeBand + insideMask * 0.65, 0.0, 1.0);
+    specularLight *= specular_intensity * response;
+    float specMask = mix(0.25, 1.0, insideMask) * clamp(edgeBand + insideMask * 0.65, 0.0, 1.0);
     specularLight *= specMask;
 
-    float idleRim = edgeBand * 0.02;
+    float idleRim = edgeBand * 0.008;
 
     float sheenFacing = max(dot(normal, lightDir), 0.0);
     float surfaceSheen = pow(sheenFacing, 1.65);
@@ -1043,11 +1027,11 @@ void main() {
 #if LG_WIDGET_SURFACE_LIGHT
     // The widget's light is coloured (1.0, 0.98, 0.94), so it blends per
     // channel; addedLight stays a scalar for the backdrop-tint test below.
-    // We combine the crisp classic semi-3D specular/rim with the widget's warm surface glow.
-    vec3 classicLight = vec3(specularLight + finalRimLight + idleRim + sheenLight) * surface_light_enabled;
+    // The dock's glow is anchored on the long side, so it keeps the original.
     vec3 addedLightVec = (isDock > 0.5)
-        ? classicLight * DOCK_LIGHT_BOOST
-        : classicLight + widgetSurfaceLight;
+        ? vec3((specularLight + finalRimLight + idleRim + sheenLight) *
+               surface_light_enabled * DOCK_LIGHT_BOOST)
+        : widgetSurfaceLight;
     float addedLight = dot(addedLightVec, vec3(0.2126, 0.7152, 0.0722));
 #else
     float addedLight = (specularLight + finalRimLight + idleRim + sheenLight) * surface_light_enabled;
