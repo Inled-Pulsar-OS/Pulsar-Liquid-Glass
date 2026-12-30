@@ -162,7 +162,7 @@ export class ApplicationManager {
         // It must NEVER receive liquid glass blur effect.
         if (wmClass) {
             const lower = wmClass.toLowerCase();
-            if (lower.includes('notchnux') || lower.includes('notchnuxhelper'))
+            if (lower.includes('notchnux') || lower.includes('notchnuxhelper') || lower.includes('sayri'))
                 return true;
         }
         if (title && title.toLowerCase().includes('notchnux'))
